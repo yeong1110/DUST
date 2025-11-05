@@ -1,0 +1,28 @@
+body:has(.sh12-intro) {
+  overflow: hidden;
+  touch-action: none;
+}
+
+.sh12-intro {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: var(--black900);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.5s 1s linear alternate-reverse forwards;
+  &-img {
+    animation: fadeIn 1s linear forwards;
+  }
+}
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,43 @@
+<!--@layout(/layout/basic/layout.html)-->
+<div class="sh12-member-wrap">
+  <div class="titleArea">
+    <h2>비밀번호 재설정</h2>
+  </div>
+  <div module="member_passwordreset" class="sh12-find">
+    <div>
+      <fieldset>
+        <legend>비밀번호 재설정</legend>
+        <ul>
+          <li class="input-wrap">
+            <strong class="input-label">아이디</strong><div class="txtEm">{$member_id}</span>
+          </li>
+          <li class="input-wrap">
+            <strong class="input-label">새 비밀번호</strong>
+            <div>
+              {$form.new_passwd}
+              <div class="sh12-info-text">{$passwd_type_desc}</div>
+            </div>
+          </li>
+          <li class="input-wrap">
+            <strong class="input-label">새 비밀번호 확인</strong
+            ><span>{$form.new_passwd_confirm}</span>
+          </li>
+        </ul>
+        <div class="sh12-member-btn-wrap">
+          <a
+            href="#none"
+            class="btnSubmit sizeL"
+            onclick="{$action_func_password_reset_submit}"
+            >비밀번호 변경</a
+          >
+          <a
+            href="#none"
+            class="btnNormal sizeL"
+            onclick="{$action_func_password_reset_cancel}"
+            >취소</a
+          >
+        </div>
+      </fieldset>
+    </div>
+  </div>
+</div>

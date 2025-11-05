@@ -1,0 +1,70 @@
+<!--@layout(/layout/basic/layout.html)-->
+
+<div class="sh12-member-wrap">
+  <div class="titleArea">
+    <h2>배송 주소록 관리</h2>
+  </div>
+
+  <div module="myshop_AddrModify">
+    <!--
+					$return_url = /myshop/addr/list.html
+					$isRuleBasedAddrForm = T
+			-->
+    <div class="sh12-table sh12-addr">
+      <table>
+        <caption>
+          배송 주소록 입력
+        </caption>
+        <tbody>
+          <tr>
+            <th scope="row">
+              배송지명
+              <span class="sh12-req"></span>
+            </th>
+            <td>{$form.ma_rcv_title}</td>
+          </tr>
+          <tr>
+            <th scope="row">
+              성명
+              <span class="sh12-req"></span>
+            </th>
+            <td>{$form.ma_rcv_name}</td>
+          </tr>
+          <tr>
+            <th scope="row">
+              주소
+              <span class="sh12-req"></span>
+            </th>
+            <td>{$form.address}</td>
+          </tr>
+          <tr>
+            <th scope="row">
+              일반전화
+              <span class="{$phone1_display|display}"
+                ><span class="sh12-req"></span
+              ></span>
+            </th>
+            <td class="input-flex-wrap">{$form.ma_rcv_phone}</td>
+          </tr>
+          <tr>
+            <th scope="row">
+              휴대전화
+              <span class="{$phone2_display|display}"
+                ><span class="sh12-req"></span
+              ></span>
+            </th>
+            <td class="input-flex-wrap">{$form.ma_rcv_mobile_no}</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="sh12-my-addr-flag">
+        <div>{$form.ma_main_flag}</div>
+      </div>
+    </div>
+
+    <div class="sh12-board-list-btn">
+      <a href="list.html" class="btnNormal sizeL">취소</a>
+      <a href="#none" class="btnEm sizeL" onclick="{$action_check}">수정</a>
+    </div>
+  </div>
+</div>

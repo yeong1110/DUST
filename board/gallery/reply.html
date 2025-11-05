@@ -1,0 +1,36 @@
+﻿<!--@layout(/layout/basic/layout.html)-->
+<div module="board_ReplyPackage_8">
+  <div module="board_title_8">
+		<p>REPLY</p>
+	</div>
+
+  <div module="board_reply_8">
+    <!--
+            $login_page_url = /member/login.html
+            $deny_access_url = /index.html
+        -->
+						
+    <!--@import(/board/component/write.html)-->
+
+    <div class="sh12-btn-sb">
+      <span>
+        <span class="{$config.is_admin|display}"
+          ><a
+            href="#none"
+            class="btnNormal sizeL"
+            onclick="{$action_comment_admin}"
+            >관리자 답변보기</a
+          ></span
+        >
+        <a href="{$link_board_list}" class="btnNormal sizeL">목록</a>
+      </span>
+      <span>
+        <a href="{$link_board_list}" class="btnBasic sizeL">취소</a>
+        <a href="#none" class="btnSubmit sizeL" onclick="{$action_reply}"
+          >등록</a
+        >
+      </span>
+    </div>
+  </div>
+  </div>
+</div>

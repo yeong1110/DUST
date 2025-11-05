@@ -1,0 +1,85 @@
+<!--@layout(/layout/basic/layout.html)-->
+<div module="Board_ListPackage_8">
+  <div module="board_title_8">
+    <p>COLLECTION</p>
+  </div>
+
+  <div class="boardSort">
+    <span module="board_category_8">{$form.board_category}</span>
+  </div>
+
+  <div class="notice">
+    <div module="board_notice_8">
+      <!--
+                $login_page_url = /member/login.html
+                $deny_access_url = /index.html
+            -->
+      <ul class="sh12-lookbook">
+        <!--@import(./list_item.html)-->
+        <!--@import(./list_item.html)-->
+      </ul>
+    </div>
+    <div module="board_fixed_8">
+      <!--
+                $login_page_url = /member/login.html
+                $deny_access_url = /index.html
+            -->
+      <ul class="sh12-lookbook">
+        <!--@import(./list_item.html)-->
+        <!--@import(./list_item.html)-->
+      </ul>
+    </div>
+  </div>
+
+  <div module="board_list_8">
+    <!--
+            $count = 2
+            $login_page_url = /member/login.html
+            $deny_access_url = /index.html
+        -->
+    <ul class="sh12-lookbook">
+      <!--@import(./list_item.html)-->
+      <!--@import(./list_item.html)-->
+    </ul>
+  </div>
+  <div class="boardListEmpty {$empty_display|display}" module="board_empty_8">
+    <p>등록된 게시글이 없습니다.</p>
+  </div>
+
+  <div
+    module="board_ButtonList_8"
+    class="{$write_display|display} sh12-board-list-btn"
+  >
+    <a
+      href="/board/gallery/write.html{$param_write}"
+      class="btnSubmitFix sizeL {$write_display|display}"
+      >글쓰기</a
+    >
+  </div>
+</div>
+
+<div module="board_paging_8" class="ec-base-paginate">
+  <a href="{$param_prev}"
+    ><img
+      src="//img.echosting.cafe24.com/skin/base/common/btn_page_prev.gif"
+      alt="이전 페이지"
+  /></a>
+  <ol>
+    <li><a href="{$param_num}" class="{$param_class}">{$page_num}</a></li>
+    <li><a href="{$param_num}" class="{$param_class}">{$page_num}</a></li>
+  </ol>
+  <a href="{$param_next}"
+    ><img
+      src="//img.echosting.cafe24.com/skin/base/common/btn_page_next.gif"
+      alt="다음 페이지"
+  /></a>
+</div>
+
+<!--@import(/board/component/search.html)-->
+
+<!-- 관리자 전용 메뉴 -->
+<!-- 카테고리 이동 -->
+<!--@import(/board/component/config/cate_move.html)-->
+<!-- 보드 이동 -->
+<!--@import(/board/component/config/board_move.html)-->
+<!-- // 관리자 전용 메뉴 -->

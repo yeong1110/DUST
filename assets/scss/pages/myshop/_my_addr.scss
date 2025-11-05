@@ -1,0 +1,92 @@
+.sh12-my-addr{
+	&-table{
+		@extend .sh12-mile-table;
+		margin-top: 0;
+		tr{
+			grid-template-columns: grid(myAddr);
+			align-items: center;
+			@include deviceMedium(){
+				grid-template-columns: 1fr;
+				margin-bottom: 32px;
+				border-color: transparent;
+			}
+		}
+		td{
+			&:not(.left){
+				color: var(--black900);
+				@include deviceMedium(){
+					border-bottom: 0;
+					padding: 0;
+					justify-self: flex-start;
+					justify-content: flex-start;
+					align-items: center;
+				}
+			}
+			&.check{
+				@include deviceMedium(){
+					justify-self: stretch;
+					margin-bottom: 16px;
+					padding-bottom: 8px;
+					border-bottom: 1px solid var(--black200);
+				}
+			}
+			&.addr{
+				word-break: keep-all;
+				text-align: center;
+				@include deviceMedium(){
+					@include fontConfig($fs-sub, $lh-sub);
+					text-align: start;
+				}
+				*{
+					color: var(--black600);
+				}
+			}
+			&.icon{
+				@include deviceMedium(){
+					margin-bottom: 14px;
+				}
+			}
+			&.btnState{
+				gap: 4px;
+				a{
+					margin-top: 4px;
+					&:first-of-type{
+						margin-top: 0;
+					}
+				}
+				@include deviceMedium(){
+					justify-self: stretch;
+					margin-top: 16px;
+					padding-top: 8px;
+					border-top: 1px solid var(--black200);
+					justify-content: flex-end;
+					a{
+						margin-top: 0;
+					}
+				}
+			}
+		}
+		.sizeS{
+			width: 48px;
+		}
+	}
+	&-btn{
+		width: 100%;
+		margin-top: 16px;
+		margin-bottom: 60px;
+		@include deviceMedium(){
+			justify-content: flex-end;
+			margin-bottom: 12px;
+		}
+		.sizeS{
+			min-width: 100px;
+		}
+	}
+	&-flag{
+		margin-top: 16px;
+		div{
+			display: flex;
+			justify-content: flex-end;
+		}
+	}
+}

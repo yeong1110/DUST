@@ -1,0 +1,134 @@
+<!--@layout(/layout/basic/layout.html)-->
+
+<div class="titleArea">
+  <h2>쿠폰</h2>
+</div>
+
+<div
+  class="sh12-coupon-serial {$serial_coupon_input_display|display}"
+  module="myshop_CouponSerial"
+>
+  <!--@css(/css/module/myshop/couponSerial.css)-->
+  <div class="title">
+    <h3>인증번호로 등록하기</h3>
+  </div>
+
+  <div class="couponSerial">
+    <!--
+					$login_page_url = /member/login.html
+			-->
+    <fieldset>
+      <legend>쿠폰번호 등록</legend>
+      {$form.coupon_code}
+      <a href="#none" class="btnSubmit sizeS" onclick="{$action_coupon_submit}"
+        >쿠폰번호인증</a
+      >
+      <p class="gBlank12 txt11 txtCenter">
+        반드시 쇼핑몰에서 발행한 쿠폰번호만 입력해주세요.<br />
+        (10~35자 일련번호 "-" 제외)
+      </p>
+    </fieldset>
+  </div>
+</div>
+
+<div module="myshop_CouponList">
+  <!--@css(/css/module/myshop/couponList.css)-->
+  <!--
+        $product_list_url = coupon_product_list.html
+    -->
+
+  <div class="sh12-coupon-table">
+    <table>
+      <caption>
+        마이 쿠폰 목록
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col" class="sh12-pc-block">번호</th>
+          <th scope="col">쿠폰명</th>
+          <th scope="col" class="sh12-pc-block">쿠폰적용 상품</th>
+          <th scope="col" class="sh12-pc-block">구매금액</th>
+          <th scope="col" class="sh12-pc-block">결제수단</th>
+          <th scope="col">할인액</th>
+          <th scope="col">적립금</th>
+          <th scope="col" class="sh12-pc-block">사용가능 기간</th>
+          <th scope="col" class="sh12-tablet">상세</th>
+        </tr>
+      </thead>
+      <tbody class="{$display_coupon_list|display} center">
+        <!--@import(../component/coupon/item.html)-->
+        <!--@import(../component/coupon/item.html)-->
+      </tbody>
+    </table>
+  </div>
+  <div class="message {$display_no_coupon_list|display}">
+    보유하고 계신 쿠폰 내역이 없습니다
+  </div>
+  <p class="ec-base-button {$coupon_mileage_display|display}">
+    <span class="gRight"
+      ><a href="#none" class="btnSubmitFix sizeM" onclick="COUPON.useCoupon()"
+        >사용하기</a
+      ></span
+    >
+  </p>
+</div>
+
+<div module="myshop_CouponListPaging" class="ec-base-paginate">
+  <a href="{$first_url}" class="first"
+    ><img
+      src="//img.echosting.cafe24.com/skin/base/common/btn_page_first.gif"
+      alt="첫 페이지"
+  /></a>
+  <a href="{$prev_url}"
+    ><img
+      src="//img.echosting.cafe24.com/skin/base/common/btn_page_prev.gif"
+      alt="이전 페이지"
+  /></a>
+  <ol>
+    <li><a href="{$url_query}" class="{$param_class}">{$n}</a></li>
+    <li><a href="{$url_query}" class="{$param_class}">{$n}</a></li>
+    <li><a href="{$url_query}" class="{$param_class}">{$n}</a></li>
+  </ol>
+  <a href="{$next_url}"
+    ><img
+      src="//img.echosting.cafe24.com/skin/base/common/btn_page_next.gif"
+      alt="다음 페이지"
+  /></a>
+  <a href="{$last_url}" class="last"
+    ><img
+      src="//img.echosting.cafe24.com/skin/base/common/btn_page_last.gif"
+      alt="마지막 페이지"
+  /></a>
+</div>
+
+<div class="ec-base-help" module="myshop_CouponGuide">
+  <h3>쿠폰 이용 안내</h3>
+  <div class="inner">
+    <ol>
+      <li class="item1">
+        <strong>쿠폰인증번호 등록하기</strong>에서 쇼핑몰에서 발행한
+        종이쿠폰/시리얼쿠폰/모바일쿠폰 등의 인증번호를 등록하시면 온라인쿠폰으로
+        발급되어 사용이 가능합니다.
+      </li>
+      <li class="item2">
+        쿠폰은 주문 시 1회에 한해 적용되며, 1회 사용 시 재 사용이 불가능합니다.
+      </li>
+      <li class="item3">
+        쿠폰은 적용 가능한 상품이 따로 적용되어 있는 경우 해당 상품 구매 시에만
+        사용이 가능합니다.
+      </li>
+      <li class="item4">
+        특정한 종이쿠폰/시리얼쿠폰/모바일쿠폰의 경우 단 1회만 사용이 가능할 수
+        있습니다.
+      </li>
+      <li class="item5 {$shipping_info_show_display|display}">
+        기본 배송비 할인쿠폰은 배송구분이 '기본배송'인 상품에 부과된 배송비만
+        할인이 적용됩니다.
+      </li>
+      <li class="item6 {$shipping_info_show_display|display}">
+        전체 배송비 할인쿠폰은 배송구분이 '기본배송', '개별배송', '공급사배송'인
+        상품에 부과된 배송비 할인이 적용됩니다.
+      </li>
+    </ol>
+  </div>
+</div>

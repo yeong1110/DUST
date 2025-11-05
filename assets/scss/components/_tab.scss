@@ -1,0 +1,23 @@
+.sh12-tab{
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px;
+	font-weight: 500;
+	li{
+		cursor: pointer;
+		&.active,&.selected{
+			a{
+				color: var(--black900);
+			}
+		}
+		a{
+			color: var(--black300);
+		}
+	}
+	&-box{
+		display: none;
+		&.active{
+			display: block;
+		}
+	}
+}

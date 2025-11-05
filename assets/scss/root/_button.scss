@@ -1,0 +1,294 @@
+button {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  font-size: inherit;
+  color: inherit;
+}
+
+@mixin changeColor($color) {
+  @keyframes changeColor {
+    from {
+      background-color: $color;
+    }
+  }
+  @content;
+}
+
+@mixin btn($textColor, $bgColor, $borderColor) {
+  appearance: none;
+  -webkit-appearance: none;
+  outline: transparent;
+  cursor: pointer;
+  width: 100%;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $main-br;
+  font-size: $fs-main;
+  font-weight: 500;
+  font-family: inherit;
+  text-wrap: nowrap;
+  transition: 0.3s ease;
+  color: $textColor;
+  background-color: $bgColor;
+  border: 1px solid $borderColor;
+  &:disabled {
+    background: var(--black200);
+    color: var(--black0);
+    border-color: transparent;
+    cursor: default;
+  }
+  @content;
+}
+
+[class^="btn"],
+[class^="sh12-btn"] {
+  // size
+  &.sizeS {
+    font-size: $fs-sub;
+    height: 30px;
+  }
+  &.sizeXS {
+    font-size: $fs-sub;
+    height: 22px;
+  }
+  &.sizeM {
+    height: 38px;
+  }
+  &.sizeL {
+    height: 42px;
+  }
+  // btn fix size
+  &[class*="Fix"] {
+    word-break: keep-all;
+    word-wrap: break-word;
+    &.sizeXS {
+      width: max-content;
+    }
+    &.sizeS {
+      width: 68px;
+    }
+    &.sizeM {
+      width: 80px;
+    }
+    &.sizeL {
+      // width: min(240px,100%);
+      // margin: 0 auto;
+    }
+  }
+}
+
+// style
+.btn,
+.sh12-btn {
+  &Em,
+  &Submit {
+    @include btn(var(--black0), var(--primary-color), var(--primary-color)) {
+      &:focus,
+      &:focus-visible {
+        @include changeColor(var(--black700)) {
+          animation: changeColor 0.5s ease;
+        }
+      }
+    }
+    &Fix {
+      @extend .btnEm;
+    }
+  }
+  &Basic,
+  &Normal {
+    @include btn(var(--primary-color), var(--black0), var(--primary-color)) {
+      &:focus,
+      &:focus-visible {
+        @include changeColor(var(--black300)) {
+          animation: changeColor 0.5s ease;
+        }
+      }
+    }
+    &Fix {
+      @extend .btnBasic;
+    }
+  }
+}
+
+.sh12-btn-flex {
+  margin-top: 32px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  > * {
+    width: 100%;
+    flex: 1;
+  }
+  // 하단 버튼 고정
+  &-fix {
+    @extend .sh12-btn-flex;
+    @include deviceSmall() {
+      position: fixed;
+      width: 100%;
+      left: 0;
+      bottom: 0;
+      background-color: white;
+      padding: 12px 20px 24px 20px;
+      bottom: env(safe-area-inset-bottom);
+    }
+  }
+  //버튼 한줄로 늘어뜨리기
+  &-100 {
+    @extend .sh12-btn-flex;
+    > * {
+      flex: 100%;
+    }
+  }
+}
+
+// 버튼 space btween
+.sh12-btn-sb {
+  margin-top: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+  span,
+  div {
+    display: flex;
+    gap: 8px;
+  }
+  a {
+    min-width: 80px;
+    flex: 1 0 80px;
+  }
+  @include deviceSmall() {
+    span,
+    div {
+      flex: 100%;
+      flex-wrap: wrap;
+    }
+    > * {
+      flex: 100%;
+    }
+  }
+}
+
+.sh12-btn-end {
+  margin-top: 32px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  a {
+    flex: 0 1 80px;
+    @include deviceSmall() {
+      flex: 1;
+    }
+  }
+}
+
+.xans-board .ec-base-button {
+  margin-top: 32px;
+}
+
+.sh12-board-list-btn {
+  display: flex;
+  margin-top: 32px;
+  justify-content: center;
+  gap: 8px;
+  @include deviceSmall() {
+    margin-top: 24px;
+    a,
+    button {
+      flex: 1;
+    }
+  }
+  a,
+  button {
+    width: min(240px, 100%);
+  }
+}
+
+.ec-base-button {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+
+  &.justify {
+    justify-content: space-between;
+  }
+
+  span {
+    &.gLeft,
+    &.gRight {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+  }
+
+  .text {
+    flex-shrink: 0;
+    font-weight: 400;
+  }
+
+  /* type */
+  &.typeBorder {
+    margin-top: -1px;
+    padding-top: 16px;
+    border-top: 1px solid var(--black100);
+  }
+
+  &.typeBG {
+    padding: 16px;
+    background: var(--black50);
+  }
+
+  /* gColumn */
+  &[class*="gColumn"] {
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+
+    [class^="btn"] {
+      word-break: keep-all;
+      word-wrap: break-word;
+      white-space: normal;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &[class*="Fix"] {
+        flex: none;
+      }
+    }
+
+    /* gFlex */
+    .gFlex2 {
+      flex: 2;
+    }
+
+    .gFlex3 {
+      flex: 3;
+    }
+
+    .gFlex4 {
+      flex: 4;
+    }
+  }
+}
+
+.sh12-more {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  &::after {
+    content: "";
+    @include icon() {
+      background-image: icon(arrowDown, 828588);
+      width: 10px;
+      height: 10px;
+      transform: rotate(-90deg);
+    }
+  }
+}

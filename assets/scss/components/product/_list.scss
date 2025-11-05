@@ -1,0 +1,417 @@
+.ec-base-product {
+  // 이미지 호버 제어
+  .hover-img {
+    display: none;
+  }
+
+  img {
+    // 이미지가 깨지는 것 같다면 아래 코드 지워주세요.
+    // 이미지는 되도록이면 큰 사이즈를 사용하는게 좋습니다. (최대 1000 * 1000)
+    width: 100%;
+    // 이미지가 깨지는 것 같다면 아래 코드 지워주세요.
+    max-width: 100%;
+    vertical-align: middle;
+  }
+
+  // 폰트 사이즈 제어
+  a,
+  a * {
+    @include fontConfig($fs-main, $lh-main) {
+      color: var(--black900) !important;
+      font-size: $fs-main !important;
+    }
+  }
+
+  .prdList {
+    width: 100%;
+    display: flex;
+    gap: 16px;
+    @include deviceSmall() {
+      gap: 5px;
+    }
+
+    > li {
+      width: 100%;
+      height: auto;
+      position: relative;
+      > div {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+    }
+
+    .click {
+      position: absolute;
+      inset: 0;
+      width: 92%;
+      height: 100%;
+      margin: auto;
+    }
+
+    .chk {
+      position: absolute;
+      top: -10px;
+      left: 0;
+      right: 0;
+      display: block;
+      margin: 0 0 10px;
+    }
+
+    .thumbnail {
+      position: relative;
+      text-align: center;
+
+      .prdImg {
+        // padding: 40px;
+        position: relative;
+        // @include deviceSmall(){
+        // 	padding: 24px;
+        // }
+      }
+    }
+
+    .description {
+      margin-top: auto;
+      padding: 1rem 0;
+      display: flex;
+      gap: 4px;
+      justify-content: space-between;
+      > div {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .name {
+        display: block;
+        text-align: left;
+        font-weight: normal;
+
+        a {
+          color: var(--black900);
+        }
+        span {
+          @include truncateMultiline(2);
+        }
+      }
+
+      .price {
+        @include fontConfig($fs-main, $lh-main) {
+          color: var(--black900) !important;
+          font-size: $fs-main !important;
+        }
+      }
+
+      .mileage {
+        display: block;
+      }
+
+      span.grid {
+        display: block;
+      }
+
+      .ec-base-help {
+        margin-left: 0;
+      }
+    }
+  }
+
+  // grid
+  ul.grid2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  ul.grid3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  ul.grid4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  ul.grid5 {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  // module="product_ListItem" 개별 디자인 필요
+  // 사용안함
+  .spec {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    & > li {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+
+      .color {
+        display: flex;
+        gap: 4px;
+      }
+
+      .chips {
+        display: flex;
+        width: 8px;
+        height: 8px;
+        // border-radius: 50%;
+        &[style="background-color:#FFFFFF"] {
+          border: 1px solid var(--black200);
+        }
+      }
+    }
+  }
+
+  .discountPeriod {
+    display: inline-block;
+    z-index: 10;
+    position: relative;
+    width: 55px;
+    height: 19px;
+    vertical-align: middle;
+  }
+
+  .layerDiscountPeriod {
+    left: 50%;
+    top: 26px;
+    width: 247px;
+    margin: 0 0 0 -124px;
+
+    strong.title {
+      display: block;
+      margin: 0 0 12px;
+      padding: 0 35px 0 0;
+      font-weight: medium;
+      color: #2e2e2e;
+    }
+
+    .content p {
+      margin: 2px 0 0;
+      font-size: 11px;
+      line-height: 16px;
+      color: #757575;
+      letter-spacing: -1px;
+
+      strong {
+        font-weight: normal;
+        font-size: 12px;
+        color: #2e2e2e;
+
+        span {
+          font-size: 11px;
+        }
+      }
+    }
+  }
+
+  .shippingFee {
+    position: relative;
+    display: inline-block;
+
+    .button {
+      display: inline-block;
+      float: none;
+    }
+
+    .ec-base-tooltip {
+      z-index: 11;
+      display: block;
+      margin: 0 0 0 -170px;
+      width: 360px;
+
+      table {
+        th {
+          width: 40px;
+        }
+
+        th,
+        td {
+          padding: 7px 10px 8px 10px;
+        }
+      }
+    }
+  }
+
+  .btnTooltip {
+    position: relative;
+    display: inline-block;
+  }
+
+  .differentialShipping {
+    display: none;
+    overflow: hidden;
+    position: absolute;
+    left: 50%;
+    top: 17px;
+    z-index: 100;
+    width: 350px;
+    margin: 0 0 0 -176px;
+
+    h3.title {
+      margin: 0;
+      height: 35px;
+      padding: 0 35px 0 19px;
+      border: 0;
+      color: #fff;
+      font-size: 14px;
+      line-height: 35px;
+      background: #495164;
+    }
+
+    .content {
+      padding: 12px 18px 14px 18px;
+      border: 1px solid #757575;
+      border-top: 0;
+      text-align: center;
+      background: #fff;
+
+      ul {
+        color: #757575;
+        line-height: 25px;
+
+        li {
+          overflow: hidden;
+
+          strong {
+            float: left;
+            font-weight: normal;
+          }
+
+          span {
+            float: right;
+            color: #2e2e2e;
+          }
+        }
+
+        .info {
+          margin: 7px 0 0;
+          padding: 7px 0 0;
+          border-top: 1px dotted #b0b1b3;
+          color: #80aeef;
+          text-align: right;
+        }
+      }
+    }
+
+    .close {
+      position: absolute;
+      right: 14px;
+      top: 12px;
+
+      img {
+        cursor: pointer;
+      }
+    }
+  }
+
+  // Thumbnail icon position
+  .ec-product-bgLT {
+    background-position: left top;
+  }
+  .ec-product-bgLC {
+    background-position: left center;
+  }
+  .ec-product-bgLB {
+    background-position: left bottom;
+  }
+  .ec-product-bgRT {
+    background-position: right top;
+  }
+  .ec-product-bgRC {
+    background-position: right center;
+  }
+  .ec-product-bgRB {
+    background-position: right bottom;
+  }
+  .ec-product-bgCT {
+    background-position: center top;
+  }
+  .ec-product-bgCC {
+    background-position: center center;
+  }
+  .ec-product-bgCB {
+    background-position: center bottom;
+  }
+}
+
+// 이미지 호버 스타일
+.sh12-prd-hover {
+  .ec-base-product {
+    .prdList {
+      gap: 0;
+      @include deviceMedium() {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      @include deviceSmall() {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .description {
+        @include deviceSmall() {
+          padding: 12px;
+          > div {
+            gap: 4px;
+          }
+          .price {
+            font-size: 11px !important;
+          }
+        }
+      }
+    }
+  }
+  ul {
+    transition-timing-function: linear;
+  }
+  li {
+    position: relative;
+    &:hover {
+      .img-default {
+        display: none;
+      }
+      .hover-img {
+        display: block;
+      }
+      .description {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, 0);
+      }
+    }
+  }
+
+  .description {
+    position: absolute;
+    width: 80%;
+    left: 50%;
+    bottom: 8%;
+    padding: 16px;
+    transform: translate(-50%, 20%);
+    background-color: rgba($color: #ffffff, $alpha: 0.4);
+    backdrop-filter: blur(4px);
+    border: 1px solid var(--black600);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 0.24s linear;
+
+    .name {
+      span {
+        font-weight: 600;
+        @include truncateMultiline(2);
+        @include deviceSmall() {
+          font-size: 11px !important;
+          line-height: 1.2;
+        }
+      }
+    }
+    .price {
+      @include truncateMultiline(2);
+    }
+    .wish {
+      flex-shrink: 0;
+    }
+  }
+}

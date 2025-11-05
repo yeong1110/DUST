@@ -1,0 +1,197 @@
+<div class="orderArea">
+  <div class="title sh12-toggle">
+    <h3>최초 결제 정보</h3>
+  </div>
+  <div>
+    <div class="ec-base-table">
+      <table class="{$order.product_price_display|display}">
+        <caption>
+          최초 결제 정보
+        </caption>
+        <tbody>
+          <tr class="sum">
+            <th scope="row">총 주문금액</th>
+            <td>
+              <span class="txtEm gSpace20">
+                {$total.total_order_price_front_head}<strong class="txt14"
+                  >{$total.first_order_price}</strong
+                >{$total.total_order_price_front_tail}
+                <span class="{$total.total_order_price_ref_display|display}"
+                  >{$total.total_order_price_back_head}{$total.total_order_price_back}{$total.total_order_price_back_tail}</span
+                >
+              </span>
+            </td>
+          </tr>
+        </tbody>
+        <tbody class="{$total.total_addsale_summary_display|display}">
+          <tr class="sum">
+            <th scope="row">총 할인금액</th>
+            <td class="txtSuccess">
+              {$total.price_unit_head}<span class="txt14"
+                >{$total.total_addsale_price}</span
+              >{$total.price_unit_tail}
+            </td>
+          </tr>
+          <tr class="{$total.total_coupon_price_display|display}">
+            <th scope="row">쿠폰할인</th>
+            <td>
+              <span class="gSpace20"
+                >{$total.price_unit_head}{$total.total_coupon_price}{$total.price_unit_tail}</span
+              >
+              <a href="#none" class="btnNormal eUsedCouponDetail">내역보기</a>
+            </td>
+          </tr>
+          <tr class="{$total.total_discountcode_price_display|display}">
+            <th scope="row">할인코드 적용</th>
+            <td>
+              <span class="gSpace20"
+                >{$total.price_unit_head}{$total.total_discountcode_price}{$total.price_unit_tail}
+                / {$total.total_discountcode_price_detail}</span
+              >
+            </td>
+          </tr>
+          <tr class="{$total.total_benefit_price_display|display}">
+            <th scope="row">추가할인금액</th>
+            <td>
+              <span class="gSpace20"
+                >{$total.price_unit_head}{$total.total_benefit_price}{$total.price_unit_tail}</span
+              >
+            </td>
+          </tr>
+        </tbody>
+        <tbody class="{$total.total_tax_display|display}">
+          <tr>
+            <th scope="row">{$total.total_tax_name}</th>
+            <td>
+              {$total.price_unit_head}<strong class="txt14"
+                >{$total.total_tax_amount}</strong
+              >{$total.price_unit_tail}
+            </td>
+          </tr>
+        </tbody>
+        <tbody class="{$total.total_addpay_summary_display|display}">
+          <tr class="sum">
+            <th scope="row">총 부가결제금액</th>
+            <td>
+              {$total.price_unit_head}<strong>{$total.total_addpay_price}</strong>{$total.price_unit_tail}
+            </td>
+          </tr>
+          <tr class="{$total.mileage_display|display}">
+            <th scope="row">{$mileage_name}</th>
+            <td>
+              {$total.mileage_unit_head}{$total.mileage_used}{$total.mileage_unit_tail}
+            </td>
+          </tr>
+          <tr class="{$total.naver_mileage_display|display}">
+            <th scope="row">네이버 마일리지/캐쉬</th>
+            <td>
+              {$total.total_naver_mileage_rate} 적립 /
+              {$total.price_unit_head}{$total.naver_mileage_cash_used}{$total.price_unit_tail}
+              (마일리지
+              {$total.price_unit_head}<strong>{$total.naver_mileage_used}</strong>{$total.price_unit_tail}
+              + 캐쉬
+              {$total.price_unit_head}<strong>{$total.naver_cash_used}</strong>{$total.price_unit_tail})
+            </td>
+          </tr>
+          <tr class="{$total.deposit_display|display}">
+            <th scope="row">{$deposit_name}</th>
+            <td>{$total.deposit_used}{$deposit_unit}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ec-base-table total">
+      <table class="{$order.product_price_display|display}">
+        <caption>
+          결제정보
+        </caption>
+        <tbody>
+          <tr class="sum">
+            <th scope="row">총 결제금액</th>
+            <td>
+              <span class="txtEm">
+                <strong class="txt18"
+                  >{$payment.price_front_head}{$payment.price_front}</strong
+                >{$payment.price_front_tail}
+                <span class="{$payment.price_ref_display|display}"
+                  >{$payment.price_back_head}{$payment.price_back}{$payment.price_back_tail}</span
+                >
+              </span>
+            </td>
+          </tr>
+          <tr class="{$payment.paymethod_display|display}">
+            <th scope="row">결제수단</th>
+            <td>
+              <strong>{$payment.paymethod}</strong>
+              <div class="gBlank5">
+                {$payment.paymethod_detail}
+                <p class="gBlank5">
+                  <a
+                    target="_blank"
+                    href="{$payment.bank_url}"
+                    class="btnNormal {$payment.display_banking|display}"
+                    >인터넷뱅킹 바로가기</a
+                  >
+                </p>
+                <p class="gBlank5">
+                  <a
+                    target="_blank"
+                    href="{$payment.pay_extra_url}"
+                    class="btnNormal {$payment.paymenturl_display|display}"
+                    id="{$payment.btn_payment_link_id}"
+                    >결제사이트 바로가기</a
+                  >
+                </p>
+                <p class="gBlank5">
+                  <a
+                    href="#none"
+                    class="btnNormal {$payment.landingpayment_management_display|display}"
+                    onclick="{$payment.landingpayment_management}"
+                    >관리</a
+                  >
+                </p>
+              </div>
+            </td>
+          </tr>
+          <tr class="{$payment.eguarantee_display|display}">
+            <th scope="row">전자보증보험<br />서비스정보</th>
+            <td>{$payment.eguarantee_detail}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <table class="{$order.rental_display|display}">
+        <caption>
+          결제정보
+        </caption>
+        <tbody>
+          <tr>
+            <th scope="row">월 렌탈 금액</th>
+            <td>
+              <span class="gSpace20">
+                <span class="txt14">{$order.rental_amount}원</span>
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">렌탈 기간</th>
+            <td>
+              <span class="gSpace20">
+                <span class="txt14">{$order.rental_period}개월</span>
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">결제 수단</th>
+            <td>
+              <span class="gSpace20">
+                <span class="txt14">{$payment.paymethod}</span>
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

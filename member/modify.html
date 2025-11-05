@@ -1,0 +1,163 @@
+<!--@layout(/layout/basic/layout.html)-->
+
+<div class="sh12-member-wrap sh12-join sh12-table sh12-addr">
+  <div class="titleArea">
+    <h2>회원 정보 수정</h2>
+  </div>
+
+  <div module="member_edit">
+    <!--
+					$login_page = /member/login.html
+					$isRuleBasedAddrForm = T
+		-->
+    <!--@css(/css/module/member/edit.css)-->
+    <!--@js(/js/module/member/join.js)-->
+
+    <!-- 회원인증 -->
+    <!--@import(./modufy/certification.html)-->
+
+    <div class="sh12-title-flex {$display_base_column_title|display}">
+      <h3>기본정보</h3>
+      <p><span class="sh12-req"></span>필수항목</p>
+    </div>
+    <!--@import(./modify/base.html)-->
+
+    <div class="sh12-title-flex {$display_add_title|display}">
+      <h3>추가정보</h3>
+      <p><span class="sh12-req"></span>필수항목</p>
+    </div>
+    <!--@import(/member/join/member_add.html)-->
+
+    <div module="member_editInformation">
+      <h3>제3자 정보제공 동의현황</h3>
+      <div class="ec-base-table typeList">
+        <table>
+          <caption>
+            제3자 정보제공 동의현황
+          </caption>
+          <colgroup>
+            <col style="width: auto" />
+            <col style="width: 15%" />
+            <col style="width: 25%" />
+            <col style="width: 15%" />
+            <col style="width: 12%" />
+            <col style="width: 12%" />
+            <col style="width: 12%" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">제공서비스</th>
+              <th scope="col">제공받는 자</th>
+              <th scope="col">개인정보 이용 목적</th>
+              <th scope="col">제공하는<br />개인정보 항목</th>
+              <th scope="col">보유기간</th>
+              <th scope="col">동의여부</th>
+              <th scope="col">동의/철회</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                {$app_name}<br /><span class="line">({$sa_av_version})</span>
+              </td>
+              <td>{$perinfo_offer}</td>
+              <td>{$perinfo_purpose}</td>
+              <td>{$perinfo_item}</td>
+              <td class="center">{$perinfo_retain}</td>
+              <td class="center">{$perinfo_status}</td>
+              <td class="center">{$perinfo_button}</td>
+            </tr>
+            <tr>
+              <td>
+                {$app_name}<br /><span class="line">({$sa_av_version})</span>
+              </td>
+              <td>{$perinfo_offer}</td>
+              <td>{$perinfo_purpose}</td>
+              <td>{$perinfo_item}</td>
+              <td class="center">{$perinfo_retain}</td>
+              <td class="center">{$perinfo_status}</td>
+              <td class="center">{$perinfo_button}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="info">
+        - 정보제공에 대한 동의여부를 변경할 수 있으며, 철회 시 일부 서비스
+        사용이 불가할 수 있습니다.
+      </p>
+    </div>
+
+    <div module="member_editConsignment">
+      <h3>처리위탁 동의현황</h3>
+      <div class="ec-base-table typeList">
+        <table>
+          <caption>
+            처리위탁 동의현황
+          </caption>
+          <colgroup>
+            <col style="width: auto" />
+            <col style="width: 20%" />
+            <col style="width: 30%" />
+            <col style="width: 12%" />
+            <col style="width: 12%" />
+            <col style="width: 12%" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">제공서비스</th>
+              <th scope="col">위탁받은 자</th>
+              <th scope="col">위탁업무의 내용</th>
+              <th scope="col">보유기간</th>
+              <th scope="col">동의여부</th>
+              <th scope="col">동의/철회</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                {$app_name}<br /><span class="line">({$sa_av_version})</span>
+              </td>
+              <td>{$trust_target}</td>
+              <td>{$trust_work}</td>
+              <td class="center">{$trust_retain}</td>
+              <td class="center">{$trust_status}</td>
+              <td class="center">{$trust_button}</td>
+            </tr>
+            <tr>
+              <td>
+                {$app_name}<br /><span class="line">({$sa_av_version})</span>
+              </td>
+              <td>{$trust_target}</td>
+              <td>{$trust_work}</td>
+              <td class="center">{$trust_retain}</td>
+              <td class="center">{$trust_status}</td>
+              <td class="center">{$trust_button}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="info">
+        - 처리위탁에 대한 동의여부를 변경할 수 있으며, 철회 시 일부 서비스
+        사용이 불가할 수 있습니다.
+      </p>
+    </div>
+
+    <!-- <div class="sh12-title-flex">
+      <h3>이용약관 동의</h3>
+    </div> -->
+
+    <!--@import(./modify/agree.html)-->
+
+    <div class="sh12-btn-flex-fix">
+      <a href="#none" class="btnSubmitFix sizeL" onclick="{$action_func_join}"
+        >완료</a
+      >
+    </div>
+    <p class="leave">
+      <a href="#none" class="line" onclick="{$action_func_del}">회원탈퇴</a>
+    </p>
+
+    <!-- 회원탈퇴 레이어 -->
+    <!--@import(./modify/leave.html)-->
+  </div>
+</div>

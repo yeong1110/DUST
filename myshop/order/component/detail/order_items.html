@@ -1,0 +1,119 @@
+<div class="orderArea {$order.product_price_display|display}">
+  <!--@js(/assets/js/myshop/changeDateType.js)-->
+  <div class="sh12-table-myshop-detail">
+    <table class="{$basic_display|display}">
+      <caption>
+        기본배송
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">이미지</th>
+          <th scope="col">상품정보</th>
+          <th scope="col">수량</th>
+          <th scope="col">상품구매금액</th>
+          <th scope="col">배송구분</th>
+          <th scope="col">주문처리상태</th>
+          <th scope="col">취소/교환/반품</th>
+        </tr>
+      </thead>
+      <tfoot class="sh12-mob">
+        <tr>
+          <td class="number">
+            <p class="order-date sh12-date">{$order.date}</p>
+            <p class="order-id">
+              {$order.order_id}
+              <span
+                module="Myshop_OrderHistoryDetailBasic"
+                class="status"
+                data-status="{$status}"
+                >{$status}</span
+              >
+            </p>
+          </td>
+        </tr>
+      </tfoot>
+      <tbody module="Myshop_OrderHistoryDetailBasic">
+        <!--@import(./order_item_list.html)-->
+        <!--@import(./order_item_list.html)-->
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sh12-table-myshop-detail">
+    <table class="{$individual_display|display}">
+      <caption>
+        개별배송
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">이미지</th>
+          <th scope="col">상품정보</th>
+          <th scope="col">수량</th>
+          <th scope="col">상품구매금액</th>
+          <th scope="col">배송구분</th>
+          <th scope="col">주문처리상태</th>
+          <th scope="col">취소/교환/반품</th>
+        </tr>
+      </thead>
+      <tfoot class="sh12-mob">
+        <tr>
+          <td class="number">
+            <p class="order-date sh12-date">{$order.date}</p>
+            <p class="order-id">
+              {$order.order_id}
+              <span
+                module="Myshop_OrderHistoryDetailIndividual"
+                class="status"
+                data-status="{$status}"
+                >{$status}</span
+              >
+            </p>
+          </td>
+        </tr>
+      </tfoot>
+      <tbody module="Myshop_OrderHistoryDetailIndividual">
+        <!--@import(./order_item_list.html)-->
+        <!--@import(./order_item_list.html)-->
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sh12-table-myshop-detail">
+    <table class="{$oversea_display|display}">
+      <caption>
+        해외배송
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">이미지</th>
+          <th scope="col">상품정보</th>
+          <th scope="col">수량</th>
+          <th scope="col">상품구매금액</th>
+          <th scope="col">배송구분</th>
+          <th scope="col">주문처리상태</th>
+          <th scope="col">취소/교환/반품</th>
+        </tr>
+      </thead>
+      <tfoot class="sh12-mob">
+        <tr>
+          <td class="number">
+            <p class="order-date sh12-date">{$order.date}</p>
+            <p class="order-id">
+              {$order.order_id}
+              <span
+                module="Myshop_OrderHistoryDetailOversea"
+                class="status"
+                data-status="{$status}"
+                >{$status}</span
+              >
+            </p>
+          </td>
+        </tr>
+      </tfoot>
+      <tbody module="Myshop_OrderHistoryDetailOversea">
+        <!--@import(./order_item_list.html)-->
+        <!--@import(./order_item_list.html)-->
+      </tbody>
+    </table>
+  </div>
+</div>

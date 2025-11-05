@@ -1,0 +1,131 @@
+<!--@layout(/layout/basic/layout.html)-->
+<div module="board_ReadPackage_4">
+  <div module="board_title_4">
+    <p>{$board_title}</p>
+  </div>
+
+  <div module="board_Product_4" class="sh12-board-product">
+    <!--@import(/board/component/product.html)-->
+  </div>
+
+  <div module="board_read_4" class="{$block_target_class}" {$block_data_attr}>
+    <!--
+            $login_page_url = /member/login.html
+            $deny_access_url = /board/product/list.html
+        -->
+    <!--@import(/board/component/read.html)-->
+    <!--@import(/board/component/read/button_custom.html)-->
+  </div>
+</div>
+
+<div module="board_CommentPackage_4">
+  <div module="board_commentlist_4">
+    <!--
+            $delete_page_url = /board/product/comment_del.html
+            $delete_success_url = /board/product/read.html
+        -->
+    <h3 class="boxTitle">댓글</h3>
+    <!--@import(/board/component/comment/list.html)-->
+
+    <!--@import(/board/image_popup.html)-->
+
+    <div class="sh12-btn-sb typeBG spam {$config.is_admin|display}">
+      <span class="gLeft">
+        <a
+          href="#none"
+          onclick="{$action_spam}"
+          class="btnNormal btnFix sizeM {$is_global_display|display}"
+          >스팸신고</a
+        >
+        <a
+          href="#none"
+          onclick="{$action_spam_cancle}"
+          class="btnNormal btnFix {$is_global_display|display}"
+          >스팸해제</a
+        >
+      </span>
+    </div>
+  </div>
+
+  <div module="board_commentpaging_4" class="ec-base-paginate">
+    <a href="{$param_prev}"
+      ><img
+        src="//img.echosting.cafe24.com/skin/base/common/btn_page_prev2.gif"
+        alt="이전 페이지"
+    /></a>
+    <ol>
+      <li><a href="{$param_num}" class="{$param_class}">{$page_num}</a></li>
+      <li><a href="{$param_num}" class="{$param_class}">{$page_num}</a></li>
+    </ol>
+    <a href="{$param_next}"
+      ><img
+        src="//img.echosting.cafe24.com/skin/base/common/btn_page_next2.gif"
+        alt="다음 페이지"
+    /></a>
+  </div>
+
+  <div module="board_commentform_4">
+    <!--@import(/board/component/comment/modify.html)-->
+  </div>
+
+  <div module="board_commentformsecret_1002">
+    <p class="sh12-secret-btn">
+      <label class="input-label">비밀번호</label>
+      {$form.secure_password}
+      <span class="sh12-secret-btn">
+        <a
+          href="#none"
+          class="btnNormal btnFix sizeS"
+          onclick="{$action_secret_submit}"
+          >확인</a
+        >
+        <a
+          href="#none"
+          class="btnNormal btnFix sizeS"
+          onclick="{$action_secret_cancel}"
+          >취소</a
+        >
+      </span>
+    </p>
+  </div>
+
+  <div module="board_commentwrite_4">
+    <!-- 댓글권한 있음 -->
+    <!--@import(/board/component/comment/write.html)-->
+    <!-- 댓글권한 없음 -->
+    <div class="{$comment_write_display_none|display}">
+      <p class="sh12-comment-grade">
+        {$comment_auth_name}에게만 댓글 작성 권한이 있습니다.
+      </p>
+    </div>
+  </div>
+
+  <div module="board_commentreply_4">
+    <!-- 댓글권한 있음 -->
+    <!--@import(/board/component/comment/reply.html)-->
+    <!-- 댓글권한 없음 -->
+    <div class="{$comment_write_display_none|display}">
+      <p class="sh12-comment-grade">
+        {$comment_auth_name}에게만 댓글 작성 권한이 있습니다.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div module="board_movement_4">
+  <ul>
+    <li class="prev {$prev_display|display}">
+      <strong>이전글</strong
+      ><a href="{$link_board_detail_prev}">{$prev_subject}</a>
+    </li>
+    <li class="next {$next_display|display}">
+      <strong>다음글</strong
+      ><a href="{$link_board_detail_next}">{$next_subject}</a>
+    </li>
+  </ul>
+</div>
+
+<!-- 관리자 전용 메뉴 -->
+<!--@import(/board/component/config/board_move.html)-->
+<!-- // 관리자 전용 메뉴 -->
+<!--@define(cmc_log)-->

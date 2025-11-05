@@ -1,0 +1,9 @@
+.vscode
+.git
+**/.vscode/**
+**/.git/**
+**/assets/mv/**
+**/tailwind.config.js
+**/order/ec_orderform/**
+**/js/module/order/ec_orderform/**
+**/css/module/order/ec_orderform/**

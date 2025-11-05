@@ -1,0 +1,71 @@
+.ec-base-paginate{
+	margin-top: 40px;
+	text-align: center;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	ol{
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+	li{
+		a{
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: 6px;
+			@include fontConfig($fs-sub, $lh-sub){
+				color: var(--black400);
+			}
+			&.this{
+				color: var(--black900);
+				font-weight: 500;
+			}
+		}
+	}
+	img{
+		display: none;
+	}
+	a{
+		&.nolink{
+			cursor: default;
+		}
+		&:has(>img[alt^="첫"]){
+			display: none;
+		}
+		&:has(>img[alt^="이전"]){
+			&::before{
+				content: "";
+				@include icon(){
+					background-image: icon(pagiLeft,939598);
+				}
+			}
+		}
+		&:has(>img[alt^="다음"]){
+			&::before{
+				content: "";
+				@include icon(){
+					background-image: icon(pagiLeft,939598);
+					transform: rotate(180deg);
+				}
+			}
+		}
+		&:has(>img[alt^="마지막"]){
+			display: none;
+		}
+	}
+	&.typeSub{
+		@extend .ec-base-paginate;
+	}
+}
+
+/* typeSub */
+// .ec-base-paginate.typeSub ol { margin:0 15px; vertical-align:middle; }
+// .ec-base-paginate.typeSub li { font-size:12px; border:0; }
+// .ec-base-paginate.typeSub img { vertical-align:middle; }
+// .ec-base-paginate.typeSub li a { width:auto; margin:0 5px 0; padding:2px; color:#353535; background:none; }
+// .ec-base-paginate.typeSub li a.this { color:#008bcc; text-decoration:underline; border:0; }
+// .ec-base-paginate.typeSub .first { margin-right:3px; }
+// .ec-base-paginate.typeSub .last { margin-left:3px; }

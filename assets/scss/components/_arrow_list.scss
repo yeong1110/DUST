@@ -1,0 +1,22 @@
+.sh12-arrow-list{
+	width: 100%;
+	border-top: 1px solid var(--black900);
+	li{
+		position: relative;
+		a{
+			padding: 15px 12px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			font-weight: 500;
+			border-bottom: 1px solid var(--black200);
+			&::after{
+				content: "";
+				@include icon(){
+					background-image: icon(arrowMove, 1b1d1f);
+					transform: rotate(90deg);
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,129 @@
+.xans-myshop-orderhistoryhead {
+  fieldset {
+		padding: 16px 24px;
+		margin-bottom: 8px;
+		display: flex;
+		gap: 92px;
+		border: 1px solid var(--black100);
+		@include deviceMedium(){
+			flex-wrap: wrap;
+			gap: 8px;
+		}
+		@include deviceSmall(){
+			padding: 0;
+			border: 0;
+		}
+		
+		// 과거주문기록
+		&.past{
+			justify-content: center;
+			gap: 8px;
+		}
+
+		> div{
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			@include deviceMedium(){
+				flex-wrap: wrap;
+				width: 100%;
+			}
+		}
+    
+		// 주문처리상태 기간버튼
+    .period {
+			display: flex;
+			align-items: center;
+      gap: 4px;
+			li{
+				&.active a{
+					color: var(--black900);
+					border-color: var(--black900);
+				}
+			}
+      a {
+				position: relative;
+				width: 48px;
+				color: var(--black600);
+				border: 1px solid var(--black200);
+      }
+    }
+  }
+  
+	// select
+  .stateSelect {
+		width: clamp(120px, 17vw, 161px);
+		select{
+			min-width: 100%;
+		}
+		@include deviceSmall(){
+			width: 100%;
+			flex: 1;
+		}
+  }
+  .periodSelect {
+		width: clamp(120px, 17vw, 161px);
+		select{
+			min-width: 100%;
+		}
+  }
+	.sh12-drop-title{
+		min-width: 77px;
+	}
+  
+	// info
+  > ul {
+    margin: 10px 0 0;
+		@include fontConfig($fs-sub, 18px){
+			color: var(--black500);
+		}
+    
+    li {
+      padding: 0 0 0 9px;
+      background: url("//img.echosting.cafe24.com/skin/base/common/ico_square2.gif") no-repeat 4px 7px;
+    }
+  }
+
+	// datepicker
+	.date-wrap{
+		display: flex;
+		align-items: center;
+		padding: 1px 8px;
+		border: 1px solid var(--black200);
+		@include deviceSmall(){
+			flex: 34%;
+		}
+		>button{
+			&::before{
+				content: "";
+				@include icon(){
+					background-image: icon(datePicker, 1B1D1F);
+					width: 24px;
+					height: 24px;
+				}
+			}
+			img{
+				display: none;
+			}
+		}
+		.fText {
+			border: 0;
+    }
+	}
+
+	// 버튼구역
+	.btnSubmit{
+		position: relative;
+		width: 60px;
+		@include deviceSmall(){
+			width: 100%;
+			flex: 1;
+		}
+	}
+	#order_search_btn{
+		position: absolute;
+		opacity: 0;
+		width: 100%;
+		height: 100%;
+	}
+}

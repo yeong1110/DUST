@@ -1,0 +1,35 @@
+<!--@layout(/layout/basic/layout.html)-->
+<div module="board_writePackage_9">
+  <!--@css(/css/module/board/writePackage_9.css)-->
+  <div module="board_title_9">
+    <p>Q&A WRITE</p>
+  </div>
+
+  <div module="board_write_9">
+    <!--
+            $write_success_url = /board/consult/list.html
+            $login_page_url = /member/login.html
+        -->
+    <!--@import(/board/component/write.html)-->
+
+    <div class="sh12-btn-sb">
+      <span>
+        <span class="{$config.is_admin|display}"
+          ><a
+            href="#none"
+            class="btnNormal sizeL"
+            onclick="{$action_comment_admin}"
+            >관리자 답변보기</a
+          ></span
+        >
+        <a href="{$link_board_list}" class="btnNormal sizeL">목록</a>
+      </span>
+      <span>
+        <a href="{$link_board_list}" class="btnBasic sizeL">취소</a>
+        <a href="#none" class="btnSubmit sizeL" onclick="{$action_write}"
+          >등록</a
+        >
+      </span>
+    </div>
+  </div>
+</div>

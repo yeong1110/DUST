@@ -1,0 +1,18 @@
+@function grid($templete) {
+	$gridList: ( 
+	myshopOrderList: 156px 119px 1fr 80px repeat(3, 130px),	
+	myshopOrderListOld: repeat(auto-fit, minmax(100px, 1fr)),
+	myshopOrderDetail: min(120px,8vw) 1.8fr 0.2fr 0.5fr 0.4fr 0.5fr 0.6fr,
+	gift: 75px 1fr,
+	myshopRefund: 0.6fr 16px min(75px,8vw) 1.8fr 0.2fr 0.5fr 0.4fr 0.5fr,
+	myshopRefundReq: min(120px,8vw) 1.8fr 0.5fr 0.4fr 0.5fr 0.5fr,
+	wishList: 24px min(75px,8vw) 1.8fr 0.5fr 0.5fr,
+	mile: 1fr 1fr 1fr 3fr,
+	mileCoupon: 1fr 1fr 1fr 1fr 3fr,
+	Coupon: 40px 2fr 1fr 1fr 1fr 1fr 1fr 2.5fr,
+	myBoard: minmax(38px, 70px) 120px 1fr 120px 92px,
+	myAddr: 40px 0.6fr 1fr 1fr 1.2fr 3fr 1fr,
+	);
+	$gridTemplete: map-get($gridList, $templete);
+	@return $gridTemplete;
+}

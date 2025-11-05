@@ -1,0 +1,81 @@
+<div
+  id="{$pickup_detail_id}"
+  class="sh12-table sh12-addr {$pickup_detail_display|display}"
+>
+  <div class="title">
+    <h3>수거지 정보</h3>
+  </div>
+  <table>
+    <caption>
+      수거지 정보
+    </caption>
+    <tbody>
+      <tr>
+        <th scope="row">수거지 선택</th>
+        <td>{$form.sameaddr}</td>
+      </tr>
+      <tr
+        id="{$pickup_sameaddr_id}"
+        class="{$pickup_order_address_display|display}"
+      >
+        <th scope="row">수거지 주소</th>
+        <td>
+          {$r_name}<br />
+          ({$r_zipcode}) {$r_addr1} {$r_addr2}<br />
+          {$r_phone1} | {$r_phone2}<br />
+        </td>
+      </tr>
+      <tr id="{$pickup_name_id}" class="{$pickup_name_display|display}">
+        <th scope="row">
+          이름
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            alt="필수"
+          />
+        </th>
+        <td>{$form.pickup_name}</td>
+      </tr>
+      <tr id="{$pickup_address_id}" class="{$pickup_address_display|display}">
+        <th scope="row">
+          수거지 주소
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            alt="필수"
+          />
+        </th>
+        <td>{$form.address}</td>
+      </tr>
+      <tr id="{$pickup_phone1_id}" class="{$pickup_phone1_display|display}">
+        <th scope="row">
+          일반전화
+          <span
+            class="sh12-req {$is_pickup_phone1_required_display|display}"
+          ></span>
+        </th>
+        <td><div class="input-flex-wrap">{$form.pickup_phone1_}</div></td>
+      </tr>
+      <tr id="{$pickup_phone2_id}" class="{$pickup_phone2_display|display}">
+        <th scope="row">
+          휴대전화
+          <span
+            class="sh12-req {$is_pickup_phone2_required_display|display}"
+          ></span>
+        </th>
+        <td><div class="input-flex-wrap">{$form.pickup_phone2_}</div></td>
+      </tr>
+      <tr
+        id="{$pickup_delivery_info_id}"
+        class="{$delivery_info_offer_display|display}"
+      >
+        <th scope="row">배송정보제공방침</th>
+        <td>
+          {$form.delivery_info_offer_content}
+          <p class="grid">
+            <span class="question">배송정보제공방침에 대하여 동의하십니까?</span
+            >{$form.delivery_info_offer_check}
+          </p>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

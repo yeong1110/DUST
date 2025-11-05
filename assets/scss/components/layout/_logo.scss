@@ -1,0 +1,60 @@
+//로고 색 변경
+//메인 로고
+@mixin logoBlock($white-display, $black-display) {
+  &-white {
+    display: $white-display;
+  }
+  &-black {
+    display: $black-display;
+  }
+}
+
+//메인 로고
+.sh12-main {
+  .sh12-head-logo {
+    @include logoBlock(flex, none);
+    @include deviceMedium() {
+      @include logoBlock(none, none);
+    }
+  }
+}
+
+//레이아웃 로고
+.sh12-head {
+  &-logo {
+    @include logoBlock(none, flex);
+    a {
+      display: flex;
+      max-width: 100%;
+      @include devicePC() {
+        font-size: 0;
+        text-indent: -9999px;
+      }
+    }
+    @include deviceMedium() {
+      @include logoBlock(none, none);
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      a {
+        color: var(--color);
+        @include fontConfig(1.8rem, 31px);
+        text-wrap-mode: nowrap;
+      }
+    }
+  }
+  &.open {
+    .sh12-head-logo {
+      @include deviceMedium() {
+      }
+    }
+  }
+}
+
+//푸터 로고
+.sh12-foot {
+  .sh12-foot-logo {
+    @include logoBlock(none, flex);
+  }
+}

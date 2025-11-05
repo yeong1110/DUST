@@ -1,0 +1,262 @@
+<div class="sh12-table">
+  <table>
+    <caption>
+      회원 기본정보
+    </caption>
+    <tbody>
+      <tr class="{$display_use_id|display}">
+        <th scope="row">아이디 <span class="sh12-req"></span></th>
+        <td>
+          {$form.member_id} {$form.user_id_dupl}
+          <p class="sh12-info-text">(영문소문자/숫자, 4~16자)</p>
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">
+          {$display_passwd_title}
+          <span
+            class="sh12-req {$display_is_none_certification|display}"
+          ></span>
+        </th>
+        <td>
+          <div class="eTooltip">
+            {$form.passwd}
+            <div
+              class="ec-base-tooltip typeUpper {$display_is_passwd_speech_bubble|display}"
+            >
+              <div class="content">
+                <strong class="txtWarn">※ {$passwd_terms}</strong>
+                <ul class="ec-base-help typeDash gBlank10 txtWarn">
+                  {$passwd_chk_info}
+                </ul>
+              </div>
+              <a href="#none" class="btnClose"
+                ><img
+                  src="//img.echosting.cafe24.com/skin/base/common/btn_close_tip.gif"
+                  alt="닫기"
+              /></a>
+              <span class="edge"></span>
+            </div>
+          </div>
+          <p class="sh12-info-text">{$passwd_type_desc}</p>
+        </td>
+      </tr>
+      <tr class="{$display_is_none_certification|display}">
+        <th scope="row" class="sh12-req">비밀번호 확인</th>
+        <td>
+          {$form.user_passwd_confirm}
+          <span id="{$pwConfirmMsg_id}" class="sh12-info-text"></span>
+        </td>
+      </tr>
+      <tr class="{$display_is_certification|display}">
+        <th scope="row">새 비밀번호</th>
+        <td>
+          <div class="eTooltip">
+            {$form.new_passwd}
+            <div class="ec-base-tooltip typeUpper">
+              <div class="content">
+                <strong class="txtWarn">※ {$passwd_terms}</strong>
+                <ul class="ec-base-help typeDash gBlank10 txtWarn">
+                  {$passwd_chk_info}
+                </ul>
+              </div>
+              <a href="#none" class="btnClose"
+                ><img
+                  src="//img.echosting.cafe24.com/skin/base/common/btn_close_tip.gif"
+                  alt="닫기"
+              /></a>
+              <span class="edge"></span>
+            </div>
+          </div>
+          <p class="sh12-info-text">{$passwd_type_desc}</p>
+        </td>
+      </tr>
+      <tr class="{$display_is_certification|display}">
+        <th scope="row">새 비밀번호 확인</th>
+        <td>
+          {$form.new_passwd_confirm}
+          <span id="{$newPwConfirmMsg_id}" class="sh12-info-text"></span>
+        </td>
+      </tr>
+      <tr class="{$display_hint|display}">
+        <th scope="row" class="sh12-req">비밀번호 확인 질문</th>
+        <td>{$form.hint}</td>
+      </tr>
+      <tr class="{$display_hint_answer|display}">
+        <th scope="row" class="sh12-req">비밀번호 확인 답변</th>
+        <td>{$form.hint_answer}</td>
+      </tr>
+      <tr class="{$display_name|display}">
+        <th scope="row" id="{$name_title}" class="sh12-req">이름</th>
+        <td>{$form.name}</td>
+      </tr>
+      <tr class="{$display_eng_name|display}">
+        <th scope="row">
+          이름(영문)
+          <span class="sh12-req {$display_required_name_en|display}"></span>
+        </th>
+        <td>
+          {$form.name_en}
+          <p class="sh12-info-text">이름 - 성 형식으로 입력해 주세요.</p>
+        </td>
+      </tr>
+      <tr class="{$display_foreigner_ssn|display}">
+        <th scope="row">{$foreigner_type}</th>
+        <td>{$foreigner_ssn}</td>
+      </tr>
+      <tr class="{$display_coroperate|display}">
+        <th scope="row" class="sh12-req">법인명</th>
+        <td>{$coroperate_name}</td>
+      </tr>
+      <tr class="{$display_coroperate|display}">
+        <th scope="row" class="sh12-req">법인번호</th>
+        <td>{$coroperate_ssn}</td>
+      </tr>
+      <tr class="{$display_company|display}">
+        <th scope="row" class="sh12-req">상호명</th>
+        <td>{$form.cname}</td>
+      </tr>
+      <tr class="{$display_company|display}">
+        <th scope="row" class="sh12-req">사업자번호</th>
+        <td>
+          {$form.cssn}
+          <a
+            href="#none"
+            class="btnEm sizeM {$display_cssn_dupl|display}"
+            onclick="{$action_cssn_dupl}"
+            >중복확인</a
+          >
+          <span id="{$cssnMsg_id}" class="sh12-info-text"></span>
+        </td>
+      </tr>
+      <tr class="{$display_company|display}">
+        <th scope="row" class="sh12-req">업태</th>
+        <td>{$form.company_condition}</td>
+      </tr>
+      <tr class="{$display_company|display}">
+        <th scope="row" class="sh12-req">종목</th>
+        <td>{$form.company_line}</td>
+      </tr>
+      <tr class="{$display_nation|display}">
+        <th scope="row" class="sh12-req">국적</th>
+        <td>{$form.citizenship}</td>
+      </tr>
+      <tr class="{$display_addr|display}">
+        <th scope="row">
+          주소
+          <span class="sh12-req {$display_required_address|display}"></span>
+        </th>
+        <td>{$form.address}</td>
+      </tr>
+      <tr class="{$display_phone|display}">
+        <th scope="row">
+          일반전화<span
+            class="sh12-req {$display_required_phone|display}"
+          ></span>
+        </th>
+        <td class="input-flex-wrap">{$form.phone}</td>
+      </tr>
+      <tr class="{$display_mobile|display}">
+        <th scope="row">
+          휴대전화
+          <span class="sh12-req {$display_required_cell|display}"></span>
+        </th>
+        <td>
+          <div class="input-flex-wrap">{$form.mobile}</div>
+          <button
+            type="button"
+            class="btnEm sizeM {$display_verify_mobile|display}"
+            id="{$btn_action_verify_mobile}"
+            onclick="{$action_verify_mobile}"
+          >
+            번호인증
+          </button>
+          <p
+            class="sh12-info-text error {$bDisplayMobileVerifyInfoDefault|display}"
+            id="{$result_send_verify_mobile_fail}"
+          ></p>
+          <ul
+            class="sh12-info-text {$bDisplayMobileVerifyInfoDefault|display}"
+            id="{$result_send_verify_mobile_success}"
+          >
+            <li>인증번호가 발송되었습니다.</li>
+            <li>인증번호를 받지 못하셨다면 휴대폰 번호를 확인해 주세요.</li>
+          </ul>
+        </td>
+      </tr>
+      <tr
+        class="{$display_verify_mobile_confirm|display}"
+        id="{$confirm_verify_mobile}"
+      >
+        <th scope="row" class="sh12-req">인증번호</th>
+        <td>
+          <div class="verify input-wrap">
+            <div class="input-flex-wrap">
+              {$form.verify_sms_number}
+              <button
+                type="button"
+                class="btnEm sizeM"
+                id="{$btn_verify_mobile_confirm}"
+                onclick="{$action_verify_mobile_confirm}"
+              >
+                확인
+              </button>
+            </div>
+            <span class="time sh12-info-text error" id="{$expiryTime}"></span>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <th scope="row" class="sh12-req">이메일</th>
+        <td>
+          {$form.email} <span id="{$emailMsg_id}" class="sh12-info-text"></span>
+          <p class="sh12-info-text {$display_is_email_auth_info|display}">
+            이메일 주소 변경 시 로그아웃 후 재인증을 하셔야만 로그인이
+            가능합니다.<br />인증 메일은 24시간 동안 유효하며, 유효 시간이
+            만료된 후에는 가입 정보로 로그인 하셔서 재발송 요청을 해주시기
+            바랍니다.
+          </p>
+        </td>
+      </tr>
+      <tr class="{$display_is_sms|display}">
+        <th scope="row" class="sh12-req">SMS 수신여부</th>
+        <td>
+          {$form.is_sms}
+          <p class="sh12-info-text">
+            쇼핑몰에서 제공하는 유익한 이벤트 소식을 SMS로 받으실 수 있습니다.
+          </p>
+        </td>
+      </tr>
+
+      <tr class="{$display_is_news_mail|display}">
+        <th scope="row" class="sh12-req">이메일 수신여부</th>
+        <td>
+          {$form.is_news_mail}
+          <p class="sh12-info-text">
+            쇼핑몰에서 제공하는 유익한 이벤트 소식을 이메일로 받으실 수
+            있습니다.
+          </p>
+        </td>
+      </tr>
+      <tr class="{$display_is_lifetime|display}">
+        <th scope="row">평생회원</th>
+        <td>
+          {$form.is_lifetime}
+          <ul class="sh12-info-text">
+            <li>
+              평생회원은 <strong>{$mall_name}</strong> 회원 탈퇴시까지
+              휴면회원으로 전환되지 않습니다.
+            </li>
+            <li class="{$display_is_lifetime_benefit|display}">
+              지금 평생회원으로 전환하시면 쿠폰혜택을 드립니다.(전환시 최초 1회)
+            </li>
+            <li class="{$display_is_lifetime_benefit_member|display}">
+              평생회원 쿠폰혜택을 받으신 경우, 3개월간 평생회원을 유지하셔야
+              합니다.
+            </li>
+          </ul>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

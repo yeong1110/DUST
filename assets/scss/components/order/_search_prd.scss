@@ -1,0 +1,22 @@
+// 상품검색 레이어
+.xans-myshop-ordersearchproductform{
+	.searchArea{
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		> div{
+			flex: 100%;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+	}
+	.listCtrl{
+		margin-top: 12px;
+		padding-bottom: 8px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		border-bottom: 1px solid var(--black100);
+	}
+}

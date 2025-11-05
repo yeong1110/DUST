@@ -1,0 +1,21 @@
+<tr>
+	<td colspan="6" class="subject">{$subject}</td>
+</tr>
+<tr class="sh12-table-consult-border">
+	<th scope="row">작성자</th>
+	<td>
+		{$writer}
+		<span class="{$config.display_ip|display}">(ip:{$ip})</span>
+	</td>
+	<th scope="row">답변여부</th>
+	<td>{$consult}</td>
+	<th scope="row" class="{$config.use_date|display}">문의일시</th>
+	<td colspan="3" class="{$config.use_date|display}">
+		{$write_date|date:Y-m-d}
+	</td>
+</tr>
+<tr class="sh12-table-consult-contents">
+	<td colspan="6">
+		<div class="detail">{$content}{$content_image}</div>
+	</td>
+</tr>

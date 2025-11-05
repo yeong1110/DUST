@@ -1,0 +1,45 @@
+<div
+  class="{$display_privacy_optional|display} sh12-join-agree-box agreeArea on"
+>
+  <h3 class="sh12-join-agree-title">
+    {$form.agree_privacy_optional_check}<label
+      class="check"
+      for="agree_privacy_optional_check0"
+      >개인정보 수집 및 이용 동의 <span class="">(선택)</span></label
+    ><i
+      aria-hidden="true"
+      class="sh12-join-agree-toggle icoArrowBottom btnToggle"
+    ></i>
+  </h3>
+  <div class="sh12-join-agree-content">{$privacy_optional_desc}</div>
+</div>
+
+<div class="{$display_information|display} sh12-join-agree-box agreeArea">
+  <h3 class="sh12-join-agree-title">
+    {$form.agree_information_check}<label
+      class="check"
+      for="agree_information_check0"
+      >개인정보 제3자 제공 동의 <span class="">(선택)</span></label
+    ><i
+      aria-hidden="true"
+      class="sh12-join-agree-toggle icoArrowBottom btnToggle"
+    ></i>
+  </h3>
+  <div class="sh12-join-agree-content">{$information_desc}</div>
+</div>
+
+<div class="{$display_consignment|display} sh12-join-agree-box agreeArea">
+  <h3 class="sh12-join-agree-title">
+    {$form.agree_consignment_check}<label
+      class="check"
+      for="agree_consignment_check0"
+      >개인정보 처리 위탁 동의 <span class="">(선택)</span></label
+    ><i
+      aria-hidden="true"
+      class="sh12-join-agree-toggle icoArrowBottom btnToggle"
+    ></i>
+  </h3>
+  <div class="sh12-join-agree-content">{$consignment_desc}</div>
+</div>
+
+<!--@import(./join/agree_user.html)-->

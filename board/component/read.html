@@ -1,0 +1,81 @@
+<div class="sh12-table-read">
+  <table>
+    <caption>
+      게시판 상세
+    </caption>
+    <tbody>
+      <tr>
+        <th scope="row">제목</th>
+        <td class="{$block_content_class} subject">{$subject}</td>
+      </tr>
+
+      <tr>
+        <td colspan="2">
+          <ul class="etcArea">
+            <li>
+              <strong>작성자</strong>
+              {$member_icon} {$writer}
+              <span class="{$config.display_ip|display}">(ip:{$ip})</span>
+            </li>
+            <li class="{$config.use_date|display}">
+              <strong>작성일</strong>
+              <span class="txtNum">{$write_date|date:Y-m-d}</span>
+            </li>
+            <li>{$admin_mileage}</li>
+            <li class="{$config.is_use_point|display}">
+              <strong>평점</strong>
+              <img
+                src="//img.echosting.cafe24.com/skin/base/board/ico_point{$point_count}.gif"
+                alt="{$point_count}점"
+              />
+            </li>
+            <li class="{$config.is_use_recom|display}">
+              <strong>추천</strong>
+              <span class="txtNum"
+                >{$vote_count}
+                <a href="#none" class="btnNormal" onclick="{$action_vote}"
+                  ><img
+                    src="//img.echosting.cafe24.com/skin/base/common/btn_icon_recommend.gif"
+                    alt=""
+                  />
+                  추천</a
+                ></span
+              >
+            </li>
+            <li class="displaynone {$config.use_cnt|display}">
+              <strong>조회수</strong>
+              <span class="txtNum">{$hit_count}</span>
+            </li>
+          </ul>
+
+          <div class="detail {$block_content_class}">{$content}</div>
+          <div class="detail {$block_content_class} {$content_image|display}">
+            {$content_image}
+          </div>
+        </td>
+      </tr>
+
+      <tr class="attach {$config.use_attach|display}">
+        <th scope="row">첨부파일</th>
+        <td>{$attach_file}</td>
+      </tr>
+
+      <tr
+        class="password {$delete_button_auth|display} {$config.use_password|display}"
+      >
+        <th scope="row">비밀번호</th>
+        <td>
+          {$form.password}
+          <a href="#none" onclick="{$action_modify}" class="btnEm sizeS"
+            >수정</a
+          >
+          <a href="#none" onclick="{$action_delete}" class="btnNormal sizeS"
+            >삭제</a
+          >
+        </td>
+      </tr>
+
+      <!--@import(/board/report_popup.html)-->
+    </tbody>
+  </table>
+</div>

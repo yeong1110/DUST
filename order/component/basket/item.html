@@ -1,0 +1,179 @@
+<tr>
+  <td><input type="checkbox" id="{$chk_id}" name="{$chk_name}" /></td>
+  <td class="thumb gClearLine">
+    <a href="/product/detail.html{$param}"
+      ><img
+        src="{$img}"
+        onerror="this.src='//img.echosting.cafe24.com/thumb/img_product_small.gif';"
+        alt="{$name_alt}"
+    /></a>
+  </td>
+  <td class="left gClearLine">
+    <strong class="name" id="{$prod_id}">{$product_name_link}</strong>
+    {$icon} {$today_arrival_icon} {$pickup_icon} {$benefit_icons}<span
+      class="{$eng_name_display|display} engName"
+      >(영문명 : {$eng_name})</span
+    >
+
+    <p class="ec-base-help txtWarn txt11 {$exclusive_purchase_olny|display}">
+      단독구매상품
+    </p>
+
+    <ul class="option" module="Order_optionAll">
+      <li>
+        <strong class="{$product_name_display|display}">{$product_name}</strong
+        >{$option_str} <span class="{$qty_display|display}">({$qty}개)</span>
+        <span class="{$nplusevent_hide_display|display}"
+          ><a
+            href="#none"
+            onclick="{$action_option_change}"
+            class="btnNormal sizeXS {$option_change_display|display}"
+            >옵션변경</a
+          ></span
+        >
+      </li>
+      <li>
+        <strong class="{$product_name_display|display}">{$product_name}</strong
+        >{$option_str} <span class="{$qty_display|display}">({$qty}개)</span>
+        <span class="{$nplusevent_hide_display|display}"
+          ><a
+            href="#none"
+            onclick="{$action_option_change}"
+            class="btnNormal sizeXS {$option_change_display|display}"
+            >옵션변경</a
+          ></span
+        >
+      </li>
+    </ul>
+    <p class="gBlank5 {$subscription_show_display|display}">
+      <strong>배송주기</strong>
+      <span class="txtEm">{$subscription_option_str}</span>
+    </p>
+    <p class="gBlank5 {$subscription_show_display|display}">
+      <strong>배송횟수</strong>
+      <span class="txtEm">{$max_expected_pay_seq_str}</span>
+    </p>
+    <p class="gBlank5 {$product_weight_display|display}">
+      <strong>상품중량</strong> :
+      <span
+        >{$product_weight}kg * {$quantity}개 = {$total_product_weight}kg</span
+      >
+    </p>
+  </td>
+  <td class="right qty">
+    <span class="{$nplusevent_hide_display|display}">
+      <span class="ec-base-qty"
+        >{$form.quantity}<a
+          href="javascript:;"
+          class="up"
+          onclick="{$add_shortcut}"
+          ><img
+            src="//img.echosting.cafe24.com/skin/base/common/btn_quantity_up.gif"
+            alt="수량증가" /></a
+        ><a href="javascript:;" class="down" onclick="{$out_shortcut}"
+          ><img
+            src="//img.echosting.cafe24.com/skin/base/common/btn_quantity_down.gif"
+            alt="수량감소" /></a
+      ></span>
+    </span>
+    <!-- <span module="Order_optionAll" class="{$nplusevent_hide_display|display}"
+      ><a
+        href="#none"
+        onclick="{$action_option_change}"
+        class="btnNormal sizeXS {$option_change_display|display}"
+        >옵션변경</a
+      ></span
+    > -->
+    <span class="{$nplusevent_show_display|display}">{$quantity}</span>
+  </td>
+
+  <td class="price">
+    <span class="sh12-tablet">상품금액 : </span>
+    <div id="{$product_purchase_price_div_id}">
+      <strong
+        >{$product_purchase_price_front_head}{$product_purchase_price_front}{$product_purchase_price_front_tail}</strong
+      >
+      <p class="{$product_purchase_price_display|display}">
+        {$product_purchase_price_back_head}{$product_purchase_price_back}{$product_purchase_price_back_tail}
+      </p>
+    </div>
+  </td>
+
+  <td class="price" rowspan="{$product_discount_cnt}">
+    <span class="sh12-tablet {$use_basket_sale_price_display|display}"
+      >할인금액 :
+    </span>
+    <span class="{$product_discount_price_empty_text|display}"
+      >{$product_discount_price_empty_text}</span
+    >
+    <div
+      id="{$product_discount_price_id}"
+      class="{$use_basket_sale_price_display|display}"
+    >
+      <strong
+        ><span class="sale-mob"
+          >-{$product_discount_price_front_head}<span
+            id="{$product_discount_price_front_id}"
+            >{$product_discount_price_front}</span
+          ></span
+        >{$product_discount_price_front_tail}</strong
+      >
+      <p class="{$product_discount_price_ref_display|display}">
+        {$product_discount_price_back_head}{$product_discount_price_back}{$product_discount_price_back_tail}
+      </p>
+    </div>
+  </td>
+
+  <td class="ship right sh12-pc">
+    <div>{$delv_type_display}<br />{$product_delv_str}</div>
+  </td>
+
+  <td rowspan="{$delv_cnt}" class="ship sh12-pc">
+    <p class="{$delv_price_display|display}">
+      {$delv_price_front_head}{$delv_price_front}{$delv_price_front_tail}<span
+        class="{$delv_ref_display|display}"
+        ><br />{$delv_price_back_head}{$delv_price_back}{$delv_price_back_tail}</span
+      ><br />
+    </p>
+    {$delv_type}
+  </td>
+
+  <td class="sh12-tablet">
+    배송 :
+    <span class="{$delv_price_display|display}">
+      [{$delv_price_front_head}{$delv_price_front}{$delv_price_front_tail}]
+    </span>
+    [{$delv_type}] {$delv_type_display} {$product_delv_str}
+  </td>
+
+  <td class="button">
+    <span>
+      <a
+        href="javascript:;"
+        class="btnSubmit sizeS {$subscription_hide_display|display}"
+        onclick="{$action_buy_item}"
+        >주문하기</a
+      >
+    </span>
+    <span>
+      <a
+        href="javascript:;"
+        class="btnSubmit sizeS {$subscription_show_display|display}"
+        onclick="{$action_buy_item}"
+        >정기배송신청</a
+      >
+      <a
+        href="javascript:;"
+        class="btnNormal sizeS"
+        onclick="{$action_wish_item}"
+        >관심상품등록</a
+      >
+      <a
+        href="javascript:;"
+        class="btnNormal sizeS"
+        onclick="{$action_move_item}"
+        >삭제하기</a
+      >
+    </span>
+  </td>
+</tr>

@@ -1,0 +1,184 @@
+<div class="sh12-table">
+  <table>
+    <caption>
+      회원 기본정보
+    </caption>
+    <tbody>
+      <tr class="{$display_use_id|display}">
+        <th class="sh12-req">아이디</th>
+        <td>
+          {$form.member_id}
+          <span id="{$idMsg_id}" class="sh12-info-text"></span>
+          <span class="sh12-info-text">(영문소문자/숫자, 4~16자)</span>
+        </td>
+      </tr>
+      <tr>
+        <th class="sh12-req">비밀번호</th>
+        <td>
+          {$form.passwd}
+          <p class="sh12-info-text">{$passwd_type_desc}</p>
+        </td>
+      </tr>
+      <tr>
+        <th class="sh12-req">비밀번호 확인</th>
+        <td>
+          {$form.user_passwd_confirm}
+          <span id="{$pwConfirmMsg_id}" class="sh12-info-text"></span>
+        </td>
+      </tr>
+      <tr class="{$display_hint|display}">
+        <th class="sh12-req">비밀번호 확인 질문</th>
+        <td>{$form.hint}</td>
+      </tr>
+      <tr class="{$display_hint_answer|display}">
+        <th class="sh12-req">비밀번호 확인 답변</th>
+        <td>{$form.hint_answer}</td>
+      </tr>
+      <tr>
+        <th id="{$name_title}" class="sh12-req">이름</th>
+        <td>
+          <span id="{$name_contents}">{$form.name}</span>
+          <span id="under14Msg" class="sh12-info-text displaynone"
+            >14세 미만 사용자는 법정대리인 동의가 필요합니다.</span
+          >
+        </td>
+      </tr>
+      <tr class="{$display_eng_name|display}">
+        <th>
+          이름(영문)<span
+            class="sh12-req {$display_required_name_en|display}"
+          ></span>
+        </th>
+        <td>
+          {$form.name_en}
+          <span class="sh12-info-text">이름 - 성 형식으로 입력해 주세요.</span>
+        </td>
+      </tr>
+      <!-- 외국인 회원 정보 -->
+      <tr>
+        <th id="ssnTitle"></th>
+        <td id="ssnContents"></td>
+      </tr>
+      <!-- // 외국인 회원 정보 -->
+      <tr id="{$companyRow}">
+        <th class="sh12-req">상호명</th>
+        <td id="companyName">{$form.cname}</td>
+      </tr>
+      <tr id="{$companyNoRow}">
+        <th class="sh12-req">사업자번호</th>
+        <td id="companySsn">
+          <div class="input-flex-wrap">
+            {$form.cssn}
+            <a
+              href="#none"
+              class="btnEm sizeM {$display_cssn_dupl|display}"
+              onclick="{$action_cssn_dupl}"
+              >중복확인</a
+            >
+          </div>
+          <span id="{$cssnMsg_id}" class="sh12-info-text"></span>
+        </td>
+      </tr>
+      <tr id="{$companyConditionRow}">
+        <th class="sh12-req">업태</th>
+        <td id="companyCondition">{$form.company_condition}</td>
+      </tr>
+      <tr id="{$companyLineRow}">
+        <th class="sh12-req">종목</th>
+        <td id="companyLine">{$form.company_line}</td>
+      </tr>
+      <tr id="nation">
+        <th class="sh12-req">국적</th>
+        <td>{$form.citizenship}</td>
+      </tr>
+      <tr class="{$display_addr|display}">
+        <th>
+          주소<span class="sh12-req {$display_required_address|display}"></span>
+        </th>
+        <td class="sh12-addr">{$form.address}</td>
+      </tr>
+      <tr class="{$display_phone|display}">
+        <th>
+          일반전화<span
+            class="sh12-req {$display_required_phone|display}"
+          ></span>
+        </th>
+        <td class="input-flex-wrap">{$form.phone}</td>
+      </tr>
+      <tr class="{$display_mobile|display}">
+        <th>
+          휴대전화<span
+            class="sh12-req {$display_required_cell|display}"
+          ></span>
+        </th>
+        <td>
+          <div class="input-flex-wrap">{$form.mobile}</div>
+          <button
+            type="button"
+            id="{$btn_action_verify_mobile}"
+            class="btnEm sizeM {$display_verify_mobile|display}"
+            onclick="{$action_verify_mobile}"
+          >
+            번호인증
+          </button>
+          <p
+            class="sh12-info-text error {$bDisplayMobileVerifyInfoDefault|display}"
+            id="{$result_send_verify_mobile_fail}"
+          ></p>
+          <ul
+            class="sh12-info-text {$bDisplayMobileVerifyInfoDefault|display}"
+            id="{$result_send_verify_mobile_success}"
+          >
+            <li>인증번호가 발송되었습니다.</li>
+            <li>인증번호를 받지 못하셨다면 휴대폰 번호를 확인해 주세요.</li>
+          </ul>
+        </td>
+      </tr>
+      <tr
+        class="{$display_verify_mobile_confirm|display}"
+        id="{$confirm_verify_mobile}"
+      >
+        <th class="sh12-req">인증번호</th>
+        <td>
+          <div class="verify input-wrap">
+            <div class="input-flex-wrap">
+              {$form.verify_sms_number}
+              <button
+                type="button"
+                class="btnEm sizeM"
+                id="{$btn_verify_mobile_confirm}"
+                onclick="{$action_verify_mobile_confirm}"
+              >
+                확인
+              </button>
+            </div>
+            <span class="time sh12-info-text error" id="{$expiryTime}"></span>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <th class="sh12-req">이메일</th>
+        <td>
+          {$form.email} <span id="{$emailMsg_id}" class="sh12-info-text"></span>
+        </td>
+      </tr>
+      <tr class="{$display_is_lifetime|display}">
+        <th>평생회원</th>
+        <td>
+          {$form.is_lifetime}
+          <ul class="sh12-info-text">
+            <li>
+              평생회원으로 가입하시면 <strong>{$mall_name}</strong> 회원
+              탈퇴시까지는 휴면회원으로 전환되지 않으며, 고객님의 개인정보가
+              탈퇴시까지 안전하게 보관됩니다.
+            </li>
+            <li class="{$display_is_lifetime_benefit|display}">
+              지금 평생회원으로 가입하시면 쿠폰혜택을 드립니다. (쿠폰혜택을
+              받으신 경우, 3개월간 평생회원을 유지하셔야 합니다.)
+            </li>
+          </ul>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

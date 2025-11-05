@@ -1,0 +1,52 @@
+<div class="orderArea {$final_payed_display|display}">
+  <div class="title sh12-toggle">
+    <h3>최종 결제 정보</h3>
+  </div>
+	<div>
+		<div class="ec-base-table total">
+			<table>
+				<caption>
+					최종 결제 정보
+				</caption>
+				<tbody>
+					<tr>
+						<th scope="row">총 결제금액</th>
+						<td>
+							<span class="txtEm"
+								>{$total.price_unit_head}<strong class="txt18"
+									>{$total.final_payed_order_price}</strong
+								>{$total.price_unit_tail}</span
+							>
+							<span class="{$total.final_payed_order_price_ref_display|display}"
+								>{$total.final_payed_order_price_ref}</span
+							>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<div class="ec-base-table">
+			<table">
+				<caption>
+					최종 결제 정보
+				</caption>
+				<tbody module="Myshop_OrderHistoryDetailPaymentFinal">
+					<tr>
+						<th scope="row">{$title}</th>
+						<td>
+							<strong>{$price_unit_head}{$price}{$price_unit_tail}</strong>
+							<p>{$detail}</p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">{$title}</th>
+						<td>
+							<strong>{$price_unit_head}{$price}{$price_unit_tail}</strong>
+							<p>{$detail}</p>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>

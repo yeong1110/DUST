@@ -1,0 +1,125 @@
+.sh12-coupon{
+	&-serial{
+		.title{
+			margin-bottom: 12px;
+			text-align: center;
+			h3{
+				@include fontConfig($fs-main, $lh-main);
+			}
+		}
+		.sizeS{
+			width: 120px;
+		}
+		.couponSerial fieldset{
+			margin: 0 auto;
+			max-width: 400px;
+			width: 100%;
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+			justify-content: center;
+			align-items: center;
+		}
+		p{
+			color: var(--black600);
+		}
+	}
+	&-table{
+		margin-top: 60px;
+		@include deviceMedium(){
+			margin-top: 24px;
+		}
+		@extend .sh12-mile-table;
+		tbody{
+			@include deviceMedium(){
+				gap: 0;
+			}
+		}
+		thead{
+			@include deviceMedium(){
+				display: block;
+				th{
+					padding: 12px 0;
+					border-bottom: 1px solid var(--black200);
+					&.sh12-tablet{
+						display: block;
+					}
+				}
+			}
+		}
+		tr{
+			grid-template-columns: grid(Coupon);
+			align-items: center;
+			grid-auto-flow: row;
+			gap: 0;
+			@include deviceMedium(){
+				grid-template-columns: 1fr 1fr 1fr 40px;
+				border: 0;
+			}
+		}
+		td:not(.left){
+			@include deviceMedium(){
+				justify-content: center;
+				align-self: stretch;
+				align-items: center;
+			}
+		}
+		.dc{
+			flex-direction: column;
+		}
+		.toggle{
+			font-size: 0;
+			&::before{
+				content: "";
+				@include transition(transform, 0.5s ease);
+				@include icon(){
+					background-image: icon(arrowDown, 1B1D1F);
+					width: 10px;
+					height: 18px;
+				}
+			}
+		}
+		.container{
+			display: none;
+			grid-column: 1 / -1;
+			justify-content: flex-start;
+			background-color: var(--black50);
+			ul{
+				padding: 12px 24px;
+			}
+			li{
+				display: flex;
+				align-items: center;
+				gap: 4px;
+				flex-wrap: wrap;
+			}
+		}
+		.active{
+			.container{
+				@include deviceMedium(){
+					display: flex;
+				}
+			}
+			.toggle{
+				&::before{
+					transform: rotate(180deg);
+				}
+			}
+		}
+		img[src="//img.echosting.cafe24.com/skin/base_ko_KR/myshop/btn_coupon_view.gif"]{
+			content: url("/assets/images/coupon/viewProduct.svg");
+		}
+	}
+}
+
+// 쿠폰적용 가능상품 레이어
+.xans-myshop-couponproductpackage{
+	.select{
+		select{
+			width: 120px;
+		}
+	}
+	[data-price="0원"]{
+		display: none;
+	}
+}

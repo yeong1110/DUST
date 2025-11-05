@@ -1,0 +1,54 @@
+<!--@layout(/layout/basic/layout.html)-->
+<div class="sh12-member-wrap">
+  <div class="titleArea">
+    <h2>비밀번호 찾기</h2>
+  </div>
+  <div module="member_findpasswdmethod" class="sh12-find-result">
+    <!--
+					$nextURL = /member/passwd/find_passwd_result.html
+			-->
+    <div>
+      <fieldset>
+        <legend>임시 비밀번호 전송</legend>
+        <div class="sh12-base-box">
+          <ul class="sh12-base-desc">
+            <li>
+              <strong class="term">전송수단</strong
+              ><span class="sh12-find-result-pwtype"
+                >{$form.passwd_method_type}</span
+              >
+            </li>
+            <li id="{$passwd_method_email_info}">
+              <strong class="term">이메일</strong
+              ><span class="desc"
+                ><strong class="txtEm">{$passwd_method_email}</strong></span
+              >
+            </li>
+            <li id="{$passwd_method_mobile_info}">
+              <strong class="term">휴대폰 번호</strong
+              ><span class="desc"
+                ><strong class="txtEm number"
+                  >{$passwd_method_mobile}</strong
+                ></span
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="sh12-btn-flex">
+          <a
+            href="#none"
+            class="btnNormal sizeM"
+            onclick="{$action_func_find_passwd_cancel}"
+            >취소</a
+          >
+          <a
+            href="#none"
+            class="btnSubmit sizeM"
+            onclick="{$action_func_find_passwd_send}"
+            >임시 비밀번호 전송</a
+          >
+        </div>
+      </fieldset>
+    </div>
+  </div>
+</div>

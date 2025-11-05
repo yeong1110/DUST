@@ -1,0 +1,11 @@
+.sh12-board-my{
+	&-table{
+		@extend .sh12-table-board;
+		tr{
+			grid-template-columns: grid(myBoard);
+			@include deviceSmall(){
+				grid-template-columns: auto 1fr;
+			}
+		}
+	}
+}

@@ -1,0 +1,228 @@
+.xans-product-option {
+	gap: 0;
+
+	&#totalProductsOption{
+		&:not(:has(tbody > td)){
+			padding: 0;
+			display: none;
+		}
+	}
+  tr {
+		gap: 8px;
+  }
+	tbody{
+		&.xans-product-option{
+			padding-bottom: 16px;
+			&:first-of-type:has(tr){
+				padding-top: 16px;
+				border-top: 1px solid var(--black100);
+			}
+		}
+	}
+
+  td.selectButton {
+    text-align: right;
+  }
+
+  .value {
+		display: none;
+		margin-top: 8px;
+    color: var(--black600);
+    word-break: break-all;
+
+    .ec-product-value {
+      color: var(--black600);
+    }
+  }
+
+			// 값 없애는 스타일
+			.ec-product-button.ec-product-preview{
+				+ p.value{
+					display: block;
+				}
+			}
+			ul[option_style="button"],
+			ul[option_style="radio"]{
+				& + p.value{
+					display: none;
+				}
+			}
+
+  .ec-product-button {
+		display: flex;
+		gap: 12px;
+		flex-wrap: wrap;
+
+    li {
+			flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--black100);
+      background: #fff;
+
+      a {
+        display: flex;
+        min-width: 48px;
+        text-align: center;
+        word-break: break-all;
+
+        span {
+					width: 100%;
+					height: 100%;
+          padding: 6px 5px;
+          display: inline-flex;
+					align-items: center;
+					justify-content: center;
+					color: var(--black100);
+        }
+      }
+    }
+
+    &.ec-product-preview {
+			// 색상 프리뷰인 경우
+			gap: 12px;
+
+			li{
+				border-radius: 50%;
+				border-color: transparent;
+
+				&.ec-product-selected{
+					border-color: var(--black900);
+				}
+				&.ec-product-disabled,
+				&.ec-product-soldout{
+					a{
+						background-color: transparent !important;
+						border-radius: 50%;
+					}
+					span{
+						border-radius: 50%;
+					}
+				}
+				a{
+					position: relative;
+					min-width: 20px;
+					width: 20px;
+					height: 20px;
+					border-radius: 50%;
+					border: 1px solid var(--black100);
+					overflow: hidden;
+				}
+			}
+
+      li {
+        padding: 2px;
+
+        a {
+          img {
+						width: 100%;
+						height: auto;
+						// object-fit: cover;
+          }
+
+					&:has(img) span{
+						display: none;
+					}
+
+          span {
+            overflow: hidden;
+            line-height: 0;
+            font-size: 0;
+            padding: 0;
+            text-indent: 120%;
+            white-space: nowrap;
+          }
+        }
+      }
+
+			.ec-product-soldout,.ec-product-disabled{
+				img{
+					filter: grayscale(1);
+				}
+				span{
+					position: absolute;
+          left: 0;
+          top: 0;
+          z-index: 1;
+				}
+			}
+      .ec-product-soldout {
+        span {
+          background: url("//img.echosting.cafe24.com/skin/base/product/soldout_bg.png")
+            repeat;
+        }
+      }
+    }
+
+    .ec-product-soldout {
+      border-style: dashed;
+
+      a {
+        span {
+          cursor: not-allowed;
+          color: var(--black100);
+        }
+      }
+    }
+
+    .ec-product-soldout.ec-product-selected {
+      border-style: dashed;
+    }
+
+    .ec-product-disabled {
+      a {
+        cursor: default;
+
+        span {
+          color: var(--black100);
+          background: var(--black50);
+        }
+      }
+    }
+
+    .ec-product-selected {
+      border: 1px solid var(--black900);
+
+			span{
+				color: var(--black900);
+			}
+    }
+  }
+
+  .ec-product-radio {
+    > li {
+      display: inline-block;
+    }
+
+    label {
+      margin: 0 12px 0 0;
+
+      input {
+        margin: 0 4px 0 0;
+      }
+    }
+
+    .ec-product-disabled,
+    .ec-product-soldout {
+      color: var(--black100);
+    }
+  }
+}
+
+.xans-product-addoption {
+	td{
+		display: flex;
+		align-items: center;
+		gap: 4px;
+	}
+  .txtByte {
+		flex-shrink: 0;
+		@include fontConfig($fs-sub, $lh-sub){
+			color: var(--black500);
+		}
+
+    strong {
+      color: var(--primary-color);
+    }
+  }
+}

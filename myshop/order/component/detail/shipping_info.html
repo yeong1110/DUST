@@ -1,0 +1,210 @@
+<div class="orderArea">
+	<div class="title sh12-toggle {$delivery_info_display|display}">
+			<h3>배송지정보</h3>
+	</div>
+	<div class="ec-base-table {$delivery_info_display|display}">
+			<table>
+					<caption>배송지정보</caption>
+					<tbody>
+					<tr class="{$delivery.receive_info_display|display}">
+							<th scope="row">수령지</th>
+							<td>
+									<strong>{$delivery.store_name}</strong>
+									<ul class="list">
+											<li>- 주소 : {$delivery.store_receive_addr}</li>
+											<li>- 전화번호 : {$delivery.store_main_phone}</li>
+											<li>- 영업시간 : {$delivery.store_office_hour}</li>
+											<li>- 수령 가능일 : {$delivery.store_receive_period}</li>
+											<li>- 수령지 안내 : {$delivery.store_receive_info}</li>
+									</ul>
+									<div class="map {$delivery.store_receive_map_display|display}">
+											<p>* 약도</p>
+											{$delivery.store_receive_map}
+									</div>
+							</td>
+					</tr>
+					<tr>
+							<th scope="row">받으시는분</th>
+							<td>{$delivery.name}</td>
+					</tr>
+					<tr class="{$delivery.english_name_display|display}">
+							<th scope="row">영문이름</th>
+							<td>{$delivery.english_name}</td>
+					</tr>
+					<tr class="{$delivery.pron_name_display|display}">
+							<th scope="row">이름(발음기호)</th>
+							<td>{$delivery.pron_name}</td>
+					</tr>
+					<tr class="{$delivery.country_name_display|display}">
+							<th scope="row">국가</th>
+							<td>{$delivery.country_name}</td>
+					</tr>
+					<tr class="{$delivery.rzipcode_display|display}">
+							<th scope="row" >우편번호</th>
+							<td>{$delivery.rzipcode}</td>
+					</tr>
+					<tr class="{$delivery.raddr_display|display}">
+							<th scope="row">주소</th>
+							<td>{$delivery.raddr}</td>
+					</tr>
+					<tr class="{$delivery.si_gun_do_display|display}">
+							<th scope="row">도시</th>
+							<td>{$delivery.si_gun_do}</td>
+					</tr>
+					<tr class="{$delivery.ju_do_display|display}">
+							<th scope="row">주/지방</th>
+							<td>{$delivery.ju_do}</td>
+					</tr>
+					<tr>
+							<th scope="row">일반전화</th>
+							<td>{$delivery.rphone_1}</td>
+					</tr>
+					<tr>
+							<th scope="row">휴대전화</th>
+							<td>{$delivery.rphone_2}</td>
+					</tr>
+					<tr>
+							<th scope="row">배송메시지</th>
+							<td>{$delivery.message}</td>
+					</tr>
+					<tr class="{$hope_shipping_date_display|display}">
+							<th scope="row">희망 배송일</th>
+							<td>{$delivery.hope_shipping_date}</td>
+					</tr>
+					<tr class="{$hope_shipping_time_display|display}">
+							<th scope="row">희망 배송시간</th>
+							<td>{$delivery.hope_shipping_time}</td>
+					</tr>
+					<tr class="{$delivery.sc_display|display}">
+							<th scope="row">희망배송업체/방식</th>
+							<td>{$delivery.sc_name}</td>
+					</tr>
+					<tr class="{$delivery.store_receive_period_display|display}">
+							<th scope="row">수령가능일</th>
+							<td>{$delivery.store_receive_period}</td>
+					</tr>
+					<tr class="{$delivery.shipping_manager_display|display}">
+							<th scope="row">배송 방법</th>
+							<td>{$delivery.shipping_name}</td>
+					</tr>
+					</tbody>
+			</table>
+			<div id="delivery_info_modify" class="regular_delivery_modify ec-base-layer" style="right:0px;display:none;">
+				<div class="header">정기배송 배송지 변경</div>
+				<div class="content">
+						<div><label class="gLabel"><input name="regularDeliveryChange" value="F" type="radio" class="fChk"> 이번 회차만 변경</input></label></div>
+						<div><label class="gLabel"><input name="regularDeliveryChange" value="T" type="radio" class="fChk"> 정기배송 기본배송지도 함께 변경</input></label></div>
+				</div>
+				<div class="ec-base-button justify">
+						<a href="#none" class="btnSubmitFix" id="delivery_info_modify_layer_button">확인</a> <!--conclick = 팝업에서 선택한 범위의 모달 띄우기, 아무것도 선택하지 않을 시 alert -->
+						<a href="#none" class="btnNormalFix" onclick="OrderLayer.offDiv('delivery_info_modify');">닫기</a>
+				</div>
+				<a href="#none" class="close" onclick="OrderLayer.offDiv('delivery_info_modify');"><img src="//img.echosting.cafe24.com/skin/base/common/btn_close.gif" alt="닫기"></a>
+		</div>
+	</div>
+</div>
+
+<div class="orderArea {$delivery_info_list_display|display}">
+	<div class="title sh12-toggle {$delivery_info_list_display|display}">
+			<h3>배송지정보</h3>
+	</div>
+	<div class="ec-base-table multiDelivery {$delivery_info_list_display|display}">
+			<table>
+					<caption>배송지정보</caption>
+					<thead>
+					<tr>
+							<th scope="col">No.</th>
+							<th scope="col">배송지정보</th>
+							<th scope="col" colspan="2">상품정보</th>
+							<th scope="col">수량</th>
+					</tr>
+					</thead>
+					<tbody module="Myshop_DeliveryList">
+					<tr>
+							<th {$rowspan} scope="row" class="center {$delivery_code_column_display|display}">{$no}</th>
+							<td {$rowspan} class="top {$delivery_code_column_display|display}">
+									<ul class="list {$receive_info_display|display}">
+											<li>- 수령지 : {$store_name}</li>
+											<li>- 주소 : {$store_receive_addr}</li>
+											<li>- 전화번호 : {$store_main_phone}</li>
+											<li>- 영업시간 : {$store_office_hour}</li>
+											<li>- 수령 가능일 : {$store_receive_period}</li>
+											<li>- 수령지 안내 : {$store_receive_info}</li>
+									</ul>
+									<ul class="list">
+											<li>- 받으시는분 : {$name}</li>
+											<li class="{$english_name_display|display}">- 영문이름 : {$english_name}</li>
+											<li class="{$pron_name_display|display}">- 이름(발음기호) : {$pron_name}</li>
+											<li class="{$country_name_display|display}">- 국가 : {$country_name}</li>
+											<li class="{$rzipcode_display|display}">- 우편번호 : {$rzipcode}</li>
+											<li class="{$raddr_display|display}">- 주소 : {$raddr}</li>
+											<li class="{$si_gun_do_display|display}">- 도시 : {$si_gun_do}</li>
+											<li class="{$ju_do_display|display}">- 주/지방 : {$ju_do}</li>
+											<li>- 일반전화 : {$rphone_1}</li>
+											<li>- 휴대전화 : {$rphone_2}</li>
+											<li>- 배송메시지 : {$message}</li>
+											<li class="{$hope_shipping_date_display|display}">- 희망 배송일 : {$hope_shipping_date}</li>
+											<li class="{$hope_shipping_time_display|display}">- 희망 배송시간 : {$hope_shipping_time}</li>
+											<li class="{$sc_display|display}">- 희망배송업체/방식 : {$sc_name}</li>
+											<li class="{$shipping_manager_display|display}">- 배송 방법 : {$shipping_name}</li>
+									</ul>
+									<p class="{$receiver_update_button_display|display}"><a href="#none" onclick="{$action_receiver_update_button}" class="btnNormal">배송지 변경 <i class="icoArrow"></i></a></p>
+							</td>
+							<td class="thumb"><a href="/product/detail.html{$param_product}"><img src="{$thumbnail}" alt="{$product_name_alt}" onerror="this.src='//img.echosting.cafe24.com/thumb/img_product_small.gif';" /></a></td>
+							<td class="left">
+									<strong class="name">{$product_name_link}</strong>
+									<div class="option {$option_display|display}">{$option_str}</div>
+									<ul class="option" module="Myshop_optionSet">
+											<li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
+											<li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
+									</ul>
+									<p class="gBlank5 {$card_installment_display|display}">무이자할부 상품</p>
+							</td>
+							<td>{$quantity}</td>
+					</tr>
+					<tr>
+							<th {$rowspan} scope="row" class="center {$delivery_code_column_display|display}">{$no}</th>
+							<td {$rowspan} class="top {$delivery_code_column_display|display}">
+									<ul class="list {$receive_info_display|display}">
+											<li>- 수령지 : {$store_name}</li>
+											<li>- 주소 : {$store_receive_addr}</li>
+											<li>- 전화번호 : {$store_main_phone}</li>
+											<li>- 영업시간 : {$store_office_hour}</li>
+											<li>- 수령 가능일 : {$store_receive_period}</li>
+											<li>- 수령지 안내 : {$store_receive_info}</li>
+									</ul>
+									<ul class="list">
+											<li>- 받으시는분 : {$name}</li>
+											<li class="{$english_name_display|display}">- 영문이름 : {$english_name}</li>
+											<li class="{$pron_name_display|display}">- 이름(발음기호) : {$pron_name}</li>
+											<li class="{$country_name_display|display}">- 국가 : {$country_name}</li>
+											<li class="{$rzipcode_display|display}">- 우편번호 : {$rzipcode}</li>
+											<li class="{$raddr_display|display}">- 주소 : {$raddr}</li>
+											<li class="{$si_gun_do_display|display}">- 도시 : {$si_gun_do}</li>
+											<li class="{$ju_do_display|display}">- 주/지방 : {$ju_do}</li>
+											<li>- 일반전화 : {$rphone_1}</li>
+											<li>- 휴대전화 : {$rphone_2}</li>
+											<li>- 배송메시지 : {$message}</li>
+											<li class="{$hope_shipping_date_display|display}">- 희망 배송일 : {$hope_shipping_date}</li>
+											<li class="{$hope_shipping_time_display|display}">- 희망 배송시간 : {$hope_shipping_time}</li>
+											<li class="{$sc_display|display}">- 희망배송업체/방식 : {$sc_name}</li>
+											<li class="{$shipping_manager_display|display}">- 배송 방법 : {$shipping_name}</li>
+									</ul>
+									<p class="{$receiver_update_button_display|display}"><a href="#none" onclick="{$action_receiver_update_button}" class="btnNormal">배송지 변경 <i class="icoArrow"></i></a></p>
+							</td>
+							<td class="thumb"><a href="/product/detail.html{$param_product}"><img src="{$thumbnail}" alt="{$product_name_alt}" onerror="this.src='//img.echosting.cafe24.com/thumb/img_product_small.gif';" /></a></td>
+							<td class="left">
+									<strong class="name">{$product_name_link}</strong>
+									<div class="option {$option_display|display}">{$option_str}</div>
+									<ul class="option" module="Myshop_optionSet">
+											<li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
+											<li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
+									</ul>
+									<p class="gBlank5 {$card_installment_display|display}">무이자할부 상품</p>
+							</td>
+							<td>{$quantity}</td>
+					</tr>
+					</tbody>
+			</table>
+	</div>
+</div>

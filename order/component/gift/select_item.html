@@ -1,0 +1,40 @@
+<tr>
+  <td class="span2">{$product_choice}</td>
+  <td class="thumb"><img src="{$gift_image}" alt="" /></td>
+  <td class="left">
+    <p>{$product_name} {$soldout_icon}</p>
+    <ul>
+      <li>{$option1}</li>
+      <li>{$option2}</li>
+      <li>{$option3}</li>
+      <li>{$option4}</li>
+      <li>{$option5}</li>
+    </ul>
+  </td>
+  <td class="right {$display_td_point|display}">
+    <strong class="txtEm">{$gift_price} 점</strong>
+  </td>
+  <td class="{$display_amount|display}">
+    <span class="ec-base-qty"
+      >{$product_amount}<a href="#none" onclick="{$action_change_amount_up}"
+        ><img
+          src="//img.echosting.cafe24.com/skin/base/common/btn_quantity_up.gif"
+          alt="증가"
+          class="up" /></a
+      ><a href="#none" onclick="{$action_change_amount_down}"
+        ><img
+          src="//img.echosting.cafe24.com/skin/base/common/btn_quantity_down.gif"
+          alt="감소"
+          class="down" /></a
+    ></span>
+  </td>
+  <td class="span2 btnSelect {$display_choice_single_btn|display}">
+    <a
+      href="#none"
+      onclick="{$action_choice_single}"
+      class="btnNormal sizeS {$display_choice_btn|display}"
+      >선택</a
+    >
+    <span class="txtWarn {$display_soldout_msg|display}">품절</span>
+  </td>
+</tr>

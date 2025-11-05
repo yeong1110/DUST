@@ -1,0 +1,8 @@
+/* .xans-myshop-orderhistoryapplyexchange .productList { padding:0; }
+.xans-myshop-orderhistoryapplyexchange .productList > ul > li { display:table; table-layout:fixed; width:100%; border-top:1px solid #e9e9e9; }
+.xans-myshop-orderhistoryapplyexchange .productList > ul > li:first-child { border-top:0; }
+.xans-myshop-orderhistoryapplyexchange .productList > ul > li p,
+.xans-myshop-orderhistoryapplyexchange .productList > ul > li ul { display:table-cell; }
+.xans-myshop-orderhistoryapplyexchange .productList > ul > li .product { padding:9px 0 8px 10px; width:auto;}
+.xans-myshop-orderhistoryapplyexchange .productList > ul > li .quantity { padding:9px 0 8px 0; width:79px; text-align:center; border:solid #e9e9e9; border-width:0 1px 0 1px;}
+.xans-myshop-orderhistoryapplyexchange .productList > ul > li .price { padding:9px 0 8px 0; width:149px; text-align:center;} */

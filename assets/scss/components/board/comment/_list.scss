@@ -1,0 +1,150 @@
+.xans-board-commentpackage{
+	margin-top: 24px;
+
+	// 인풋 커스텀
+	input[type="text"],
+	input[type="password"] {
+		width: min(280px, 100%);
+		@include deviceSmall(){
+			width: 100%;
+		}
+	}
+}
+
+// 비밀글 아이콘 변경
+img[src="//img.echosting.cafe24.com/design/skin/admin/ko_KR/ico_lock.gif"]{
+	content: url("./assets/images/lock.svg");
+}
+
+.xans-board-commentlist {
+  .sh12-btn-sb.typeBG.spam {
+		padding-top: 16px;
+		margin-top: 16px;
+		border-top: 1px solid var(--black100);
+  }
+
+  /* 댓글 리스트 */
+  .boardComment {
+    li {
+      position: relative;
+      margin: 16px 0 0 0;
+			display: grid;
+
+      &:first-child {
+        margin: 0;
+      }
+
+      div.commentTop {
+				order: 0;
+        overflow: hidden;
+        padding: 12px 8px;
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 4px;
+				@include deviceSmall(){
+					.name{
+						flex: 100%;
+					}
+				}
+				@include fontConfig($fs-sub, $lh-sub){
+					color: var(--black600);
+				}
+				a{
+					color: var(--black600) !important;
+					font-weight: 400;
+				}
+				> a{
+					margin-left: 8px;
+					display: flex;
+					align-items: center;
+					&::before{
+						content: "";
+						display: block;
+						margin-right: 8px;
+						width: 1px;
+						height: 10px;
+						background-color: var(--black100);
+					}
+				}
+      }
+
+			> form{
+				order: 2;
+			}
+
+			.name{
+				display: flex;
+				align-items: center;
+				gap: 4px;
+			}
+
+      .date {}
+
+      .grade {}
+
+      .comment {
+				padding: 0 8px;
+				@include fontConfig($fs-main, $lh-main){
+					color: var(--black900);
+					word-break: break-all;
+				}
+				// 차단 콘텐츠
+				> span{
+					vertical-align: text-bottom;
+				}
+      }
+
+      #commentForm[style*="block"] + .comment {
+      }
+
+      /* 댓글의 댓글 */
+      &.replyArea {
+        overflow: hidden;
+        padding: 0 16px;
+
+        &:last-child {
+          margin-bottom: 15px;
+        }
+
+        div.commentTop {
+					padding: 12px 0;
+        }
+
+        .comment {
+          padding: 0 0 5px 5px;
+        }
+
+        .xans-board-commentformsecret {
+          margin: 10px 35px 10px 0;
+        }
+      }
+
+			// 이미지 리스트
+      .xans-board-commentimagelist {
+        li {
+          display: inline-block;
+          width: 60px;
+          height: 60px;
+          border: 0;
+
+          img {
+            width: 100%;
+            height: 100%;
+          }
+        }
+      }
+    }
+  }
+
+  /* 비밀글 관련 */
+  .xans-board-commentformsecret {
+    padding: 16px;
+  }
+	.sh12-secret-btn{
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px;
+	}
+}

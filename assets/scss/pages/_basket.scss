@@ -1,0 +1,410 @@
+.sh12-basket{
+	.xans-order-tabinfo {
+    margin: 40px 0;
+  }
+	// 비어있음
+	.xans-order-empty {
+		@extend .sh12-nodata;
+  }
+
+	&-help{
+		p.ec-base-help{
+		justify-content: center;
+	}
+}
+
+	.ec-base-button{
+		padding-top: 24px;
+		>span{
+			align-items: center;
+		}
+		.text{
+			flex-shrink: 0;
+			font-weight: 400;
+		}
+		a{
+			min-width: 80px;
+			max-width: max-content;
+		}
+	}
+	.xans-order-selectorder{
+		justify-content: space-between;
+		align-items: center;
+		&.sh12-mob{
+			padding: 12px 0;
+			border-bottom: 1px solid var(--black900);
+			a{
+				min-width: 48px;
+			}
+		}
+	}
+	&-total{
+		.sh12-pc{
+			display: inline-flex;
+		}
+		margin-top: 60px;
+		border-top: 1px solid var(--black900);
+		border-bottom: 1px solid var(--black200);
+		@include deviceSmall(){
+			border: 0;
+			&::before{
+				content: "결제정보";
+				display: block;
+				padding: 12px 0;
+				border-bottom: 1px solid var(--black900);
+				@include fontConfig($fs-title, $lh-title){
+					font-weight: 500;
+				}
+			}
+		}
+		ul{
+			padding: 12px 0;
+			display: flex;
+			gap: 16px;
+			@include deviceSmall(){
+				flex-direction: column;
+				border-bottom-color: var(--black900);
+			}
+			li{
+				flex: 1;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 24px;
+				@include deviceSmall(){
+					flex-direction: row;
+					justify-content: space-between;
+				}
+				> strong{
+					position: relative;
+					display: flex;
+					align-items: center;
+					gap: 4px;
+					@include fontConfig($fs-main, $lh-main){
+						font-weight: 500;
+						color: var(--black700);
+					}
+					a.sizeXS{
+						width: 58px;
+						height: 22px;
+					}
+				}
+				.box{
+					*:has(img){
+						display: inline-flex;
+						align-items: center;
+						img{
+							margin-right: 4px;
+						}
+					}
+					>strong{
+						@include fontConfig($fs-title, $lh-title){
+							font-weight: 500;
+						}
+						@include deviceSmall(){
+							@include fontConfig($fs-main, $lh-main);
+						}
+					}
+				}
+				&.total-price{
+					@include deviceSmall(){
+						padding: 12px 0 0 0;
+						border-top: 1px solid var(--black900);
+						*{
+							@include fontConfig($fs-title, $lh-title);
+						}
+					}
+				}
+			}
+		}
+	}
+	// 내역보기 레이어
+	.totalDetail {
+    display: none;
+		@extend .ec-base-layer;
+    z-index: 100;
+    width: 300px;
+		height: max-content;
+		position: absolute;
+		top: calc(100% + 10px) !important;
+		left: 50% !important;
+		transform: translateX(-50%);
+		background-color: var(--black0);
+		border: 1px solid var(--black900);
+		@include deviceSmall(){
+			transform: none;
+			left: 0 !important;
+		}
+
+    .content {
+      p {
+        text-align: right;
+				padding-bottom: 8px;
+      }
+
+			ul{
+				flex-direction: column;
+				gap: 8px;
+				border-top: 1px solid var(--black200);
+				li{
+					flex-direction: row;
+					justify-content: space-between;
+				}
+			}
+    }
+  }
+}
+
+#contents {
+  position: relative;
+}
+
+
+
+// Tab
+.xans-order-basketpackage {
+  // List
+
+  .xans-order-allotmentinfo {
+    padding: 10px 0 8px 10px;
+    border-bottom: 1px solid #e8e5e4;
+
+  }
+
+  .xans-order-totalorder {
+    margin: 16px 0 20px;
+		flex-direction: column;
+		align-items: center;
+		gap: 12px;
+		@include deviceSmall(){
+			margin: 0;
+			padding: 12px 0;
+		}
+		>span{
+			width: 100%;
+			display: flex;
+			justify-content: center;
+			gap: 8px;
+		}
+		>div{
+			margin: 0 auto;
+		}
+		a.sizeL{
+			min-width: 190px;
+			@include deviceSmall(){
+				min-width: 0;
+				max-width: 100%;
+				&:first-child{
+					flex: 1;
+				}
+				&:last-child{
+					flex: 2;
+				}
+			}
+		}
+  }
+
+	// 중량
+  .xans-order-weight {
+    .totalWeight {
+      text-align: right;
+      padding: 10px 0 0;
+
+      span {
+        display: inline-block;
+        min-width: 50px;
+      }
+    }
+  }
+
+	// 옵션 변경 레이어
+  .optionModify {
+    display: none;
+		text-align: start;
+
+    .prdInfo {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--black900);
+
+      li {
+				font-weight: 500;
+
+        &.option {
+          color: var(--black700);
+          font-weight: normal;
+        }
+      }
+    }
+
+    .prdModify {
+			margin-top: 24px;
+			@include deviceMedium(){
+				max-height: 40dvh;
+				overflow-y: auto;
+			}
+			ul{
+				display: flex;
+				flex-direction: column;
+				gap: 24px;
+			}
+      li {
+				margin-bottom: 0;
+      }
+    }
+		.ec-base-button{
+			a{
+				min-width: 120px;
+			}
+		}
+  }
+
+	// 배송비 레이어
+  .box.shipping {
+    .shippingFee {
+      position: relative;
+      display: inline-block;
+      vertical-align: middle;
+      text-align: left;
+
+      .ec-base-tooltip {
+        display: block;
+        width: 360px;
+
+        table {
+          border-color: var(--black100);
+        }
+      }
+    }
+  }
+}
+
+#NaverChk_Button{
+	display: none;
+	&:has(*){
+		display: block;
+	}
+}
+
+// App payment button box
+#appPaymentButtonBox {
+  display: none;
+  max-width: 365px;
+  text-align: center;
+	&:has(*){
+		display: block;
+	}
+
+  > div {
+    margin: 0 0 5px 0;
+
+    &:last-of-type {
+      margin-bottom: 0;
+    }
+  }
+
+  #checkoutContainer.__checkout_sdk_container.__checkout_buy_s3 .__checkout_buy_notice .__checkout_list_notice {
+    height: 34px;
+  }
+
+  #checkoutContainer.__checkout_buy_container.__checkout_buy_s3 .__checkout_buy_notice .__checkout_list_notice li {
+    height: auto;
+    line-height: normal;
+  }
+}
+
+// 장바구니 담기 옵션 레이어
+#capp-shop-new-product-optionselect-layer{
+	position: fixed !important;
+	inset: 0 !important;
+	width: 100% !important;
+	height: 100% !important;
+	margin-left: 0 !important;
+}
+
+#capp-shop-new-product-optionselect-backlayer{
+	display: none;
+}
+
+#popup .xans-product-optionselectlayer{
+	.content{
+		overflow-y: auto;
+		height: 446px;
+		@include deviceSmall(){
+			height: calc(100dvh - 150px);
+			padding: 24px;
+		}
+		.xans-product-option tbody.xans-product-option:first-of-type:has(tr){
+			padding-top: 0;
+			border-top: 0;
+		}
+		.xans-product-option tbody.xans-product-option{
+			padding-top: 16px;
+			border-top: 1px solid var(--black100);
+		}
+		#totalProducts{
+			padding-top: 0;
+			border-top: 0;
+		}
+		#totalProducts table tr{
+			// background-color: var(--main-prd-bg);
+		}
+	}
+	// 세트상품 재조정
+	.productSet{
+		> .product{
+			border-top: 1px solid var(--black900);
+			&:first-of-type{
+				border-top: 0;
+				.seperate{
+					margin-top: 0;
+				}
+			}
+		}
+		.seperate{
+			margin-top: 16px;
+		}
+		.option{
+			padding-top: 16px;
+			> table > tbody{
+				tr{
+					margin-bottom: 16px;
+				}
+			}
+		}
+	}
+	.sh12-basket-btn{
+		display: flex;
+		flex-wrap: wrap;
+		flex-direction: column;
+		gap: 8px;
+	}
+	.totalPrice{
+		padding: 12px 16px;
+	}
+
+	input[type="text"], input[type="number"]{
+		background: transparent !important;
+		background-color: transparent !important;
+	}
+
+	// 네이버페이 & 카카오페이
+	#NaverChk_Button,#appPaymentButtonBox{
+		display:inline-flex; flex-wrap:wrap; gap:10px;
+	}
+	#appPaymentButtonBox #checkoutContainer.__checkout_sdk_container.__checkout_buy_s3 .__checkout_buy_notice .__checkout_list_notice{
+		height:34px;
+		li{
+			height: auto; line-height: normal;
+		}
+	}
+}
+
+// 장바구니 담기
+.xans-product-basketadd {
+	p{
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+	}
+}

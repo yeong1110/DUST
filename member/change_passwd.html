@@ -1,0 +1,65 @@
+<!--@layout(/layout/basic/layout.html)-->
+
+<!-- warn: 삭제 및 수정 금지!! -->
+<div module="Layout_stateLogon" class="displaynone"></div>
+<!-- //warn: 삭제 및 수정 금지!! -->
+
+<div class="sh12-member-wrap">
+  <div module="member_changepasswd" class="sh12-member-find">
+    {$form.enc_password} {$form.returnUrl}
+    <div class="titleArea">
+      <h2>비밀번호 변경</h2>
+      <p class="{$display_change_password|display}">
+        회원님의 개인정보를 안전하게 보호하고,<br />
+        개인정보 도용으로 인한 피해를 예방하기 위해<br />
+        {$check_period}일 이상 비밀번호를 변경하지 않은 경우 비밀번호 변경을
+        권장하고 있습니다.
+      </p>
+      <p class="{$display_update_event|display}">
+        이벤트 안내 - 비밀번호 변경 시 {$update_event_reward} 지급됩니다.
+      </p>
+    </div>
+
+    <div class="change_pw">
+      <fieldset>
+        <legend>비밀번호 변경</legend>
+        <ul>
+          <li class="input-wrap">
+            <strong class="input-label">아이디</strong>
+            <div><strong class="txtEm">{$member_id}</strong></div>
+          </li>
+          <li class="input-wrap">
+            <strong class="input-label sh12-req">현재 비밀번호</strong>
+            <div>{$form.passwd}</div>
+          </li>
+          <li class="input-wrap">
+            <strong class="input-label sh12-req">새 비밀번호</strong>
+            <div>
+              {$form.new_passwd}<span class="sh12-info-text"
+                >{$passwd_type_desc}</span
+              >
+            </div>
+          </li>
+          <li class="input-wrap">
+            <strong class="input-label sh12-req">새 비밀번호 확인</strong>
+            <div>{$form.new_passwd_confirm}</div>
+          </li>
+        </ul>
+        <div class="sh12-btn-flex">
+          <a
+            href="#none"
+            class="btnNormal sizeL {$display_change_password|display}"
+            onclick="{$after_action}"
+            >다음에 변경</a
+          >
+          <a
+            href="#none"
+            class="btnSubmit sizeL"
+            onclick="{$change_password_action}"
+            >비밀번호 변경</a
+          >
+        </div>
+      </fieldset>
+    </div>
+  </div>
+</div>

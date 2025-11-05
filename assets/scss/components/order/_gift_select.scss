@@ -1,0 +1,50 @@
+// 사은품 선택 레이어
+#giftLayer{
+	position: fixed !important;
+	inset: 0 !important;
+	width: 100% !important;
+	height: 100% !important;
+	border: 0 !important;
+	background: transparent !important;
+	#giftIframe, #giftLayerMobileIframe{
+		width: 100% !important;
+		height: 100% !important;
+	}
+}
+
+.xans-gift-select{
+	.content { 
+		max-height:500px;
+		@include deviceSmall(){
+			max-height: none;
+		}
+	}
+	.info{
+		padding:0 0 0 6px; line-height:20px; background:url("//img.echosting.cafe24.com/skin/base/common/ico_triangle2.gif") no-repeat 0 7px;
+	}
+	.help{
+		@extend .sh12-info-text;
+		margin:5px 0 0; padding:0 0 20px 5px; background:url("//img.echosting.cafe24.com/skin/base/common/ico_triangle2.gif") no-repeat 0 5px;
+	}
+
+	table{
+		border-top: 1px solid var(--black900);
+		tr{
+			padding: 12px 0;
+		}
+		.btnSelect{
+			padding-top: 16px;
+			border-top: 1px solid var(--black100);
+		}
+	}
+
+	ul{
+		li{
+			margin-top: 8px;
+			display: flex;
+			flex-direction: column;
+			gap: 4px;
+			color: var(--black500);
+		}
+	}
+}

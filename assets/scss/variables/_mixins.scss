@@ -1,0 +1,309 @@
+@mixin deviceSmall() {
+  @media screen and (max-width: $device_small) {
+    @content;
+  }
+}
+@mixin deviceMedium() {
+  @media screen and (max-width: $device_medium) {
+    @content;
+  }
+}
+@mixin deviceLarge() {
+  @media screen and (max-width: $device_large) {
+    @content;
+  }
+}
+@mixin devicePC() {
+  @media screen and (min-width: $device_medium) {
+    @content;
+  }
+}
+@mixin fontConfig($font-size, $line-height) {
+  font-size: $font-size;
+  line-height: $line-height;
+  @content;
+}
+@mixin truncateMultiline($clamp) {
+  display: block;
+  display: -webkit-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-clamp: $clamp;
+  -webkit-line-clamp: $clamp;
+  -webkit-box-orient: vertical;
+  word-break: break-all;
+  @content;
+}
+@mixin transition($el, $func) {
+  transition: $el $func;
+  @content;
+}
+
+@mixin deviderTextR($gap) {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $gap;
+  > li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    position: relative;
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: calc(($gap / 2) * -1);
+      transform: translateY(-50%);
+      width: 1px;
+      height: 10px;
+      background-color: var(--black100);
+    }
+    &:last-child::after {
+      content: none;
+    }
+  }
+  @content;
+}
+
+@mixin deviderText($gap, $size) {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: calc(($gap / 2) * -1);
+    transform: translateY(-50%);
+    width: 1px;
+    height: $size;
+    background-color: var(--black100);
+  }
+  &:last-child::after {
+    content: none;
+  }
+}
+
+@mixin grid() {
+  img {
+    max-width: 100%;
+  }
+  thead {
+    @include deviceMedium() {
+      display: none;
+    }
+  }
+  tr {
+    padding: 12px 0;
+    display: grid;
+    grid-auto-columns: minmax(100px, 1fr);
+    grid-auto-flow: column;
+    gap: 16px;
+    @include deviceMedium() {
+      grid-template-columns: 85px 1fr;
+      grid-auto-flow: row;
+      gap: 4px;
+      column-gap: 16px;
+    }
+  }
+  th {
+    border: none;
+    vertical-align: middle;
+    @include fontConfig($fs-sub, $lh-sub) {
+      font-weight: 500;
+      color: var(--black400);
+    }
+  }
+  td {
+    justify-self: center;
+    @include deviceMedium() {
+      justify-self: start;
+    }
+    &.left {
+      justify-self: start;
+    }
+  }
+  .thumb {
+    @include deviceMedium() {
+      grid-row: span 4;
+      align-self: flex-start;
+    }
+  }
+  @content;
+}
+
+@mixin orderPrdCommon() {
+  td {
+    .line {
+      text-decoration: underline;
+      @include fontConfig($fs-sub, $lh-sub) {
+        color: var(--black600);
+      }
+    }
+
+    strong,
+    .txtEm {
+      font-weight: 500;
+    }
+
+    .status {
+      [data-status="배송완료"] {
+        color: var(--success-color);
+      }
+    }
+
+    &:not(.left) {
+      align-self: center;
+    }
+
+    &.thumb {
+      img {
+        width: 75px;
+      }
+    }
+
+    &.number {
+      p {
+        text-align: center;
+      }
+      .order-date {
+        font-weight: 500;
+        span {
+          display: none;
+        }
+        @include deviceMedium() {
+          color: var(--black300);
+          font-weight: 400;
+        }
+      }
+      .line {
+        @include fontConfig($fs-sub, $lh-sub) {
+          color: var(--black600);
+        }
+      }
+      .order-id {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        a {
+          display: flex;
+        }
+        @include deviceMedium() {
+          * {
+            @include fontConfig($fs-main, $lh-main);
+          }
+          a {
+            color: var(--black600);
+            font-weight: 500;
+          }
+          span {
+            font-weight: 500;
+          }
+        }
+      }
+    }
+
+    .name .ec-set-product-name {
+      display: block;
+    }
+
+    &.product {
+      align-self: center;
+      .name {
+        font-weight: 500;
+      }
+      div.option,
+      ul.option > li {
+        margin: 8px 0 0;
+        display: flex;
+        @include fontConfig($fs-sub, $lh-sub) {
+          font-weight: 500;
+          color: var(--black600);
+        }
+      }
+      ul.option > li {
+        flex-direction: column;
+      }
+
+      ul.option > li > strong {
+        display: block;
+        font-weight: 500;
+      }
+
+      div.option span.file a,
+      ul.option > li > span.file a {
+        margin: 0 0 0 4px;
+        padding: 0 0 0 11px;
+        color: var(--black600);
+        text-decoration: underline;
+        background: url("//img.echosting.cafe24.com/skin/base/common/ico_file.gif")
+          no-repeat 0 2px;
+      }
+    }
+    .option [class^="btn"] {
+      max-width: max-content;
+      margin-top: 8px;
+    }
+    .ship {
+      color: var(--black500);
+      font-weight: 500;
+    }
+    .ship,
+    .invoice {
+      @include fontConfig($fs-sub, $lh-sub);
+    }
+  }
+}
+
+@mixin morePlus() {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  aspect-ratio: 1;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: block;
+    background: var(--black900);
+    transition: transform var(--transition);
+  }
+  &::before {
+    width: 14px;
+    height: 1px;
+  }
+  &::after {
+    width: 1px;
+    height: 14px;
+  }
+}
+
+@mixin search() {
+  @include icon() {
+    background-image: icon(search, 0f0f0f);
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@mixin dotActive($color) {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
+  border: 1px solid $color;
+  border-radius: 50%;
+  @content;
+}

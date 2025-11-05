@@ -1,0 +1,12 @@
+.wish {
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  z-index: 1;
+  img[icon_status="off"]{
+    content: url(/assets/images/product/wishOff.min.svg);
+  }
+  img[icon_status="on"]{
+    content: url(/assets/images/product/wishOn.svg);
+  }
+}

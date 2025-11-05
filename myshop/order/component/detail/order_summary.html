@@ -1,0 +1,45 @@
+<div class="orderArea">
+  <div class="title sh12-toggle">
+    <h3>주문정보</h3>
+  </div>
+
+  <div class="ec-base-table">
+    <table>
+      <caption>
+        주문정보
+      </caption>
+      <tbody>
+        <tr>
+          <th scope="row">주문자명</th>
+          <td>{$order.name}</td>
+        </tr>
+        <tr>
+          <th scope="row">주문번호</th>
+          <td>
+            {$order.order_id} <span>{$order.order_icon}</span><br /><a
+              href="{$order.subscription_invoice_link}"
+              class="line {$order.subscription_invoice_order_display|display}"
+              title="페이지 이동"
+              >[{$order.subscription_invoice_no}]</a
+            >
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">주문일자</th>
+          <td>
+            <p class="sh12-date">{$order.date}</p>
+          </td>
+        </tr>
+        <tr class="{$order_state_display|display}">
+          <th scope="row">주문처리상태</th>
+          <td class="order-state">
+            <span>{$order.state}&nbsp;&nbsp;</span>
+            <button type="submit" class="btnNormal {$cancel_display|display}">
+              주문취소
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

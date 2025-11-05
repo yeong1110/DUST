@@ -1,0 +1,21 @@
+
+
+/* 정기배송 */
+.xans-product-optionselectlayer .regularDelivery { margin:0 0 10px -100px; border-bottom:1px solid #e8e8e8; }
+.xans-product-optionselectlayer .regularDelivery th { vertical-align:top; }
+.xans-product-optionselectlayer .regularDelivery .gLabel { position:relative; margin:0 35px 0 0; }
+.xans-product-optionselectlayer .regularDelivery .badge { display:inline-block; position:relative; top:-1px; height:18px; margin:0 0 0 5px; padding:0 8px; border-radius:10px; line-height:18px; font-size:12px; font-family:"돋움","Dotum"; color:#fff; background-color:#009ffa; }
+.xans-product-optionselectlayer .regularDelivery .badge .icoDown { display:inline-block; position:relative; top:1px; overflow:hidden; width:8px; height:12px; border-radius:50%; line-height:10px; text-indent:-9999px; }
+.xans-product-optionselectlayer .regularDelivery .badge .icoDown:before { content:""; display:inline-block; position:absolute; top:3px; left:2px; width:4px; height:4px; background-color:#fff; }
+.xans-product-optionselectlayer .regularDelivery .badge .icoDown:after { content:""; display:inline-block; position:absolute; bottom:1px; left:0; width:0; height:0; border-left:4px solid transparent; border-right:4px solid transparent; border-top:4px solid #fff; }
+.xans-product-optionselectlayer .regularDelivery .info { margin:14px 0 0; }
+.xans-product-optionselectlayer .regularDelivery .info ul { margin:6px 0 0; }
+.xans-product-optionselectlayer .regularDelivery .info ul > li { margin:4px 0; letter-spacing:-.8px; }
+.xans-product-optionselectlayer .regularDelivery .info .icoSave { display:inline-block; height:12px; padding:0 2px; border:1px solid #ff5454; border-radius:3px; line-height:12px; color:#ff5454; }
+.xans-product-optionselectlayer .regularDelivery .info .icoDown { display:inline-block; position:relative; overflow:hidden; width:5px; height:10px; margin:0 0 0 2px; line-height:10px; text-indent:-9999px; }
+.xans-product-optionselectlayer .regularDelivery .info .icoDown:before { content:""; display:inline-block; position:absolute; top:0; left:2px; width:1px; height:10px; background-color:#ff5454; }
+.xans-product-optionselectlayer .regularDelivery .info .icoDown:after { content:""; display:inline-block; position:absolute; bottom:2px; left:-2px; padding:4px; border:solid #ff5454; border-width:0 1px 1px 0; transform:rotate(45deg); -webkit-transform:rotate(45deg); }
+.xans-product-optionselectlayer .regularProductSet { margin-left:-100px; }
+.xans-product-optionselectlayer .regularProductSet .product { padding-right:9px; }
+
+

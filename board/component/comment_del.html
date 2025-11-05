@@ -1,0 +1,24 @@
+<!--@layout(/layout/basic/layout.html)-->
+<div module="board_CommentDeletePackage">
+  <div module="Board_CommentDel">
+    <div class="commentDel sh12-secret sh12-member-wrap">
+      <div class="titleArea">
+        <i class="sh12-lock"></i>
+        <h3>댓글삭제</h3>
+        <p class="info">댓글 등록 시 입력한 비밀번호를 입력해 주세요.</p>
+      </div>
+
+      <fieldset>
+        <legend>댓글삭제</legend>
+        <p class="password">
+          <label for="comment_password">비밀번호 입력</label>
+          {$form.comment_password}
+        </p>
+        <div class="sh12-btn-flex-100">
+          <a href="{$link_board_list}" class="btnNormal sizeL">목록</a>
+          <button type="submit" class="btnEm sizeL">확인</button>
+        </div>
+      </fieldset>
+    </div>
+  </div>
+</div>

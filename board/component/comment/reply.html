@@ -1,0 +1,40 @@
+<div class="{$comment_write_display|display}">
+  <fieldset>
+    <legend>댓글 입력</legend>
+    <div class="input">
+      <span class="secret {$comment_secret_display|display}"
+        ><label>{$form.secure}비밀댓글</label></span
+      >
+      <span class="input-wrap {$comment_input_name|display}"
+        ><label class="input-label">이름</label>{$form.comment_name}</span
+      ><span class="input-wrap {$comment_input_password_display|display}"
+        ><label class="input-label">비밀번호</label>
+        {$form.comment_password}</span
+      >
+      <p class="sh12-info-text {$password_rule_help_display|display}">
+        영문 대소문자/숫자/특수문자 중 2가지 이상 조합, 10자~16자
+      </p>
+    </div>
+    <div class="view">
+      <h3 class="boxTitle">댓글</h3>
+      <div class="textarea-box">{$form.comment}</div>
+      <div class="sh12-btn-flex">
+        <a
+          href="#none"
+          onclick="{$action_comment_insert}"
+          class="btnEm sizeL {$comment_button|display}"
+          >확인</a
+        >
+      </div>
+    </div>
+    <p class="{$config.comment_size|display}">
+      {$comment_byte} / {$comment_size} byte
+    </p>
+    <p class="captcha {$config.use_captcha_comment|display}">
+      {$captcha_image} {$captcha_refresh} {$form.captcha}
+      <span class="sh12-info-text"
+        >왼쪽의 문자를 공백없이 입력하세요.(대소문자구분)</span
+      >
+    </p>
+  </fieldset>
+</div>

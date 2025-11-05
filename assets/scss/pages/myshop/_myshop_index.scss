@@ -1,0 +1,28 @@
+#myshopMain{
+	margin-top: 16px;
+	ul{
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 11px;
+		li{
+			position: relative;
+			padding: 16px 12px;
+			border: 1px solid var(--black100);
+			text-align: start;
+			> a{
+				position: absolute;
+				inset: 0;
+				width: 100%;
+				height: 100%;
+			}
+		}
+		p{
+			margin-top: 8px;
+			a{
+				@include fontConfig($fs-sub, $lh-sub){
+					color: var(--black600);
+				}
+			}
+		}
+	}
+}

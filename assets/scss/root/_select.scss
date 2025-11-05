@@ -1,0 +1,21 @@
+@mixin select() {
+  position: relative;
+  field-sizing: content;
+  min-width: 120px;
+  max-width: 100%;
+  padding: 8px;
+  padding-right: 24px;
+  border: 1px solid var(--black700);
+  background: url("/assets/images/select.svg?v=10") no-repeat;
+  background-position: right 6px center;
+  font-family: "Pretendard", sans-serif;
+  cursor: pointer;
+  text-align: start;
+  text-wrap: nowrap;
+  color: var(--black900) !important;
+  @include fontConfig($fs-sub, $lh-sub);
+  @content;
+}
+select {
+  @include select;
+}

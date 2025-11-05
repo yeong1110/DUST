@@ -1,0 +1,86 @@
+<!--@layout(/layout/basic/layout.html)-->
+<div module="board_ReplyPackage_9">
+  <!--@css(/css/module/board/replyPackage_9.css)-->
+  <div module="board_title_9">
+    <p>WRITE</p>
+  </div>
+
+  <div module="Board_Read_9">
+    <!--
+            $login_page_url = /member/login.html
+        -->
+    <div class="sh12-table-consult">
+      <table>
+        <caption>
+          1:1 맞춤상담 상세
+        </caption>
+        <tbody>
+          <tr>
+            <td colspan="6" class="subject">{$subject}</td>
+          </tr>
+          <tr class="sh12-table-consult-border">
+            <th scope="row">작성자</th>
+            <td>
+              {$writer}
+              <span class="{$config.display_ip|display}">(ip:{$ip})</span>
+            </td>
+            <th scope="row">답변여부</th>
+            <td>{$consult}</td>
+            <th scope="row" class="{$config.use_date|display}">문의일시</th>
+            <td colspan="3" class="{$config.use_date|display}">
+              {$write_date|date:Y-m-d}
+            </td>
+          </tr>
+          <tr class="sh12-table-consult-contents">
+            <td colspan="6">
+              <div class="detail">{$content}{$content_image}</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div module="board_reply_9">
+    <!--
+				$reply_success_url = /board/consult/list.html
+				$deny_access_url = /board/consult/list.html
+			-->
+    <div class="sh12-table-consult">
+      <table>
+        <caption>
+          1:1 맞춤상담 답변쓰기 폼
+        </caption>
+
+        <tbody>
+          <tr>
+            <th scope="col" class="subject">답변 입력</th>
+          </tr>
+          <tr>
+            <td class="clear">{$form.content}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sh12-btn-sb">
+      <span>
+        <span class="{$config.is_admin|display}"
+          ><a
+            href="#none"
+            class="btnNormal sizeL"
+            onclick="{$action_comment_admin}"
+            >관리자 답변보기</a
+          ></span
+        >
+        <a href="{$link_board_list}" class="btnNormal sizeL">목록</a>
+      </span>
+      <span>
+        <a href="{$link_board_list}" class="btnBasic sizeL">취소</a>
+        <a href="#none" class="btnSubmit sizeL" onclick="{$action_reply}"
+          >등록</a
+        >
+      </span>
+    </div>
+  </div>
+</div>

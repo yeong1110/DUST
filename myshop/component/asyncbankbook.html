@@ -1,0 +1,32 @@
+<div module="myshop_asyncbankbook" class="ec-base-box gHalf">
+  <!--@css(/css/module/myshop/bankbook.css)-->
+  <ul>
+    <li class="{$display_mileage|display}">
+      <strong class="title">가용{$mileage_name}</strong>
+      <strong class="data use">&nbsp;{$avail_mileage}</strong>
+      <a href="/myshop/mileage/historyList.html" class="btnNormal">조회</a>
+    </li>
+    <li>
+      <strong class="title">총{$mileage_name}</strong>
+      <strong class="data">{$total_mileage}</strong>
+    </li>
+    <li>
+      <strong class="title">사용{$mileage_name}</strong>
+      <strong class="data">{$used_mileage}</strong>
+    </li>
+    <li class="{$display_deposit|display}">
+      <strong class="title">{$deposit_name}</strong>
+      <strong class="data use">&nbsp;{$total_deposit}</strong>
+      <a href="/myshop/deposits/historyList.html" class="btnNormal">조회</a>
+    </li>
+    <li>
+      <strong class="title">총주문</strong>
+      <strong class="data">{$total_order_price}({$total_order_count}회)</strong>
+    </li>
+    <li class="{$display_coupon|display}">
+      <strong class="title">쿠폰</strong>
+      <strong class="data">{$coupon_cnt}<span>개</span></strong>
+      <a href="/myshop/coupon/coupon.html" class="btnNormal">조회</a>
+    </li>
+  </ul>
+</div>

@@ -1,0 +1,32 @@
+<ul>
+	<li class="thumbnail"><a href="/product/detail.html{$param}"><img src="{$product_image}" alt="" width="75"></a></li>
+	<li class="description">
+			<strong class="prdName" title="상품명">{$set_product_icon} {$product_name_link}</strong>
+			<ul class="info">
+					<li class="{$card_installment_display|display}">무이자할부 상품</li>
+					<li title="유효기간" class="{$expiration_date_display|display}">{$expiration_date} 내 사용</li>
+					<li title="옵션">
+							<p class="option {$product_option_str_display|display}">{$option_str}<span class="sh12-tablet">&nbsp;/ {$product_quantity}개</span></p>
+							<ul class="option" module="Order_optionSet">
+									<li><strong>{$product_name}</strong>{$option_str} / {$qty}개</li>
+									<li><strong>{$product_name}</strong>{$option_str} / {$qty}개</li>
+							</ul>
+					</li>
+					<li id="{$product_discount_price_div_id}" class="dcPrice {$product_discount_price_display|display}">
+						할인금액: <span class="txtWarn">-{$product_discount_price_front_head}<span id="{$product_discount_price_front_id}">{$product_discount_price_front}</span>{$product_sale_price_front_tail} </span>
+						<span class="txtWarn {$product_discount_price_ref_display|display}">({$product_discount_price_back_head}{$product_discount_price_back}{$product_discount_price_back_tail})</span></span>
+					</li>
+					<li class="{$product_weight_display|display}">상품중량 : {$product_weight}kg * {$product_quantity}개 = {$total_product_weight}kg</li>
+			</ul>
+	</li>
+	<li title="배송"><span class="sh12-tablet">배송&nbsp;:&nbsp;</span><span class="attr"></span> <span class="{$oversea_able_display|display}">(해외배송가능)</span></li>
+	<li class="proPrice">
+		<span class="sh12-tablet">상품금액&nbsp;:</span>
+		<span id="{$product_purchase_price_div_id}">{$product_purchase_price_front_head}{$product_purchase_price_front}{$product_purchase_price_front_tail} </span>
+		<span class="{$product_purchase_ref_display|display}">({$product_purchase_price_back_head}{$product_purchase_price_back}{$product_purchase_price_back_tail})</span>
+	</li>
+	<li class="sh12-pc">{$product_quantity}</li>
+	<li class="sh12-pc">
+		{$product_total_price_front_head}{$product_total_price}{$product_total_price_front_tail}
+	</li>
+</ul>

@@ -1,0 +1,58 @@
+// 대댓글, 댓글 쓰기
+  .xans-board-commentreply,
+	.xans-board-commentwrite,
+  .xans-board-commentwrite.commentwrite-all {
+    // padding: 16px 8px;
+
+    p {
+      margin: 10px 0 0;
+
+      &.captcha {
+        border-top: 1px solid var(--black100);
+        padding: 12px 0 0;
+        color: #757575;
+
+        img {
+          vertical-align: middle;
+        }
+      }
+    }
+
+    strong {
+      display: block;
+      margin: 0 0 10px 0;
+    }
+
+    .secret {
+			display: block;
+      margin-bottom: 16px;
+    }
+
+    .view {
+			margin-top: 10px;
+    }
+
+    p.grade label {
+      padding: 0 10px 0 0;
+    }
+
+    p.grade em {
+      font-style: normal;
+    }
+
+		.sh12-btn-end{
+			margin-top: 16px;
+		}
+		.sizeXS{
+			max-width: max-content;
+		}
+  }
+
+	// 댓글 권한 없을 경우 스타일
+	.sh12-comment-grade{
+		padding: 12px 0;
+	}
+
+	.xans-board-commentwrite .comment-write, .xans-board-commentreply{
+		padding: 16px 8px;
+	}

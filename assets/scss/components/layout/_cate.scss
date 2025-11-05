@@ -1,0 +1,15 @@
+.sh12-cate {
+  ul {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 12px;
+    > li {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    *ul {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,66 @@
+<div id="anchorBoxId_{$product_no}">
+  <div class="thumbnail">
+    <div class="prdImg">
+      <a
+        class="sh12-link"
+        href="{$link_product_detail}"
+        name="anchorBoxName_{$product_no}"
+        ><span class="sh12-prd-img-hover-none"
+          ><img
+            id="{$image_medium_id}"
+            src="{$image_medium}"
+            alt="{$seo_alt_tag}" /></span
+        ><span class="sh12-prd-img-hover">
+          <img src="{$image_tiny}" alt="{$seo_alt_tag}" /></span
+      ></a>
+    </div>
+  </div>
+  <div class="description">
+    <div>
+      <strong class="name"
+        ><a
+          href="{$link_product_detail}"
+          class="{$product_name_display|display}"
+        >
+          {$product_name}</a
+        ></strong
+      >
+      <div
+        class="price sh12-detail-custom-price"
+        sh12-price-origin="{$product_custom}"
+        sh12-price="{$product_price}"
+      >
+        {$price_unit_head}{$product_price|numberformat}{$price_unit_tail}
+      </div>
+
+      <ul module="product_ListItem" class="spec">
+        <li class="{$item_display|display}">
+          <strong class="title {$item_title_display|display}"
+            >{$item_title} :</strong
+          >
+          {$item_content}
+        </li>
+        <li class="{$item_display|display}">
+          <strong class="title {$item_title_display|display}"
+            >{$item_title} :</strong
+          >
+          {$item_content}
+        </li>
+      </ul>
+      <ul module="search_ListItem" class="spec">
+        <li class="{$item_display|display}">
+          <strong class="title {$item_title_display|display}"
+            >{$item_title} :</strong
+          >
+          {$item_content}
+        </li>
+        <li class="{$item_display|display}">
+          <strong class="title {$item_title_display|display}"
+            >{$item_title} :</strong
+          >
+          {$item_content}
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

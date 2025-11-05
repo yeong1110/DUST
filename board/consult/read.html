@@ -1,0 +1,92 @@
+<!--@layout(/layout/basic/layout.html)-->
+<div module="board_ReadPackage_9">
+  <!--@css(/css/module/board/readPackage_9.css)-->
+  <div module="board_title_9">
+    <p>Q&A</p>
+  </div>
+
+  <div module="Board_Read_9">
+    <!--
+            $delete_success_url = /board/consult/list.html
+            $login_page_url = /member/login.html
+        -->
+    <div class="sh12-table-consult">
+      <table>
+        <caption>
+          1:1 맞춤상담 상세
+        </caption>
+        <tbody>
+          <!--@import(/board/component/consult_border.html)-->
+          <tr class="attach {$config.use_attach|display}">
+            <th scope="row">첨부파일</th>
+            <td colspan="3">{$attach_file}</td>
+          </tr>
+          <tr
+            class="{$delete_button_auth|display} {$config.use_password|display}"
+          >
+            <th scope="row">비밀번호</th>
+            <td colspan="3">
+              {$form.password}
+              <span class="ec-base-help txtInfo"
+                >수정 및 삭제하려면 비밀번호를 입력하세요.</span
+              >
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sh12-consult-reply {$display_consult_reply}">
+      <div class="sh12-table-consult">
+        <table>
+          <caption>
+            1:1 맞춤상담 답변
+          </caption>
+          <tbody>
+            <tr class="sh12-table-consult-border">
+              <th scope="row">답변자</th>
+              <td>{$reply_name}</td>
+              <th scope="row">답변일시</th>
+              <td>{$reply_date}</td>
+            </tr>
+            <tr></tr>
+            <tr class="sh12-table-consult-contents">
+              <td colspan="2">
+                <div class="detail">{$reply_content}</div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sh12-btn-sb">
+      <span class="gLeft"
+        ><a href="{$link_board_list}" class="btnNormalFix sizeL">목록</a></span
+      >
+      <span class="gRight">
+        <span class="{$delete_button_auth|display}"
+          ><a href="#none" onclick="{$action_delete}" class="btnNormalFix sizeL"
+            >삭제</a
+          ></span
+        >
+        <span class="{$modify_button_auth|display}"
+          ><a href="#none" onclick="{$action_modify}" class="btnEmFix sizeL"
+            >수정</a
+          ></span
+        >
+        <span class="{$config.is_admin|display}"
+          ><a
+            href="/board/consult/reply.html{$param_reply}"
+            class="btnSubmitFix sizeL {$reply_button_auth|display}"
+            >답변</a
+          ></span
+        >
+      </span>
+    </div>
+
+    <div class="sh12-consult-noreply {$display_consult_noreply}">
+      <p>빠른시간내에 답변드리겠습니다.</p>
+    </div>
+  </div>
+</div>

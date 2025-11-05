@@ -1,0 +1,46 @@
+<p class="thumbnail">
+  <a href="{$link_product_detail}"
+    ><img
+      id="{$product_img_id}"
+      src="{$url_product_img}"
+      onerror="this.src='//img.echosting.cafe24.com/thumb/75x75.gif'"
+      alt=""
+  /></a>
+</p>
+<p class="thumbnail-read">
+	<a href="{$link_product_detail}"
+		><img
+			src="{$product_img}"
+			alt=""
+			onerror="this.src='//img.echosting.cafe24.com/thumb/75x75.gif'"
+	/></a>
+</p>
+<div class="information">
+  <h3>
+    <a href="/product/detail.html{$param_product}" id="{$product_name_link_id}"
+      >{$product_name}</a
+    >
+  </h3>
+  <p class="price">{$product_price} {$product_tax_type_text}</p>
+  <p class="button">
+    <span id="{$product_view_id}" class="{$display_product_info|display}"
+      ><a
+        href="/product/detail.html{$param_product}"
+        id="{$product_link_id}"
+        class="button-look"
+        target="_blank"
+        >상품상세보기</a
+      ></span
+    >
+    <span class="{$display_product_select|display}"
+      ><a href="#none" class="" onclick="{$action_product_select}"
+        >상품정보선택</a
+      ></span
+    >
+    <span class="{$display_order_select|display}"
+      ><a href="#none" class="" onclick="{$action_order_select}"
+        >주문상품선택</a
+      ></span
+    >
+  </p>
+</div>

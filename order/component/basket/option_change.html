@@ -1,0 +1,57 @@
+<div
+  id="ec-basketOptionModifyLayer"
+  class="optionModify ec-base-layer"
+  style="display: none"
+>
+  <div
+    class="ec-base-layer-fix"
+    onclick="$('#ec-basketOptionModifyLayer').hide();"
+  ></div>
+  <div class="ec-base-layer-container">
+    <div class="header">
+      <h3>옵션변경</h3>
+    </div>
+    <div class="content">
+      <ul class="prdInfo">
+        <li class="ec-basketOptionModifyLayer-productName">{$product_name}</li>
+        <li class="ec-basketOptionModifyLayer-optionStr" class="option">
+          {$layer_option_str}
+        </li>
+      </ul>
+      <div class="prdModify">
+        <ul>
+          <li
+            class="ec-basketOptionModifyLayer-options input-wrap"
+            style="display: none"
+          >
+            <span class="input-label">{$option_name}</span>
+            {$form.option_value}
+          </li>
+          <li
+            class="ec-basketOptionModifyLayer-addOptions input-wrap"
+            style="display: none"
+          >
+            <span class="input-label">{$option_name}</span>
+            {$form.option_value}
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="ec-base-button">
+      <a href="#none" class="btnSubmit sizeS ec-basketOptionModifyLayer-add"
+        >추가</a
+      >
+      <a href="#none" class="btnNormal sizeS ec-basketOptionModifyLayer-modify"
+        >변경</a
+      >
+    </div>
+    <a
+      href="#none"
+      class="close"
+      onclick="$('#ec-basketOptionModifyLayer').hide();"
+      ><img
+        src="//img.echosting.cafe24.com/skin/base/common/btn_close.gif"
+        alt="닫기"
+    /></a>
+  </div>
+</div>

@@ -1,0 +1,230 @@
+// infoArea
+.infoArea {
+
+	// 마일리지 툴팁
+	.mileage_tooltip{
+		position: relative;
+		.button{
+			margin-left: 6px;
+			font-size: 0 !important;
+			@include icon(){
+				background-image: icon(noData, 64646499);
+			}
+		}
+		tr{
+			display: grid;
+			grid-auto-flow: column;
+		}
+		.mileage_layer{
+			top: 24px;
+			left: -70px;
+		}
+	}
+
+	// 쿠폰 다운로드
+	#span_product_coupon_dc_price{
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		a{
+			@include icon(){
+				background-image: icon(couponDown);
+				width: 68px;
+				height: 21px;
+			}
+		}
+		img{
+			display: none;
+		}
+	}
+
+	.xans-product-detaildesign{
+		>table >tbody >tr{
+			align-items: center;
+			gap: 8px;
+		}
+	}
+
+  // 옵션 관련 (xans-product-option, addoption 등)
+  
+
+  // 회원등급별 할인가 적용 (infoArea 내 td 관련)
+  td {
+    > span {
+      > ul.discountMember {
+        > li {
+          position: relative;
+          float: left;
+        }
+      }
+    }
+
+    ul.discountMember {
+      li {
+        a {
+          display: block;
+          margin: 0 4px 4px 0;
+        }
+
+        .discount_layer {
+          display: block;
+          left: -140px;
+          min-width: 300px;
+
+          h3 {
+            margin: 0 0 8px;
+            padding: 0 10px;
+            font-size: 12px;
+            border-bottom: 0;
+          }
+
+          .content {
+            overflow-x: hidden;
+            overflow-y: auto;
+            max-height: 400px;
+          }
+
+          thead {
+            th {
+              padding: 0;
+              width: 0;
+              height: 0;
+              font-size: 0;
+              line-height: 0;
+              border-width: 0 1px 0 1px;
+            }
+          }
+
+          tbody {
+            th {
+              width: auto;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // 정기배송(디자인 제외)
+  .regularDelivery {
+    margin: 20px 0 0;
+    border-top: 1px solid #e8e8e8;
+
+    th {
+      vertical-align: top;
+    }
+
+    .gLabel {
+      position: relative;
+      margin: 0 35px 0 0;
+    }
+
+    .badge {
+      display: inline-block;
+      position: relative;
+      top: -1px;
+      height: 18px;
+      margin: 0 0 0 5px;
+      padding: 0 8px;
+      border-radius: 10px;
+      line-height: 18px;
+      font-size: 12px;
+      font-family: "돋움", "Dotum";
+      color: #fff;
+      background-color: #009ffa;
+
+      .icoDown {
+        display: inline-block;
+        position: relative;
+        overflow: hidden;
+        width: 8px;
+        height: 12px;
+        margin: 0 0 0 2px;
+        line-height: 10px;
+        text-indent: -9999px;
+
+        &:before {
+          content: "";
+          display: inline-block;
+          position: absolute;
+          top: 3px;
+          left: 2px;
+          width: 4px;
+          height: 4px;
+          background-color: #fff;
+        }
+
+        &:after {
+          content: "";
+          display: inline-block;
+          position: absolute;
+          bottom: 1px;
+          left: -2px;
+          padding: 4px;
+          border: solid #ff5454;
+          border-width: 0 1px 1px 0;
+          transform: rotate(45deg);
+          -webkit-transform: rotate(45deg);
+        }
+      }
+    }
+
+    .info {
+      margin: 14px 0 0;
+
+      ul {
+        margin: 6px 0 0;
+
+        > li {
+          margin: 4px 0;
+          letter-spacing: -0.8px;
+        }
+      }
+
+      .icoSave {
+        display: inline-block;
+        height: 12px;
+        padding: 0 2px;
+        border: 1px solid #ff5454;
+        border-radius: 3px;
+        line-height: 12px;
+        color: #ff5454;
+      }
+
+      .icoDown {
+        display: inline-block;
+        position: relative;
+        overflow: hidden;
+        width: 5px;
+        height: 10px;
+        margin: 0 0 0 2px;
+        line-height: 10px;
+        text-indent: -9999px;
+
+        &:before {
+          content: "";
+          display: inline-block;
+          position: absolute;
+          top: 0;
+          left: 2px;
+          width: 1px;
+          height: 10px;
+          background-color: #ff5454;
+        }
+
+        &:after {
+          content: "";
+          display: inline-block;
+          position: absolute;
+          bottom: 2px;
+          left: -2px;
+          padding: 4px;
+          border: solid #ff5454;
+          border-width: 0 1px 1px 0;
+          transform: rotate(45deg);
+          -webkit-transform: rotate(45deg);
+        }
+      }
+    }
+  }
+}

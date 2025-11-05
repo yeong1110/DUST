@@ -1,0 +1,52 @@
+<!--@layout(/layout/basic/layout.html)-->
+
+<div class="sh12-member-wrap">
+  <div class="titleArea">
+    <h2>회원가입</h2>
+  </div>
+
+  <div module="member_join" class="sh12-join">
+    <!--@js(/js/module/member/join.js)-->
+    <!--
+				$returnUrl = /member/join_result.html
+				$checkIdUrl = /member/check_id.html
+				$personalName = 이름
+				$companyName = 법인명
+				$companySsn = 법인번호
+				$foreignerSsn1 = 외국인 등록번호
+				$foreignerSsn2 = 여권번호
+				$foreignerSsn3 = 국제운전면허증번호
+				$isRuleBasedAddrForm = T
+		-->
+    <!--@import(/member/join/member_type.html)-->
+
+    <div class="sh12-title-flex {$display_base_column_title|display}">
+      <h3>기본정보</h3>
+      <p><span class="sh12-req"></span>필수항목</p>
+    </div>
+
+    <!--@import(/member/join/member_base.html)-->
+
+    <div class="sh12-title-flex {$display_add_title|display}">
+      <h3>추가정보</h3>
+      <p><span class="sh12-req"></span>필수항목</p>
+    </div>
+
+    <!--@import(/member/join/member_add.html)-->
+
+    <div class="sh12-title-flex">
+      <h3>이용약관 동의</h3>
+    </div>
+
+    <!--@import(/member/join/member_agreement.html)-->
+
+    <div class="sh12-btn-flex-fix">
+      <a href="#none" class="btnNormal sizeL" onclick="goBack()">이전</a>
+      <a href="#none" class="btnSubmit sizeL" onclick="{$action_func_join}"
+        >완료</a
+      >
+    </div>
+
+    <!--@import(/member/join_confirm.html)-->
+  </div>
+</div>

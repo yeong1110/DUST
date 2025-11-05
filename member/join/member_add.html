@@ -1,0 +1,275 @@
+<div class="sh12-table {$display_add_title|display}">
+  <table>
+    <caption>
+      회원 추가정보
+    </caption>
+    <tbody>
+      <tr class="{$display_nick|display}">
+        <th>
+          <span>별명</span>
+          <span
+            class="sh12-req {$display_required_nick_name_flag|display}"
+          ></span>
+        </th>
+        <td>
+          {$form.nick_name}
+          <p id="{$nick_msg}" class="sh12-info-text"><i class="sh12-no"></i></p>
+        </td>
+      </tr>
+      <tr class="{$display_is_sex|display}">
+        <th>
+          <span>성별</span>
+          <span class="sh12-req {$display_required_sex|display}"></span>
+        </th>
+        <td>{$form.is_sex}</td>
+      </tr>
+      <tr class="{$display_birthday|display}">
+        <th>
+          <span>생년월일</span>
+          <span class="sh12-req {$display_required_is_birthday|display}"></span>
+        </th>
+        <td>
+          <div class="input-flex-wrap">
+            {$form.birth_year} 년 {$form.birth_month} 월 {$form.birth_day} 일
+          </div>
+          <span class="sh12-info-text {$display_calendar_type|display}"
+            >{$form.is_solar_calendar}</span
+          >
+        </td>
+      </tr>
+      <tr class="{$display_marry|display}">
+        <th>
+          <span>결혼기념일</span>
+          <span
+            class="sh12-req {$display_required_is_wedding_anniversary|display}"
+          ></span>
+        </th>
+        <td class="input-flex-wrap">
+          {$form.marry_year} 년 {$form.marry_month} 월 {$form.marry_day} 일
+        </td>
+      </tr>
+      <tr class="{$display_partner|display}">
+        <th>
+          <span>배우자생일</span>
+          <span
+            class="sh12-req {$display_required_is_life_partner|display}"
+          ></span>
+        </th>
+        <td class="input-flex-wrap">
+          {$form.partner_year} 년 {$form.partner_month} 월 {$form.partner_day}
+          일
+        </td>
+      </tr>
+      <tr class="{$display_child|display}">
+        <th>
+          <span>자녀</span>
+          <span class="sh12-req {$display_required_child|display}"></span>
+        </th>
+        <td>{$form.child}</td>
+      </tr>
+      <tr class="{$display_school|display}">
+        <th>
+          <span>최종학력</span>
+          <span class="sh12-req {$display_required_school|display}"></span>
+        </th>
+        <td>{$form.school}</td>
+      </tr>
+      <tr class="{$display_job_class|display}">
+        <th>
+          <span>직종</span>
+          <span class="sh12-req {$display_required_job_class|display}"></span>
+        </th>
+        <td>{$form.job_class}</td>
+      </tr>
+      <tr class="{$display_job|display}">
+        <th>
+          <span>직업</span>
+          <span class="sh12-req {$display_required_job|display}"></span>
+        </th>
+        <td>{$form.job}</td>
+      </tr>
+      <tr class="{$display_earning|display}">
+        <th>
+          <span>연소득</span>
+          <span class="sh12-req {$display_required_earning|display}"></span>
+        </th>
+        <td>{$form.earning}</td>
+      </tr>
+      <tr class="{$display_car|display}">
+        <th>
+          <span>자동차</span>
+          <span class="sh12-req {$display_required_car|display}"></span>
+        </th>
+        <td>{$form.car}</td>
+      </tr>
+      <tr class="{$display_region|display}">
+        <th>
+          <span>지역</span>
+          <span class="sh12-req {$display_required_region|display}"></span>
+        </th>
+        <td>{$form.region}</td>
+      </tr>
+      <tr class="{$display_internet|display}">
+        <th>
+          <span>인터넷 이용장소</span>
+          <span class="sh12-req {$display_required_internet|display}"></span>
+        </th>
+        <td>{$form.internet}</td>
+      </tr>
+      <tr class="{$display_inter|display}">
+        <th>
+          <span>관심분야</span>
+          <span class="sh12-req {$display_required_interest|display}"></span>
+        </th>
+        <td>
+          <div class="sh12-inter">{$form.inter_check}</div>
+        </td>
+      </tr>
+      <tr class="{$display_add1|display}">
+        <th>
+          {$title_add1}<span
+            class="sh12-req {$display_required_add1|display}"
+          ></span>
+        </th>
+        <td>{$form.add1}</td>
+      </tr>
+      <tr class="{$display_add2|display}">
+        <th>
+          {$title_add2}<span
+            class="sh12-req {$display_required_add2|display}"
+          ></span>
+        </th>
+        <td>{$form.add2}</td>
+      </tr>
+      <tr class="{$display_add3|display}">
+        <th>
+          {$title_add3}<span
+            class="sh12-req {$display_required_add3|display}"
+          ></span>
+        </th>
+        <td>{$form.add3}</td>
+      </tr>
+      <tr class="{$display_add4|display}">
+        <th>
+          {$title_add4}<span
+            class="sh12-req {$display_required_add4|display}"
+          ></span>
+        </th>
+        <td>{$form.add4}</td>
+      </tr>
+      <tr class="{$display_add5|display}">
+        <th>
+          {$title_add5}<span
+            class="sh12-req {$display_required_add5|display}"
+          ></span>
+        </th>
+        <td>{$form.add5}</td>
+      </tr>
+      <tr class="{$display_add6|display}">
+        <th>
+          {$title_add6}<span
+            class="sh12-req {$display_required_add6|display}"
+          ></span>
+        </th>
+        <td>{$form.add6}</td>
+      </tr>
+      <tr class="{$display_add7|display}">
+        <th>
+          {$title_add7}<span
+            class="sh12-req {$display_required_add7|display}"
+          ></span>
+        </th>
+        <td>{$form.add7}</td>
+      </tr>
+      <tr class="{$display_add8|display}">
+        <th>
+          {$title_add8}<span
+            class="sh12-req {$display_required_add8|display}"
+          ></span>
+        </th>
+        <td>{$form.add8}</td>
+      </tr>
+      <tr class="{$display_add9|display}">
+        <th>
+          {$title_add9}<span
+            class="sh12-req {$display_required_add9|display}"
+          ></span>
+        </th>
+        <td>{$form.add9}</td>
+      </tr>
+      <tr class="{$display_add10|display}">
+        <th>
+          {$title_add10}<span
+            class="sh12-req {$display_required_add10|display}"
+          ></span>
+        </th>
+        <td>{$form.add10}</td>
+      </tr>
+      <tr class="{$display_add11|display}">
+        <th>
+          {$title_add11}<span
+            class="sh12-req {$display_required_add11|display}"
+          ></span>
+        </th>
+        <td>{$form.add11}</td>
+      </tr>
+      <tr class="{$display_add12|display}">
+        <th>
+          {$title_add12}<span
+            class="sh12-req {$display_required_add12|display}"
+          ></span>
+        </th>
+        <td>{$form.add12}</td>
+      </tr>
+      <tr class="{$display_add13|display}">
+        <th>
+          {$title_add13}<span
+            class="sh12-req {$display_required_add13|display}"
+          ></span>
+        </th>
+        <td>{$form.add13}</td>
+      </tr>
+      <tr class="{$display_add14|display}">
+        <th>
+          {$title_add14}<span
+            class="sh12-req {$display_required_add14|display}"
+          ></span>
+        </th>
+        <td>{$form.add14}</td>
+      </tr>
+      <tr class="{$display_add15|display}">
+        <th>
+          {$title_add15}<span
+            class="sh12-req {$display_required_add15|display}"
+          ></span>
+        </th>
+        <td>{$form.add15}</td>
+      </tr>
+      <tr class="{$display_reco_id|display}">
+        <th>
+          추천인 아이디<span
+            class="sh12-req {$display_required_reco_id|display}"
+          ></span>
+        </th>
+        <td>{$form.reco_id}</td>
+      </tr>
+      <tr class="{$display_bank|display}">
+        <th>
+          환불계좌 정보<span
+            class="sh12-req {$display_required_bank_account_no|display}"
+          ></span>
+        </th>
+        <td>
+          <dl class="sh12-base-desc">
+            <dt>예금주</dt>
+            <dd>{$form.bank_account_owner}</dd>
+            <dt>은행명</dt>
+            <dd>{$form.refund_bank_code}</dd>
+            <dt>계좌번호</dt>
+            <dd>{$form.bank_account_no}</dd>
+          </dl>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

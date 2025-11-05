@@ -1,0 +1,108 @@
+<ul class="boardComment">
+  <li class="first {$comment_reply_css}">
+    <div class="commentTop">
+      <strong class="name">{$checkbox} {$member_icon} {$comment_name}</strong>
+      <span class="date">{$comment_write_date}</span>
+      <span class="grade {$config.is_use_point|display}"
+        ><img
+          src="//img.echosting.cafe24.com/skin/base_ko_KR/board/ico_point{$comment_point_count}.gif"
+          alt="{$comment_point_count}점"
+      /></span>
+      <a
+        href="javascript:;"
+        onclick="{$action_comment_reply}"
+        class="{$comment_reply_display|display}"
+        >답글쓰기
+      </a>
+      <a
+        href="javascript:;"
+        class="{$comment_modify_display|display}"
+        onclick="{$action_comment_update}"
+        >수정</a
+      >
+      <a
+        href="javascript:;"
+        class="{$comment_delete_display|display}"
+        onclick="{$action_comment_delete}"
+        >삭제</a
+      >
+    </div>
+
+    <div class="comment">
+      <span class="{$is_spam_display|display}"
+        ><img
+          src="//img.echosting.cafe24.com/skin/base/board/ico_spam.gif"
+          alt="스팸글"
+      /></span>
+      {$comment_icon_lock} {$comment_content}
+      <div module="board_commentimagelist_1002">
+        <ul class="thumbnail">
+          <li>
+            <a href="#none" onclick="{$action_comment_image}"
+              >{$comment_image}</a
+            >
+          </li>
+          <li>
+            <a href="#none" onclick="{$action_comment_image}"
+              >{$comment_image}</a
+            >
+          </li>
+        </ul>
+      </div>
+    </div>
+  </li>
+  <li class="{$comment_reply_css}">
+    <div class="commentTop">
+      <strong class="name">{$checkbox} {$member_icon} {$comment_name}</strong>
+      <span class="date">{$comment_write_date}</span>
+      <span class="grade {$config.is_use_point|display}"
+        ><img
+          src="//img.echosting.cafe24.com/skin/base_ko_KR/board/ico_point{$comment_point_count}.gif"
+          alt="{$comment_point_count}점"
+      /></span>
+      <a
+        href="javascript:;"
+        onclick="{$action_comment_reply}"
+        class="{$comment_reply_display|display}"
+        >답글쓰기
+      </a>
+      <a
+        href="javascript:;"
+        class="{$comment_modify_display|display}"
+        onclick="{$action_comment_update}"
+        >수정</a
+      >
+      <a
+        href="javascript:;"
+        class="{$comment_delete_display|display}"
+        onclick="{$action_comment_delete}"
+        >삭제</a
+      >
+    </div>
+
+    <div class="comment">
+      <span class="{$is_spam_display|display}"
+        ><img
+          src="//img.echosting.cafe24.com/skin/base/board/ico_spam.gif"
+          alt="스팸글"
+      /></span>
+      {$comment_icon_lock} {$comment_content}
+      <div module="board_commentimagelist_1002">
+        <ul class="thumbnail">
+          <li>
+            <a href="#none" onclick="{$action_comment_image}"
+              >{$comment_image}</a
+            >
+          </li>
+          <li>
+            <a href="#none" onclick="{$action_comment_image}"
+              >{$comment_image}</a
+            >
+          </li>
+        </ul>
+      </div>
+    </div>
+  </li>
+</ul>
+
+<!--@import(/board/image_popup.html)-->

@@ -1,0 +1,91 @@
+<div class="comment-write {$comment_write_display|display}">
+  <fieldset>
+    <legend>댓글 입력</legend>
+    <div class="input">
+      <span class="secret {$comment_secret_display|display}"
+        ><label>{$form.secure}비밀댓글</label></span
+      >
+      <a
+        href="#none"
+        onclick="{$action_comment_admin}"
+        class="btnNormal sizeXS {$config.pre_comment|display}"
+        >관리자답변보기</a
+      >
+    </div>
+    <div class="view">
+      <div class="sh12-table-write">
+        <table>
+          <tbody>
+            <tr class="{$comment_input_name|display}">
+              <th>이름</th>
+              <td>{$form.comment_name}</td>
+            </tr>
+            <tr class="{$comment_input_password_display|display}">
+              <th>비밀번호</th>
+              <td>
+                {$form.comment_password}
+                <p class="sh12-info-text {$password_rule_help_display|display}">
+                  영문 대소문자/숫자/특수문자 중 2가지 이상 조합, 10자~16자
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <th>댓글</th>
+              <td>
+                <div class="textarea-box">{$form.comment}</div>
+              </td>
+            </tr>
+          </tbody>
+          <tbody class="{$config.use_comment_attach|display}">
+            <tr>
+              <th scope="row">첨부파일1</th>
+              <td>{$form.attach_file}</td>
+            </tr>
+            <tr>
+              <th scope="row">첨부파일2</th>
+              <td>{$form.attach_file}</td>
+            </tr>
+            <tr>
+              <th scope="row">첨부파일3</th>
+              <td>{$form.attach_file}</td>
+            </tr>
+            <tr>
+              <th scope="row">첨부파일4</th>
+              <td>{$form.attach_file}</td>
+            </tr>
+            <tr>
+              <th scope="row">첨부파일5</th>
+              <td>{$form.attach_file}</td>
+            </tr>
+          </tbody>
+          <p class="grade {$config.is_use_point|display}">
+            {$form.comment_point}
+          </p>
+        </table>
+      </div>
+      <div class="sh12-btn-end">
+        <a
+          href="#none"
+          class="btnNormal sizeL {$comment_button|display}"
+          onclick="{$action_comment_write_cancel}"
+          >취소</a
+        >
+        <a
+          href="#none"
+          class="btnSubmit sizeL {$comment_button|display}"
+          onclick="{$action_comment_insert}"
+          >등록</a
+        >
+      </div>
+    </div>
+    <p class="{$config.comment_size|display}">
+      {$comment_byte} / {$comment_size} byte
+    </p>
+    <p class="captcha gBlank10 {$config.use_captcha_comment|display}">
+      {$captcha_image} {$captcha_refresh} {$form.captcha}
+      <span class="sh12-info-text"
+        >왼쪽의 문자를 공백없이 입력하세요.(대소문자구분)</span
+      >
+    </p>
+  </fieldset>
+</div>

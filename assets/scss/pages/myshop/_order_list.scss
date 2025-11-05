@@ -1,0 +1,54 @@
+
+// orderList tab
+.xans-myshop-orderhistorytab{
+	margin: -16px 0 32px 0;
+	display: flex;
+	justify-content: center;
+}
+
+//list
+.xans-myshop-orderhistorylistitem {
+	margin-top: 32px;
+  
+  .rentBadge {
+    display: inline-block;
+    font-size: 0;
+    overflow: hidden;
+    line-height: 0;
+    margin: 0 50% 4px;
+    width: 26px;
+    height: 16px;
+    background-image: url("https://img.echosting.cafe24.com/design/skin/admin/ko_KR/ico_rent.png");
+    background-repeat: no-repeat;
+    transform: translate(-50%, 0);
+    -webkit-transform: translate(-50%, 0);
+  }
+}
+
+// list past
+.xans-myshop-orderhistorylistpast{
+	margin-top: 32px;
+}
+
+//list old
+.sh12-table-myshop-list-old{
+	margin-top: 32px;
+	@include grid(){
+		grid-template-columns: grid(myshopOrderListOld);
+	}
+}
+
+/* 멀티송장 */
+.ec-base-layer.typeInvoice {
+  width: 520px;
+  
+  .content {
+    max-height: 260px;
+    overflow-y: auto;
+  }
+  
+  td a {
+    text-decoration: underline;
+    color: #000;
+  }
+}

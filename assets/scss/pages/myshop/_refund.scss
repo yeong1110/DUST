@@ -1,0 +1,202 @@
+.sh12-refund{
+	.title{
+		@extend .sh12-title-flex;
+		margin-top: 24px;
+		margin-bottom: 24px;
+	}
+	.sh12-table-refund .title{
+		margin-bottom: 0;
+	}
+	.sh12-table-myshop-list{
+		tr{
+			grid-template-columns: grid(myshopRefund);
+			grid-auto-flow: row;
+			border-bottom: 1px solid var(--black200);
+			&:last-of-type{
+				margin-bottom: 0;
+			}
+			@include deviceMedium(){
+				grid-template-columns: 75px 1fr;
+				column-gap: 8px;
+				padding-bottom: 12px;
+			}
+		}
+		td{
+			&:not(.left){
+				text-align: center;
+			}
+			&.thumb{
+				@include deviceMedium(){
+					align-self: flex-start;
+				}
+			}
+			&.number{
+				@include deviceMedium(){
+					display: flex;
+					align-items: center;
+					justify-content: space-between;
+					flex-direction: row-reverse;
+					margin-bottom: 0;
+					padding: 8px 0;
+					grid-column: span 2;
+					justify-self: stretch;
+					border-bottom: 1px solid var(--black900);
+					color: var(--black300);
+
+					> p{
+						color: var(--black600);
+					}
+				}
+				.order-id{
+					a{
+						@include fontConfig($fs-sub, $lh-sub){
+							color: var(--black600);
+						}
+					}
+				}
+			}
+			.check{
+				display: flex;
+				align-items: center;
+				@include deviceMedium(){
+					margin: 8px 0 4px;
+					grid-column: span 2;
+					justify-self: stretch;
+
+				}
+			}
+			&.price{
+				@include deviceMedium(){
+					margin-top: 3px;
+				}
+			}
+			&.multiDelivery{
+				grid-column: 1 / -1;
+				justify-self: stretch;
+				.inner{
+					padding: 8px 0;
+					border-top: 1px solid var(--black200);
+				}
+				@include deviceMedium(){
+					grid-column: span 2;
+				}
+			}
+		}
+		.free{
+			margin:5px 0 0;
+		}
+	}
+	.ec-base-button{
+		.text{
+			flex-shrink: 0;
+			font-weight: 400;
+		}
+		.gLeft{
+			align-items: center;
+			margin-top: 24px;
+			@include deviceMedium(){
+				margin-top: 12px;
+			}
+		}
+	}
+	// 옵션변경 모달
+	.optionModify{
+		display: none;
+		.prdInfo{
+			margin-bottom: 24px;
+		}
+		.ec-base-button [class^=btn]{
+			max-width: none;
+		}
+	}
+	.controlInfo{
+		padding:10px 0 8px 10px; border-top:1px solid #e8e5e4; color:#f76560; font-size:11px; line-height:1.5; background:#fff8f5;
+		&.typeBtm{
+			margin:-1px 0 0; border-top:0; border-bottom:1px solid #e8e5e4;
+		}
+	}
+	select{
+		width: 100%;
+	}
+	.textarea-box{
+		overflow: hidden;
+		height: auto;
+	}
+	textarea{
+		height: fit-content;
+		// field-sizing: content;
+	}
+	// 변하는 인풋값 제어
+	.itemAddInfo{
+		&:has(textarea){
+			@extend .textarea-box;
+			overflow: hidden;
+			height: auto;
+		}
+	}
+	th{
+		&:has(img[alt="필수"]){
+			@extend .sh12-req;
+			img[alt="필수"]{
+				display: none;
+			}
+		}
+	}
+}
+
+// 교환할 상품
+.sh12-table-refund{
+	@include grid(){
+		thead{
+			@include deviceMedium(){
+				display: none;
+			}
+		}
+		tr{
+			grid-template-columns: grid(myshopRefundReq);
+			border-bottom: 1px solid var(--black200);
+			@include deviceMedium(){
+				grid-template-columns: 75px 1fr;
+				column-gap: 8px;
+				border-bottom: 0;
+			}
+		}
+		@include orderPrdCommon();
+		td{
+			&.thumb{
+				@include deviceMedium(){
+					align-self: flex-start;
+				}
+			}
+		}
+	}
+	.btnState{
+		@include deviceMedium(){
+			grid-column: span 2;
+			justify-self: stretch !important;
+			margin-top: 12px;
+			padding-top: 8px;
+			display: flex;
+			justify-content: flex-end;
+			border-top: 1px solid var(--black200);
+		}
+	}
+	.sizeS{
+		width: 48px;
+	}
+	.deleteAll{
+		padding-top: 8px;
+		justify-content: flex-end;
+		a{
+			width: 80px;
+			@include deviceMedium(){
+				width: 100%;
+			}
+		}
+	}
+	.total{
+		@include deviceMedium(){
+			margin-top: 3px;
+		}
+	}
+}

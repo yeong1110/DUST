@@ -1,0 +1,183 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  // 전체 스크롤바 디자인
+  &::-webkit-scrollbar {
+    width: 10px;
+    background: var(--black0, white);
+  }
+  &::-webkit-scrollbar-track {
+    background: var(--black0, white);
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--black100, #ccc);
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: var(--black200, #ccc);
+  }
+  @include deviceSmall() {
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+  &::selection {
+    background-color: var(--primary-color, #1b1d1f);
+    color: var(--black0, white);
+  }
+}
+
+// firefox 스크롤바 지원
+@supports (-moz-appearance: none) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #ddd white;
+  }
+}
+
+body {
+  display: block;
+  color: var(--black800);
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+}
+
+#sh12 {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  color: var(--black800);
+  width: 100%;
+  height: 100%;
+  min-height: calc(100vh);
+  background-color: white;
+  &.scroll {
+    // grid-template-rows: 1fr auto;
+  }
+}
+
+.layout {
+  &-wrap {
+    margin: 0 auto;
+    width: min(673px, calc(100% - 40px));
+    padding: 180px 0;
+    padding-bottom: 60px;
+    @include deviceSmall() {
+      padding: 100px 0;
+    }
+  }
+  &-cont {
+    padding: 0 20px;
+  }
+  // list, detail, brand
+  &-full {
+    padding-top: 66px;
+    padding-left: 320px;
+    padding-bottom: 60px;
+    min-width: 0;
+    @include deviceMedium() {
+      padding: 57px 0;
+      padding-bottom: 30px;
+    }
+  }
+  // list inner
+  &-prd {
+    padding-right: 60px;
+    min-width: 0;
+    @include deviceMedium() {
+      padding: 0 16px;
+    }
+  }
+  // 스와이퍼 크기확장 방지코드
+  &-wrap-main {
+    min-width: 0;
+  }
+}
+
+legend {
+  display: none;
+}
+
+.sh12- {
+  display: none;
+}
+
+.gBlank5 {
+  display: block;
+  margin-top: 4px;
+}
+.gBlank10 {
+  display: block;
+  margin-top: 8px;
+}
+.gBlank20,
+.gBlank24 {
+  display: block;
+  margin-top: 24px;
+}
+.gBlank30 {
+  display: block;
+  margin-top: 30px;
+}
+.gIndent10 {
+  margin-left: 10px;
+}
+.gIndent20 {
+  margin-left: 20px;
+}
+.gSpace10 {
+  margin-right: 4px;
+}
+.gSpace20 {
+  margin-right: 8px;
+}
+.gMerge {
+  position: relative;
+  z-index: 1;
+  margin-top: -1px;
+}
+.gBottom24 {
+  margin-bottom: 24px;
+}
+
+.sh12-mob {
+  display: none;
+  @include deviceSmall() {
+    display: flex;
+  }
+}
+
+.sh12-tablet {
+  display: none;
+  @include deviceMedium() {
+    display: inline-flex;
+  }
+}
+
+.sh12-pc {
+  display: flex;
+  @include deviceMedium() {
+    display: none;
+  }
+  &-block {
+    display: block;
+    @include deviceMedium() {
+      display: none !important;
+    }
+  }
+}
+
+.sh12-pc-displaynone-tablet {
+  display: none;
+  @include deviceMedium() {
+    display: flex;
+  }
+}
+
+.sh12-pc-displaynone-mob {
+  display: none;
+  @include deviceSmall() {
+    display: flex;
+  }
+}

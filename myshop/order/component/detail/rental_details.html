@@ -1,0 +1,28 @@
+<div class="orderArea rental {$order.rental_display|display}">
+  <div class="title sh12-toggle">
+    <h3>상품 정보</h3>
+  </div>
+  <div class="sh12-table-myshop-detail">
+    <table class="{$basic_display|display}">
+      <caption>
+        기본배송
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">이미지</th>
+          <th scope="col">상품정보</th>
+          <th scope="col">수량</th>
+          <th scope="col" class="displaynone price">상품구매금액</th>
+          <th scope="col">배송구분</th>
+          <th scope="col">주문처리상태</th>
+          <th scope="col">취소/교환/반품</th>
+        </tr>
+      </thead>
+
+      <tbody module="Myshop_OrderHistoryDetailBasic">
+        <!--@import(./order_item_list.html)-->
+        <!--@import(./order_item_list.html)-->
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,41 @@
+<!--@layout(/layout/basic/layout.html)-->
+
+<div class="sh12-member-wrap">
+  <div class="titleArea">
+    <h2>임시 비밀번호 전송</h2>
+  </div>
+
+  <div module="member_findpasswdresult" class="sh12-find-result">
+    <div class="findPw">
+			
+      <div class="sh12-base-box">
+        <ul class="sh12-base-desc">
+          <li class="{$display_email_method|display}">
+            <strong class="term">이메일</strong
+            ><span class="sh12-find-result-pwtype">{$email}</span>
+          </li>
+          <li class="{$display_mobile_method|display}">
+            <strong class="term">휴대전화</strong
+            ><span class="sh12-find-result-pwtype">{$mobile}</span>
+          </li>
+        </ul>
+      </div>
+
+      <p class="sh12-find-result-text">
+				<!-- 썸네일 -->
+        <!-- <p class="thumbnail"><img src="//img.echosting.cafe24.com/skin/base/member/img_member_default.gif" alt="" /></p> -->
+        <!-- <span class="{$display_id_method|display}"
+					><strong class="txtEm">{$id}</strong> 회원님, </span
+				><br /> -->
+        다음
+        <span class="{$display_email_method|display}">이메일</span
+        ><span class="{$display_mobile_method|display}">휴대폰</span>
+        으로 임시 비밀번호를 보내드렸습니다.
+      </p>
+
+      <div class="sh12-btn-flex">
+        <a href="/" class="btnNormal sizeL">홈으로</a>
+      </div>
+    </div>
+  </div>
+</div>

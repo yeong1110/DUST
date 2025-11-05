@@ -1,0 +1,50 @@
+.titleArea{
+	margin-bottom: 32px;
+	text-align: center;
+	&:has(p){
+		margin-bottom: 24px;
+	}
+	h2{
+		@include fontConfig($fs-title, $lh-title){
+			color: var(--black900);
+			font-weight: 500;
+		}
+	}
+	p{
+		margin-top: 4px;
+		@include fontConfig($fs-sub, $lh-sub){
+			color: var(--black900);
+		}
+	}
+	ul{
+		li{
+			padding: 0 0 0 8px;
+		}
+	}
+}
+
+.boxTitle{
+	margin-bottom: 16px;
+	@include fontConfig($fs-main, $lh-main){
+		color: var(--black900);
+		font-weight: 500;
+	}
+}
+
+.sh12-title{
+	padding: 12px 0;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	justify-content: space-between;
+	border-bottom: 1px solid var(--black700);
+	h3{
+		@include fontConfig($fs-main, $lh-main){
+			font-weight: 500;
+		}
+	}
+	&-flex{
+		@extend .sh12-title;
+		margin-bottom: 12px;
+	}
+}

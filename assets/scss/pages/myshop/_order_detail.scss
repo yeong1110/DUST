@@ -1,0 +1,271 @@
+#contents {
+  position: relative;
+}
+
+.xans-myshop-orderhistorydetail {
+
+	.orderArea.active{
+		.title{
+			&::after{
+				transform: rotate(180deg);
+			}
+		}
+		div{
+			&:nth-child(2){
+				display: none;
+			}
+		}
+	}
+  .title {
+    @extend .sh12-title-flex;
+    justify-content: space-between;
+		border-top: 0;
+		margin-bottom: 0;
+		margin-top: 16px;
+		&::after{
+			content: "";
+			@include icon(){
+				background-image: icon(arrowMove, 1B1D1F);
+				width: 20px;
+				height: 20px;
+				transition: 0.3s ease;
+			}
+		}
+    h3 {
+			@include fontConfig($fs-main, $lh-main);
+    }
+    
+    > p {
+      margin: -25px 0 10px;
+      text-align: right;
+    }
+  }
+
+	.orderArea:first-child{
+		margin-bottom: 24px;
+		> div{
+			margin-bottom: 16px;
+		}
+		@include deviceSmall(){
+			&::after{
+				content: "";
+				display: block;
+				width: 100%;
+				margin-left: -20px;
+				padding-right: 40px;
+				height: 8px;
+				background-color: var(--black100);
+			}
+		}
+	}
+  
+  .orderArea:first-child .title {
+    margin-top: 0;
+  }
+
+	.sh12-date{
+		span{
+			margin-left: 4px;
+			color: var(--black500);
+		}
+	}
+  
+  .ec-base-table {
+		th{
+			width: 120px;
+			vertical-align: middle;
+		}
+		th,td{
+			padding: 12px 16px;
+			border: 1px solid var(--black200);
+			border-top: 0;
+			margin: -1px;
+		}
+		[class^="btn"]{
+			max-width: max-content;
+			@extend .sizeXS;
+			display: inline-flex;
+		}
+		td{
+			&.order-state{
+				span{
+					font-weight: 500;
+				}
+			}
+		}
+
+		tbody + tbody tr:first-child {
+      th, td {
+        border-top: 1px solid var(--black200);
+      }
+    }
+    
+    thead + tbody tr:first-child {
+      th, td {
+        border-top: 0;
+      }
+    }
+
+    .list {
+      padding: 10px 0;
+      line-height: 1.5;
+    }
+    
+    .map {
+      margin: 0 10px 0 0;
+      max-width: 100%;
+      
+      img {
+        margin-top: 5px;
+        max-width: 100%;
+        border: 1px solid var(--black100);
+        vertical-align: middle;
+      }
+    }
+    
+    .line {
+      text-decoration: underline;
+    }
+    
+    .thumb img {
+      width: 75px;
+    }
+    
+    .name .ec-set-product-name {
+      display: block;
+    }
+    
+    td.state [class^="btn"] {
+      margin: 1px 0;
+    }
+  
+  }
+  
+  .productList {
+    padding: 0;
+    
+    > ul > li {
+      display: table;
+      table-layout: fixed;
+      width: 100%;
+      border-top: 1px solid var(--black200);
+      
+      &:first-child {
+        border-top: 0;
+      }
+      
+      p, ul {
+        display: table-cell;
+      }
+      
+      .product {
+        padding: 9px 0 8px 10px;
+        width: auto;
+      }
+      
+      .quantity {
+        padding: 9px 0 8px 0;
+        width: 79px;
+        text-align: center;
+        border: solid var(--black200);
+        border-width: 0 1px 0 1px;
+      }
+      
+      .price {
+        padding: 9px 0 8px 0;
+        width: 149px;
+        text-align: center;
+      }
+    }
+    
+    span.option {
+      display: block;
+    }
+  }
+	.detail-btn{
+		@include deviceSmall(){
+			padding-top: 24px;
+			&:before{
+				content: "";
+				display: block;
+				width: 100%;
+				margin-left: -20px;
+				padding-right: 40px;
+				height: 8px;
+				background-color: var(--black100);
+			}
+		}
+		.ec-base-button{
+			padding: 8px 0 0;
+			justify-content: flex-end;
+			flex-wrap: wrap;
+			a{
+				max-width: max-content;
+			}
+			@include deviceSmall(){
+				padding: 0;
+				margin: 24px 0;
+			}
+		}
+	}
+	.sh12-order-detail-btn{
+		margin: 60px 0;
+		@include deviceSmall(){
+			margin: 24px 0;
+		}
+	}
+}
+
+.xans-myshop-orderhistorydetailpaymentadd .ec-base-table.total,
+.xans-myshop-orderhistorydetailrefundnew .ec-base-table.total {
+  position: relative;
+  z-index: 1;
+  
+  table {
+    margin: 0;
+    border: 0;
+  }
+}
+
+.xans-myshop-orderhistorydetail .customer {
+  padding: 12px 0;
+  border: 1px solid var(--black200);
+}
+
+// total layer
+.xans-myshop-orderhistorydetail .totalDetail {
+  display: none;
+  width: 300px;
+  color: #757575;
+  
+  .content p {
+    margin: 0 0 8px;
+    padding: 0 0 10px;
+    color: #008bcc;
+    font-size: 16px;
+    font-weight: medium;
+    text-align: right;
+    border-bottom: 1px dotted #b0b1b3;
+  }
+}
+
+.ec-base-layer.typeInvoice {
+  width: 520px;
+  
+  .content {
+    max-height: 260px;
+    overflow-y: auto;
+  }
+  
+  td a {
+    text-decoration: underline;
+    color: #000;
+  }
+}
+
+// 렌탈정보
+.rental{
+	.price{
+		display: none;
+	}
+}

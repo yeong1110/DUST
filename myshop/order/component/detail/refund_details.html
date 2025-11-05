@@ -1,0 +1,322 @@
+<div class="orderArea" module="Myshop_OrderHistoryDetailRefundNew">
+  <div class="title sh12-toggle">
+    <h3>환불정보</h3>
+  </div>
+  <div class="ec-base-table">
+    <table>
+      <caption>
+        환불정보
+      </caption>
+      <thead>
+        <tr class="ec-payment-refund-header">
+          <th scope="col">구분</th>
+          <th scope="col">상품정보</th>
+          <th scope="col">수량</th>
+          <th scope="col">상품구매금액</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="{$add_payment_product_display|display}">
+          <th scope="row">{$cancel_action_type}</th>
+          <td class="productList" colspan="3">
+            <ul module="Myshop_cancelProduct">
+              <li>
+                <div class="product">
+                  <strong>{$product_name}</strong>
+                  <span class="option">{$option_str}</span>
+                  <ul class="option" module="Myshop_optionSet">
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                  </ul>
+                </div>
+                <p class="quantity">{$quantity}</p>
+                <p class="price"><strong>{$product_price}</strong></p>
+              </li>
+              <li>
+                <div class="product">
+                  <strong>{$product_name}</strong>
+                  <span class="option">{$option_str}</span>
+                  <ul class="option" module="Myshop_optionSet">
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                  </ul>
+                </div>
+                <p class="quantity">{$quantity}</p>
+                <p class="price"><strong>{$product_price}</strong></p>
+              </li>
+            </ul>
+          </td>
+        </tr>
+        <tr class="{$exchange_action_display|display}">
+          <th scope="row">{$exchange_action_type}</th>
+          <td class="productList" colspan="3">
+            <ul module="Myshop_exchangeProduct">
+              <li>
+                <div class="product">
+                  <strong>{$product_name}</strong>
+                  <span class="option">{$option_str}</span>
+                  <ul class="option" module="Myshop_optionSet">
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                  </ul>
+                </div>
+                <p class="quantity">{$quantity}</p>
+                <p class="price"><strong>{$product_price}</strong></p>
+              </li>
+              <li>
+                <div class="product">
+                  <strong>{$product_name}</strong>
+                  <span class="option">{$option_str}</span>
+                  <ul class="option" module="Myshop_optionSet">
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                  </ul>
+                </div>
+                <p class="quantity">{$quantity}</p>
+                <p class="price"><strong>{$product_price}</strong></p>
+              </li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">{$display_date_title} (처리상태)</th>
+          <td colspan="3">{$display_date} <strong>({$status})</strong></td>
+        </tr>
+        <tr class="{$cancel_form_display|display}">
+          <th scope="row">{$refund_amount_title}</th>
+          <td colspan="3" class="total">
+            상품금액 {$product_amount_org} {$additional_amount} = 합계 :
+            <strong
+              >{$payment_amount_front_head}{$payment_amount_front}{$payment_amount_front_tail}<span
+                class="{$payment_amount_ref_display|display}"
+                >{$payment_amount_back_head}{$payment_amount_back}{$payment_amount_back_tail}</span
+              ></strong
+            >
+          </td>
+        </tr>
+        <tr class="{$add_payment_amount_display|display}">
+          <th scope="row">{$refund_amount_title}</th>
+          <td colspan="3" class="total">
+            배송비 추가결제 :<strong
+              >{$payment_amount_front_head}{$payment_amount_front}{$payment_amount_front_tail}<span
+                class="{$payment_amount_ref_display|display}"
+                >{$payment_amount_back_head}{$payment_amount_back}{$payment_amount_back_tail}</span
+              ></strong
+            >
+          </td>
+        </tr>
+        <tr class="{$cancel_only_shipping_amount_display|display}">
+          <th scope="row">{$refund_amount_title}</th>
+          <td colspan="3" class="total">
+            배송비 {$additional_amount} = 합계 :
+            <strong
+              >{$payment_amount_front_head}{$payment_amount_front}{$payment_amount_front_tail}<span
+                class="{$payment_amount_ref_display|display}"
+                >{$payment_amount_back_head}{$payment_amount_back}{$payment_amount_back_tail}</span
+              ></strong
+            >
+          </td>
+        </tr>
+        <tr class="{$hold_show_ord_detail|display}">
+          <th scope="row">보류 사유</th>
+          <td colspan="3">{$hold_reason_customer_display|nl2br}</td>
+        </tr>
+        <tr>
+          <th scope="row">환불수단</th>
+          <td colspan="3">{$refund_paymethod}</td>
+        </tr>
+        <tr class="{$bank_display|display}">
+          <th scope="row">환불계좌</th>
+          <td colspan="3">
+            [{$bank_name}] {$bank_acc_no} 예금주 : {$bank_acc_owner}
+            <a
+              href="#none"
+              onclick="{$action_bank_acc_change}"
+              class="btnNormal {$bank_acc_change_display|display}"
+              >환불계좌변경</a
+            >
+          </td>
+        </tr>
+        <tr class="{$additional_display|display}">
+          <th scope="row">할인 및 부가결제<br />복원 내역</th>
+          <td colspan="3">
+            <ul class="coupon">
+              <li class="{$coupon_display|display}">
+                쿠폰 복원 금액 :
+                {$total.price_unit_head}<strong>{$coupon_price}</strong>{$total.price_unit_tail}
+              </li>
+              <li class="{$addsale_display|display}">
+                할인 복원 금액 :
+                {$total.price_unit_head}<strong>{$addsale_price}</strong>{$total.price_unit_tail}
+              </li>
+              <li class="{$mileage_display|display}">
+                적립금 복원 :
+                {$total.price_unit_head}<strong>{$mileage_price}</strong>{$total.price_unit_tail}
+              </li>
+              <li class="{$deposit_display|display}">
+                예치금 복원 :
+                {$total.price_unit_head}<strong>{$deposit_price}</strong>{$total.price_unit_tail}
+              </li>
+              <li class="{$navermileage_display|display}">
+                네이버마일리지 &amp; 캐시 복원 :
+                {$total.price_unit_head}<strong>{$navermileage_price}</strong>{$total.price_unit_tail}
+                ({$navermieage_detail})
+              </li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+
+      <tbody>
+        <tr class="{$add_payment_product_display|display}">
+          <th scope="row">{$cancel_action_type}</th>
+          <td class="productList" colspan="3">
+            <ul module="Myshop_cancelProduct">
+              <li>
+                <div class="product">
+                  <strong>{$product_name}</strong>
+                  <span class="option">{$option_str}</span>
+                  <ul class="option" module="Myshop_optionSet">
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                  </ul>
+                </div>
+                <p class="quantity">{$quantity}</p>
+                <p class="price"><strong>{$product_price}</strong></p>
+              </li>
+              <li>
+                <div class="product">
+                  <strong>{$product_name}</strong>
+                  <span class="option">{$option_str}</span>
+                  <ul class="option" module="Myshop_optionSet">
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                  </ul>
+                </div>
+                <p class="quantity">{$quantity}</p>
+                <p class="price"><strong>{$product_price}</strong></p>
+              </li>
+            </ul>
+          </td>
+        </tr>
+        <tr class="{$exchange_action_display|display}">
+          <th scope="row">{$exchange_action_type}</th>
+          <td class="productList" colspan="3">
+            <ul module="Myshop_exchangeProduct">
+              <li>
+                <div class="product">
+                  <strong>{$product_name}</strong>
+                  <span class="option">{$option_str}</span>
+                  <ul class="option" module="Myshop_optionSet">
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                  </ul>
+                </div>
+                <p class="quantity">{$quantity}</p>
+                <p class="price"><strong>{$product_price}</strong></p>
+              </li>
+              <li>
+                <div class="product">
+                  <strong>{$product_name}</strong>
+                  <span class="option">{$option_str}</span>
+                  <ul class="option" module="Myshop_optionSet">
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                  </ul>
+                </div>
+                <p class="quantity">{$quantity}</p>
+                <p class="price"><strong>{$product_price}</strong></p>
+              </li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">{$display_date_title} (처리상태)</th>
+          <td colspan="3">{$display_date} <strong>({$status})</strong></td>
+        </tr>
+        <tr class="{$cancel_form_display|display}">
+          <th scope="row">{$refund_amount_title}</th>
+          <td colspan="3" class="total">
+            상품금액 {$product_amount_org} {$additional_amount} = 합계 :
+            <strong
+              >{$payment_amount_front_head}{$payment_amount_front}{$payment_amount_front_tail}<span
+                class="{$payment_amount_ref_display|display}"
+                >{$payment_amount_back_head}{$payment_amount_back}{$payment_amount_back_tail}</span
+              ></strong
+            >
+          </td>
+        </tr>
+        <tr class="{$add_payment_amount_display|display}">
+          <th scope="row">{$refund_amount_title}</th>
+          <td colspan="3" class="total">
+            배송비 추가결제 :<strong
+              >{$payment_amount_front_head}{$payment_amount_front}{$payment_amount_front_tail}<span
+                class="{$payment_amount_ref_display|display}"
+                >{$payment_amount_back_head}{$payment_amount_back}{$payment_amount_back_tail}</span
+              ></strong
+            >
+          </td>
+        </tr>
+        <tr class="{$cancel_only_shipping_amount_display|display}">
+          <th scope="row">{$refund_amount_title}</th>
+          <td colspan="3" class="total">
+            배송비 :<strong
+              >{$payment_amount_front_head}{$payment_amount_front}{$payment_amount_front_tail}<span
+                class="{$payment_amount_ref_display|display}"
+                >{$payment_amount_back_head}{$payment_amount_back}{$payment_amount_back_tail}</span
+              ></strong
+            >
+          </td>
+        </tr>
+        <tr class="{$hold_show_ord_detail|display}">
+          <th scope="row">보류 사유</th>
+          <td colspan="3">{$hold_reason_customer_display|nl2br}</td>
+        </tr>
+        <tr>
+          <th scope="row">환불수단</th>
+          <td colspan="3">{$refund_paymethod}</td>
+        </tr>
+        <tr class="{$bank_display|display}">
+          <th scope="row">환불계좌</th>
+          <td colspan="3">
+            [{$bank_name}] {$bank_acc_no} 예금주 : {$bank_acc_owner}
+            <a
+              href="#none"
+              onclick="{$action_bank_acc_change}"
+              class="btnNormal {$bank_acc_change_display|display}"
+              >환불계좌변경</a
+            >
+          </td>
+        </tr>
+        <tr class="{$additional_display|display}">
+          <th scope="row">할인 및 부가결제<br />복원 내역</th>
+          <td colspan="3">
+            <ul class="coupon">
+              <li class="{$coupon_display|display}">
+                쿠폰 복원 금액 :
+                {$total.price_unit_head}<strong>{$coupon_price}</strong>{$total.price_unit_tail}
+              </li>
+              <li class="{$addsale_display|display}">
+                할인 복원 금액 :
+                {$total.price_unit_head}<strong>{$addsale_price}</strong>{$total.price_unit_tail}
+              </li>
+              <li class="{$mileage_display|display}">
+                적립금 복원 :
+                {$total.price_unit_head}<strong>{$mileage_price}</strong>{$total.price_unit_tail}
+              </li>
+              <li class="{$deposit_display|display}">
+                예치금 복원 :
+                {$total.price_unit_head}<strong>{$deposit_price}</strong>{$total.price_unit_tail}
+              </li>
+              <li class="{$navermileage_display|display}">
+                네이버마일리지 &amp; 캐시 복원 :
+                {$total.price_unit_head}<strong>{$navermileage_price}</strong>{$total.price_unit_tail}
+                ({$navermieage_detail})
+              </li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

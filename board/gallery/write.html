@@ -1,0 +1,45 @@
+﻿<!--@layout(/layout/basic/layout.html)-->
+<div module="board_writePackage_8">
+  <!--@css(/css/module/board/writePackage.css)-->
+  <div module="board_title_8">
+    <p>WRITE</p>
+  </div>
+
+  <div module="board_write_8">
+    <!--
+            $login_page_url = /member/login.html
+            $deny_access_url = /index.html
+        -->
+    <!--@import(/board/component/write.html)-->
+
+    <ul class="sh12-table-write-info">
+      <li>
+        상품과 관련없는 내용 또는 이미지, 욕설/비방, 개인정보유출, 광고/홍보글
+        등 적절하지 않은 게시물은 별도의 고지없이 비공개 처리 될 수 있습니다.
+      </li>
+      <li>
+        작성된 게시물(사진, 동영상 포함)은 운영 및 마케팅에 활용될 수 있습니다.
+      </li>
+    </ul>
+
+    <div class="sh12-btn-sb">
+      <span class="gLeft">
+        <span class="{$config.is_admin|display}"
+          ><a
+            href="#none"
+            class="btnNormal sizeL"
+            onclick="{$action_comment_admin}"
+            >관리자 답변보기</a
+          ></span
+        >
+        <a href="{$link_board_list}" class="btnNormalFix sizeL">목록</a>
+      </span>
+      <span class="gRight">
+        <a href="#none" class="btnSubmitFix sizeL" onclick="{$action_write}"
+          >등록</a
+        >
+        <a href="{$link_board_list}" class="btnBasicFix sizeL">취소</a>
+      </span>
+    </div>
+  </div>
+</div>

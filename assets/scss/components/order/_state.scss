@@ -1,0 +1,53 @@
+.xans-myshop-orderstate {
+  margin: 32px 0 0;
+	--gap: 16px;
+
+	.sh12-title-flex{
+		margin-bottom: 0;
+	}
+
+  .state {
+    overflow: hidden;
+		display: flex;
+		flex-direction: column;
+		border: 1px solid var(--black900);
+		border-top: 0;
+		> ul{
+			@extend .sh12-dividerR;
+			> li{
+				flex: 0 1 72px;
+				gap: 4px;
+				strong{
+					@include fontConfig($fs-sub, $lh-sub){
+						color: var(--black500);
+						font-weight: 500;
+					}
+				}
+				.count{
+					font-weight: 500;
+					color: var(--primary-color);
+				}
+			}
+			&.order{
+				padding: 20px;
+				li{
+					flex-direction: column;
+					&::after{
+						height: 44px;
+					}
+				}
+				.count{
+					@include fontConfig($fs-title, $lh-title);
+				}
+				
+			}
+			&.cs{
+				padding: 12px;
+				border-top: 1px solid var(--black100);
+				li{
+					flex: 0 1 50px;
+				}
+			}
+		}
+  }
+}

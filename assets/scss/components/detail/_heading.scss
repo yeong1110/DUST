@@ -1,0 +1,40 @@
+.xans-product-detail {
+
+
+  // headingArea
+  .headingArea {
+    position: relative;
+    padding: 0 0 10px;
+    margin: 0 0 15px;
+    line-height: 24px;
+    border-bottom: 1px solid #e8e8e8;
+
+    h2 {
+      display: inline;
+      font-size: 14px;
+      color: #2e2e2e;
+    }
+
+    .icon {
+      img {
+        margin: 0 4px 0 0;
+        vertical-align: middle;
+      }
+      .icon_img {
+        margin: 0;
+      }
+    }
+
+    .supply {
+      overflow: hidden;
+      float: right;
+
+      span {
+        padding: 0 3px 0 0;
+        font-size: 16px;
+        font-weight: medium;
+        color: #555;
+      }
+    }
+  }
+}

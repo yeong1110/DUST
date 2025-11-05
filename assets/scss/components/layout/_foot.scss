@@ -1,0 +1,121 @@
+.sh12-foot {
+  position: relative;
+  padding: 30px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2vw;
+  color: var(--black900);
+  background: var(--black0);
+  border-top: 1px solid var(--black100);
+  @include fontConfig($fs-sub, $lh-sub);
+  @include deviceSmall() {
+    padding: 24px 16px;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+  h6 {
+    display: flex;
+    text-align: center;
+    @include fontConfig(32px, 41px);
+    @include deviceSmall() {
+      text-align: start;
+    }
+    a {
+      color: var(--black900);
+    }
+  }
+
+  &-left {
+    margin-left: 30px;
+    @include deviceMedium() {
+      margin-left: 0;
+    }
+  }
+
+  &-right {
+    max-width: 760px;
+    @include deviceMedium() {
+      max-width: 50vw;
+    }
+    @include deviceSmall() {
+      max-width: 100%;
+    }
+  }
+
+  &-link {
+    font-weight: 400;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    @include deviceSmall() {
+      gap: 12px;
+    }
+    a {
+      color: var(--black600);
+    }
+  }
+
+  &-info {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    row-gap: 4px;
+    color: var(--black300);
+    @include deviceSmall() {
+      flex-direction: column;
+    }
+  }
+
+  &-sns {
+    position: fixed;
+    left: 90px;
+    bottom: 30px;
+    font-size: 0;
+    display: flex;
+    gap: 16px;
+    @include deviceMedium() {
+      display: none;
+    }
+    .ytube {
+      @include icon() {
+        background-image: icon(ytube, ffffff);
+        width: 24px;
+        height: 24px;
+      }
+    }
+    .insta {
+      @include icon() {
+        background-image: icon(insta, ffffff);
+        width: 24px;
+        height: 24px;
+      }
+    }
+    .facebook {
+      @include icon() {
+        background-image: icon(facebook, ffffff);
+        width: 24px;
+        height: 24px;
+      }
+    }
+  }
+  &-copyright {
+    margin-top: 12px;
+    color: var(--black400);
+  }
+}
+
+.active {
+  .sh12-foot-sns {
+    bottom: 160px;
+  }
+}
+
+.sh12-main {
+  .sh12-foot {
+    border-top: 0;
+  }
+}

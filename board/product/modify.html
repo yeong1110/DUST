@@ -1,0 +1,30 @@
+﻿<!--@layout(/layout/basic/layout.html)-->
+<div module="board_ModifyPackage_4">
+  <div module="board_title_4">
+    <p>WRITE</p>
+  </div>
+
+  <div module="board_modify_4">
+    <!--
+            $write_success_url = /board/product/list.html
+            $product_select_url = /product/search_board_list.html
+            $order_select_url = /order/search_board_list.html
+         -->
+
+    <!-- 제품 영역 -->
+    <div class="sh12-board-product {$display_product|display}">
+      <!--@import(/board/component/product.html)-->
+    </div>
+    <!-- 제품 영역 -->
+
+    <!--@import(/board/component/modify.html)-->
+
+    <div class="sh12-btn-sb">
+      <span><a href="{$link_board_list}" class="btnNormal sizeL">목록</a></span>
+      <span>
+        <a href="{$link_board_list}" class="btnNormal sizeL">취소</a>
+        <a href="#none" class="btnEm sizeL" onclick="{$action_modify}">수정</a>
+      </span>
+    </div>
+  </div>
+</div>

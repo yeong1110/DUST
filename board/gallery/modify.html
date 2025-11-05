@@ -1,0 +1,20 @@
+﻿<!--@layout(/layout/basic/layout.html)-->
+<div module="board_ModifyPackage_8">
+  <div module="board_title_8">
+    <p>WRITE</p>
+  </div>
+
+  <div module="board_modify_8">
+    <!--@import(/board/component/modify.html)-->
+
+    <div class="sh12-btn-sb">
+      <span><a href="{$link_board_list}" class="btnNormal sizeL">목록</a></span>
+      <span>
+        <a href="{$link_board_list}" class="btnBasic sizeL">취소</a>
+        <a href="#none" class="btnSubmit sizeL" onclick="{$action_modify}"
+          >수정</a
+        >
+      </span>
+    </div>
+  </div>
+</div>

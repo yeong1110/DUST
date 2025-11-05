@@ -1,0 +1,46 @@
+<tr
+  style="{$list_bg_color} {$list_char_color}"
+  class="{$block_target_class}"
+  {$block_data_attr}
+>
+  <td>
+    {$checkbox}<span class="no">{$no}</span>
+    <i class="fix">{$fixed_icon}</i>
+    <i class="notice">{$notice_icon}</i>
+  </td>
+  <td class="{$category_display|display} cate-{$category_display|display}">
+    {$category_name}
+  </td>
+  <td class="subject txtBreak">
+    <i class="fix-mob">{$fixed_icon}</i>
+    <i class="notice-mob">{$notice_icon}</i>
+    {$icon_new}{$icon_hit}{$icon_re}
+    <a
+      href="{$link_board_detail}"
+      style="{$link_color}"
+      class="{$block_content_class}"
+      >{$subject|cut:20,...}</a
+    >
+    <a href="{$link_board_detail}" class="mob"></a>
+    <span class="mobile {$icon_mobile|display}"></span>{$icon_lock}<span
+      class="file {$icon_file|display}"
+    ></span
+    ><span class="txtEm">{$comment_count}</span>
+  </td>
+  <td>{$member_icon} <span class="txtNum">{$writer}</span></td>
+  <td class="{$date_display|display}">
+    <span class="txtNum">{$write_date|date:Y-m-d}</span>
+  </td>
+  <!-- <td class="{$hit_display|display}">
+    <span class="txtNum">{$hit_count}</span>
+  </td>
+  <td class="{$vote_display|display}">
+    <span class="txtNum">{$vote}</span>
+  </td>
+  <td class="{$point_display|display}">
+    <img
+      src="//img.echosting.cafe24.com/skin/base/board/ico_point{$point_count}.gif"
+      alt="{$point_count}점"
+    />
+  </td> -->
+</tr>

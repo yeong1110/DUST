@@ -1,0 +1,58 @@
+.sh12-comp-ani{
+	position: absolute;
+	&.off{
+		svg, path{
+			transform: none;
+			animation: none;
+			opacity: 1;
+		}
+	}
+	svg {
+    transform: scale(0);
+    animation: scaleOut 1.5s ease-out infinite;
+  }
+  path {
+    animation: svgDraw var(--duration) linear infinite;
+    animation-delay: var(--delay);
+		transform-origin: 50%;
+  }
+  @keyframes svgDraw {
+		0%{
+			transform: scale(0.9);
+		}
+    100% {
+      transform: scale(1.2);
+    }
+  }
+  @keyframes scaleOut {
+    0% {
+      transform: scale(0);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1.7) translateY(-100%);
+      opacity: 0;
+    }
+  }
+	&-wrap{
+		position: relative;
+	}
+	&-big{
+		@extend .sh12-comp-ani;
+		top: 8vh;
+		right: 4px;
+
+	}
+	&-small{
+		@extend .sh12-comp-ani;
+		top: 9vh;
+		left: 24px;
+		transform: scale(0.7);
+		svg{
+			animation-delay: 2s;
+		}
+		@include deviceSmall(){
+			left: 0;
+		}
+	}
+}

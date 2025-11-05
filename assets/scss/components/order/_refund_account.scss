@@ -1,0 +1,89 @@
+.xans-myshop-orderhistoryaccount {
+
+  #acc_bank {
+    width: 100%;
+  }
+
+  .wrap .ec-base-button {
+    border-top: 0;
+  }
+
+  #acc_bank_chzn {
+    width: 100% !important;
+    position: relative;
+    display: inline-block;
+
+    .chzn-single {
+			@extend select;
+			display: flex;
+    }
+
+    .span {
+      display: block;
+      overflow: hidden;
+      margin-right: 20px;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .chzn-drop {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      border: 1px solid var(--black100);
+      border-top: 0;
+      background-color: #fff;
+      z-index: 10;
+    }
+
+    &.chzn-with-drop .chzn-drop {
+      display: block;
+    }
+
+    .chzn-search {
+      position: relative;
+      margin: 6px;
+      padding: 0 8px;
+      box-sizing: border-box;
+      white-space: nowrap;
+      border: 1px solid var(--black100);
+
+      input {
+        width: 100%;
+        height: 24px;
+        padding: 0 20px 0 0;
+        outline: 0;
+        border: 0;
+        box-sizing: border-box;
+        font-size: 12px;
+        background: #fff url("//img.echosting.cafe24.com/ec/v2/bg_chzn_searchform.png") no-repeat right 44%;
+      }
+    }
+
+    .chzn-results {
+      position: relative;
+      overflow-x: hidden;
+      overflow-y: auto;
+      max-height: 200px;
+      margin: 4px 0 5px;
+
+      .active-result {
+        display: block;
+      }
+
+      li {
+        margin: 0;
+        padding: 0 8px;
+        user-select: none;
+        display: none;
+
+        &.highlighted {
+          background: #767676;
+          color: #fff;
+        }
+      }
+    }
+  }
+}

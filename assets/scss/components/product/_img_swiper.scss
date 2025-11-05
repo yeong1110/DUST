@@ -1,0 +1,72 @@
+.sh12-prd-img {
+  --swiper-pagination-bullet-size: 6px;
+  --swiper-pagination-bottom: 6px;
+  --swiper-pagination-bullet-inactive-opacity: 1;
+  --swiper-pagination-bullet-horizontal-gap: 10px;
+  &.ec-base-product .prdList .thumbnail .prdImg {
+    padding: 0;
+  }
+  &.ec-base-product {
+    .prdList {
+      gap: clamp(28px, 3vw, 60px) clamp(5px, 1.5vw, 8px);
+      &.swiper-wrapper {
+        gap: 0;
+      }
+
+      @include deviceMedium() {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .price {
+      font-weight: 600;
+      margin-top: 0;
+      @include truncateMultiline(2);
+      @include fontConfig(13px, 16px);
+    }
+  }
+  .name {
+    span {
+      @include truncateMultiline(2);
+    }
+  }
+  .swiper {
+    padding-bottom: 24px;
+    margin-bottom: 60px;
+    @include deviceSmall() {
+      margin-bottom: 40px;
+    }
+  }
+  .swiper-pagination-bullet-active {
+    position: relative;
+    &::after {
+      @include dotActive(var(--black900));
+    }
+  }
+
+  // 타이틀
+  .title h3,
+  h3.title {
+    margin: 24px 48px;
+    @include fontConfig($fs-title, $lh-title) {
+      font-weight: 500;
+      text-align: center;
+    }
+    @include deviceSmall() {
+      margin: 16px 20px;
+    }
+  }
+  &-hover {
+    display: none;
+    &-none {
+      display: block;
+    }
+  }
+  li:hover .sh12-prd-img {
+    &-hover {
+      display: block;
+      &-none {
+        display: none;
+      }
+    }
+  }
+}

@@ -1,0 +1,226 @@
+<!--@layout(/layout/basic/layout.html)-->
+
+<div module="Myshop_mileageCouponPackage">
+  <div class="titleArea" module="myshop_head">
+    <h2>
+      <div class="sh12-pc-block">{$mileage_name}</div>
+      <div class="sh12-tablet">미가용 쿠폰/회원등급 적립내역</div>
+    </h2>
+  </div>
+
+  <div class="sh12-pc">
+    <div module="myshop_summary" class="sh12-mile-summary">
+      <h3 class="sh12-pc">적립내역</h3>
+      <ul>
+        <li>
+          <strong class="title">총 {$mileage_name}</strong>
+          <span class="txtEm">{$total_mileage}</span>
+        </li>
+        <li>
+          <strong class="title">사용가능 {$mileage_name}</strong>
+          <span class="txtEm">{$avail_mileage}</span>
+        </li>
+        <li>
+          <strong class="title">사용된 {$mileage_name}</strong>
+          <span class="txtEm">{$used_mileage}</span>
+        </li>
+        <li>
+          <strong class="title">미가용 {$mileage_name}</strong>
+          <span class="txtEm">{$unavail_mileage}</span>
+        </li>
+        <li>
+          <strong class="title">환불예정 {$mileage_name}</strong>
+          <span class="txtEm">{$refunded_mileage}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sh12-mile-tab">
+    <div class="sh12-pc">
+      <ul class="sh12-tab">
+        <li>
+          <a href="/myshop/mileage/mileHome.html">적립내역</a>
+        </li>
+        <li>
+          <a href="/myshop/mileage/unavailList.html">미가용적립내역</a>
+        </li>
+        <li class="selected">
+          <a href="/myshop/mileage/couponList.html"
+            >미가용쿠폰/회원등급적립내역</a
+          >
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div module="myshop_couponMemberList">
+    <!--@js(/assets/js/myshop/changeMinus.js)-->
+    <!--
+					$only_html = no
+					$count = 10
+					$login_page = /member/login.html
+			-->
+    <div class="sh12-mile-table-coupon">
+      <table>
+        <caption>
+          {$mileage_name} 내역
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">주문날짜</th>
+            <th scope="col">미가용 {$mileage_name}</th>
+            <th scope="col">관련 주문</th>
+            <th scope="col">사용가능 예정일</th>
+            <th scope="col">내용</th>
+          </tr>
+        </thead>
+        <tbody class="{$display_coupon|display} center">
+          <tr>
+            <td class="order">
+              <div class="sh12-tablet order-id">
+                <a href="/myshop/order/detail.html?order_id={$order_id}"
+                  >{$order_id}</a
+                >
+              </div>
+              <div class="order-date">{$order_date}</div>
+            </td>
+            <td class="mile">
+              <div class="sh12-tablet">적립금 금액</div>
+              <div class="money">{$mileage_money}</div>
+            </td>
+            <td class="sh12-pc">
+              <a href="/myshop/order/detail.html?order_id={$order_id}"
+                >{$order_id}</a
+              >
+            </td>
+            <td class="">
+              <div class="sh12-tablet">내용</div>
+              <div>{$mileage_type}</div>
+            </td>
+            <td class="">
+              <div class="sh12-tablet">사용가능 예정일</div>
+              <div>{$mileage_detail}</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="order">
+              <div class="sh12-tablet order-id">
+                <a href="/myshop/order/detail.html?order_id={$order_id}"
+                  >{$order_id}</a
+                >
+              </div>
+              <div class="order-date">{$order_date}</div>
+            </td>
+            <td class="mile">
+              <div class="sh12-tablet">적립금 금액</div>
+              <div class="money">{$mileage_money}</div>
+            </td>
+            <td class="sh12-pc">
+              <a href="/myshop/order/detail.html?order_id={$order_id}"
+                >{$order_id}</a
+              >
+            </td>
+            <td class="">
+              <div class="sh12-tablet">내용</div>
+              <div>{$mileage_type}</div>
+            </td>
+            <td class="">
+              <div class="sh12-tablet">사용가능 예정일</div>
+              <div>{$mileage_detail}</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="order">
+              <div class="sh12-tablet order-id">
+                <a href="/myshop/order/detail.html?order_id={$order_id}"
+                  >{$order_id}</a
+                >
+              </div>
+              <div class="order-date">{$order_date}</div>
+            </td>
+            <td class="mile">
+              <div class="sh12-tablet">적립금 금액</div>
+              <div class="money">{$mileage_money}</div>
+            </td>
+            <td class="sh12-pc">
+              <a href="/myshop/order/detail.html?order_id={$order_id}"
+                >{$order_id}</a
+              >
+            </td>
+            <td class="">
+              <div class="sh12-tablet">내용</div>
+              <div>{$mileage_type}</div>
+            </td>
+            <td class="">
+              <div class="sh12-tablet">사용가능 예정일</div>
+              <div>{$mileage_detail}</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="message {$display_coupon_none|display}">
+        {$mileage_name} 내역이 없습니다.
+      </p>
+    </div>
+  </div>
+
+  <div class="sh12-mile-pc">
+    <div module="myshop_couponMemberPaging" class="ec-base-paginate">
+      <a href="{$first_url}" class="first"
+        ><img
+          src="//img.echosting.cafe24.com/skin/base/common/btn_page_first.gif"
+          alt="첫 페이지"
+      /></a>
+      <a href="{$prev_url}"
+        ><img
+          src="//img.echosting.cafe24.com/skin/base/common/btn_page_prev.gif"
+          alt="이전 페이지"
+      /></a>
+      <ol>
+        <li><a href="{$url_query}" class="{$param_class}">{$n}</a></li>
+        <li><a href="{$url_query}" class="{$param_class}">{$n}</a></li>
+        <li><a href="{$url_query}" class="{$param_class}">{$n}</a></li>
+        <li><a href="{$url_query}" class="{$param_class}">{$n}</a></li>
+        <li><a href="{$url_query}" class="{$param_class}">{$n}</a></li>
+        <li><a href="{$url_query}" class="{$param_class}">{$n}</a></li>
+        <li><a href="{$url_query}" class="{$param_class}">{$n}</a></li>
+        <li><a href="{$url_query}" class="{$param_class}">{$n}</a></li>
+        <li><a href="{$url_query}" class="{$param_class}">{$n}</a></li>
+        <li><a href="{$url_query}" class="{$param_class}">{$n}</a></li>
+      </ol>
+      <a href="{$next_url}"
+        ><img
+          src="//img.echosting.cafe24.com/skin/base/common/btn_page_next.gif"
+          alt="다음 페이지"
+      /></a>
+      <a href="{$last_url}" class="last"
+        ><img
+          src="//img.echosting.cafe24.com/skin/base/common/btn_page_last.gif"
+          alt="마지막 페이지"
+      /></a>
+    </div>
+  </div>
+
+  <div class="ec-base-help sh12-mile-pc" module="myshop_head">
+    <h3>{$mileage_name} 안내</h3>
+    <div class="inner">
+      <ol module="myshop_historyInfo">
+        <li class="item1">
+          주문으로 발생한 {$mileage_name}은 배송완료 후 {$mileage_period} 부터
+          실제 사용 가능한 {$mileage_name}으로 전환됩니다. 배송완료 시점으로부터
+          {$mileage_period} 동안은 미가용 {$mileage_name}으로 분류됩니다.
+        </li>
+        <li class="item2">
+          미가용 {$mileage_name}은 반품, 구매취소 등을 대비한 임시
+          {$mileage_name}으로 사용가능 {$mileage_name}으로 전환되기까지
+          상품구매에 사용하실 수 없습니다.
+        </li>
+        <li class="item3">
+          사용가능 {$mileage_name}(총{$mileage_name} - 사용된{$mileage_name} -
+          미가용{$mileage_name})은 상품구매 시 바로 사용가능합니다.
+        </li>
+      </ol>
+    </div>
+  </div>
+</div>

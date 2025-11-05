@@ -1,0 +1,128 @@
+<!--@layout(/layout/basic/main.html)-->
+
+<div class="sh12-home">
+	<!--
+	** 주의 및 권고사항 : 클래스 건드시면 안됩니다!!!
+	*** 클래스 기반으로 스크립트가 짜여 있습니다.
+	**** sh12-scroll-sec 이후의 컨텐츠들은 자유롭게 바꾸셔도 괜찮습니다.
+	***** 다만 이미지를 넣고 싶으실 경우엔 이미지 태그에 draggable="false" 를 추가해 주셔야 원활하게 풀스크린이 작동합니다.
+	****** #link 표시된 링크들은 원하시는 링크를 넣어서 사용해주세요.
+	******* 참고 : sh12-scroll-sec-auto는 높이값이 auto
+	*****문의 사항 : 1plus2share@gmail.com
+		또는 카카오 채널 문의
+	http://pf.kakao.com/_jVTwn/chat
+	-->
+	<div class="sh12-scroll-container">
+		<div class="sh12-scroll">
+			<!-- 첫 번째 이미지 섹션 -->
+			<section class="sh12-scroll-sec">
+				<span class="sh12-home-img">
+					<img
+						src="https://ecimg.cafe24img.com/pg1513b22346557040/ssuunn001/web/upload/dust/main1.png"
+						alt="메인 이미지1"
+						draggable="false"
+					/></span>
+				<div class="sh12-home-textbox">
+					<h2 class="sh12-home-title">NEW ARRIVALS</h2>
+					<p class="sh12-home-content">
+						Discover our new arrival — a soulful blend of soft elegance and effortless charm.
+					</p>
+					<a href="#link" class="sh12-home-link">SHOP NOW</a>
+				</div>
+			</section>
+			<!-- 두 번째 이미지 섹션 -->
+			<section class="sh12-scroll-sec">
+				<span>
+					<picture>
+						<!-- 모바일 이미지 srcset="여기에 해당 링크 넣어주세요" -->
+						<source media="(max-width: 672px)" srcset="https://ecimg.cafe24img.com/pg1513b22346557040/ssuunn001/web/upload/dust/main2Mob.png" />
+						<!-- pc 이미지 srcset="여기에 해당 링크 넣어주세요" -->
+						<source media="(min-width: 673px)" srcset="https://ecimg.cafe24img.com/pg1513b22346557040/ssuunn001/web/upload/dust/main2.png" />
+						<!-- 베이스 이미지 링크 (지우시면 안됩니다!) -->
+						<img src="https://ecimg.cafe24img.com/pg1513b22346557040/ssuunn001/web/upload/dust/main2.png" alt="메인 이미지2" draggable="false"/></picture
+				></span>
+				<div class="sh12-home-textbox">
+					<h2 class="sh12-home-title">BEST SELLER</h2>
+					<p class="sh12-home-content">
+						Discover our new arrival — a soulful blend of soft elegance and effortless charm.
+					</p>
+					<a href="#link" class="sh12-home-link">SHOP NOW</a>
+				</div>
+			</section>
+			<!-- 세 번째 이미지 섹션 -->
+			<section class="sh12-scroll-sec">
+				<!--
+				비디오 링크 삽입 별도 문의 바랍니다
+				(추가 금액 발생)
+				1plus2share@gmail.com
+				또는 카카오 채널 문의
+				http://pf.kakao.com/_jVTwn/chat
+				-->
+				<video
+				crossorigin
+				playsinline
+				muted
+				src="https://1plus2share-video.o-r.kr/video?url=https://ecudemo363979.cafe24.com/assets/mv/main.txt"
+				loop
+				autoplay
+			></video>
+			</section>
+			<!-- 네 번째 이미지 섹션 -->
+			<!-- 모바일엔 메인 이미지3의 이미지만 보여집니다 -->
+			<section class="sh12-scroll-sec">
+				<span class="sh12-home-img-flex">
+					<span>
+						<img
+							src="https://ecimg.cafe24img.com/pg1513b22346557040/ssuunn001/web/upload/dust/main3.png"
+							alt="메인 이미지3"
+							draggable="false"
+						/></span>
+					<span class="sh12-pc">
+						<img
+							src="https://ecimg.cafe24img.com/pg1513b22346557040/ssuunn001/web/upload/dust/main4.png"
+							alt="메인 이미지4"
+							draggable="false"
+						/></span>
+				</span>
+			</section>
+			<!-- 다섯 번째 이미지 섹션 -->
+			<section class="sh12-scroll-sec">
+				<span>
+					<picture>
+						<!-- 모바일 이미지 srcset="여기에 해당 링크 넣어주세요" -->
+						<source media="(max-width: 672px)" srcset="https://ecimg.cafe24img.com/pg1513b22346557040/ssuunn001/web/upload/dust/main5Mob.png" />
+						<!-- pc 이미지 srcset="여기에 해당 링크 넣어주세요" -->
+						<source media="(min-width: 673px)" srcset="https://ecimg.cafe24img.com/pg1513b22346557040/ssuunn001/web/upload/dust/main5.png" />
+						<!-- 베이스 이미지 링크 (지우시면 안됩니다!) -->
+						<img src="https://ecimg.cafe24img.com/pg1513b22346557040/ssuunn001/web/upload/dust/main5.png" alt="메인 이미지2" draggable="false"/></picture
+				></span>
+				<div class="sh12-home-textbox">
+					<h2 class="sh12-home-title">TOP</h2>
+					<p class="sh12-home-content">
+						Discover our new arrival — a soulful blend of soft elegance and effortless charm.
+					</p>
+					<a href="#link" class="sh12-home-link sh12-home-link-gray">SHOP NOW</a>
+				</div>
+			</section>
+			<!-- 푸터 섹션 -->
+			<!-- sns 링크 교체해주세요 -->
+			<section class="sh12-scroll-sec sh12-scroll-sec-auto">
+				<ul class="sh12-foot-sns">
+					<li>
+						<a href="#링크 교체해주세요">유튜브<i class="ytube"></i></a>
+					</li>
+					<li>
+						<a href="#링크 교체해주세요">인스타그램<i class="insta"></i></a>
+					</li>
+					<li>
+						<a href="#링크 교체해주세요">페이스북<i class="facebook"></i></a>
+					</li>
+				</ul>
+				<!--@import(/layout/basic/component/footer/footer.html)-->
+			</section>
+		</div>
+	</div>
+  </section>
+
+  <!--@define(cmc_log)-->
+</div>

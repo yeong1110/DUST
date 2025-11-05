@@ -1,0 +1,157 @@
+<!--@layout(/layout/basic/full.html)-->
+<div class="layout-prd">
+  <!--@js(/assets/js/product/deletePrdTitle.js)-->
+  <!--@js(/assets/js/product/salePersent.js)-->
+
+  <div module="product_listrecommend" class="ec-base-product sh12-prd-img">
+    <!--
+					$count = 8
+							※ 상품진열갯수를 설정하는 변수입니다. 설정하지 않을 경우, 최대 200개의 상품이 진열 됩니다.
+							※ 진열된 상품이 많으면, 쇼핑몰에 부하가 발생할 수 있습니다.
+					$basket_result = /product/add_basket.html
+					$basket_option = /product/basket_option.html
+			-->
+    <h3 class="title"><span>BEST SELLER</span></h3>
+    <div class="swiper sh12-reco-swiper">
+      <ul class="swiper-wrapper prdList">
+        <li class="swiper-slide">
+          <!--@import(./component/list_item.html)-->
+        </li>
+        <li class="swiper-slide">
+          <!--@import(./component/list_item.html)-->
+        </li>
+      </ul>
+      <div class="swiper-pagination"></div>
+    </div>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        sh12Swiper(".sh12-reco-swiper", sh12PrdOption);
+      });
+    </script>
+  </div>
+
+  <div module="product_listnew" class="ec-base-product sh12-prd-img">
+    <!--
+					$count = 8
+							※ 상품진열갯수를 설정하는 변수입니다. 설정하지 않을 경우, 최대 200개의 상품이 진열 됩니다.
+							※ 진열된 상품이 많으면, 쇼핑몰에 부하가 발생할 수 있습니다.
+					$basket_result = /product/add_basket.html
+					$basket_option = /product/basket_option.html
+			-->
+    <h3 class="title"><span>NEW</span></h3>
+    <div class="swiper sh12-new-swiper">
+      <ul class="swiper-wrapper prdList">
+        <li class="swiper-slide">
+          <!--@import(./component/list_item.html)-->
+        </li>
+        <li class="swiper-slide">
+          <!--@import(./component/list_item.html)-->
+        </li>
+      </ul>
+      <div class="swiper-pagination"></div>
+    </div>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        sh12Swiper(".sh12-new-swiper", sh12PrdOption);
+      });
+    </script>
+  </div>
+
+  <div module="Product_menupackage">
+    <div class="title-flex">
+      <!-- @import(/product/shoppQ/searchContent.html)-->
+
+      <div module="product_normalpackage">
+        <div module="product_normalmenu">
+          <!--
+									$compare_page = /product/compare.html
+							-->
+
+          <div class="function" id="{$listmenu_position}">
+            <div class="sh12-drop">
+              <p class="sh12-drop-title">FILTER</p>
+              <div class="sh12-drop-box">
+                <ul module="product_Orderby">
+                  <li data-drop="{$sort_name}" {$style}>
+                    <a href="{$param}">{$sort_name}</a>
+                  </li>
+                  <li data-drop="{$sort_name}" {$style}>
+                    <a href="{$param}">{$sort_name}</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <fieldset class="condition {$select_search_display|display}">
+            <legend>조건별 검색</legend>
+            <p>
+              <!--@js(/js/module/product/product_selectsearch.js)-->
+              <select class="FirstSelect" module="product_FirstSelect">
+                <option value="">-조건선택-</option>
+                <option value="{$value}" {$selected}>{$title}</option>
+                <option value="{$value}" {$selected}>{$title}</option>
+              </select>
+              <select class="SecondSelect" module="product_SecondSelect">
+                <option value="">-조건선택-</option>
+                <option value="{$value}" {$selected}>{$title}</option>
+                <option value="{$value}" {$selected}>{$title}</option>
+              </select>
+              <a href="#SelectSearch" class="btnSubmitFix">검색</a>
+            </p>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div module="product_normalpackage">
+    <div module="product_listnormal" class="ec-base-product sh12-prd-img">
+      <!--
+					$count = 12
+							※ 상품진열갯수를 설정하는 변수입니다. 설정하지 않을 경우, 최대 200개의 상품이 진열 됩니다.
+							※ 진열된 상품이 많으면, 쇼핑몰에 부하가 발생할 수 있습니다.
+					$basket_result = /product/add_basket.html
+					$basket_option = /product/basket_option.html
+			-->
+      <ul class="prdList grid4">
+        <li>
+          <!--@import(./component/list_item.html)-->
+        </li>
+        <li>
+          <!--@import(./component/list_item.html)-->
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div module="product_normalpaging" class="ec-base-paginate">
+    <a href="{$param_first}" class="first"
+      ><img
+        src="//img.echosting.cafe24.com/skin/base/common/btn_page_first.gif"
+        alt="첫 페이지"
+    /></a>
+    <a href="{$param_before}"
+      ><img
+        src="//img.echosting.cafe24.com/skin/base/common/btn_page_prev.gif"
+        alt="이전 페이지"
+    /></a>
+    <ol>
+      <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
+      <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
+      <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
+      <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
+      <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
+    </ol>
+    <a href="{$param_next}"
+      ><img
+        src="//img.echosting.cafe24.com/skin/base/common/btn_page_next.gif"
+        alt="다음 페이지"
+    /></a>
+    <a href="{$param_last}" class="last"
+      ><img
+        src="//img.echosting.cafe24.com/skin/base/common/btn_page_last.gif"
+        alt="마지막 페이지"
+    /></a>
+  </div>
+</div>

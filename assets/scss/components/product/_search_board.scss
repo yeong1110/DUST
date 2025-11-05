@@ -1,0 +1,21 @@
+.xans-search-frompackage{
+	fieldset{
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		select{
+
+		}
+		input[type="text"]{
+
+		}
+	}
+	.resultArea{
+		margin-top: 10px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+	}
+}

@@ -1,0 +1,52 @@
+.quantity,
+:is(.option_product, .add_product) .product + p:not(.product){
+	width: fit-content !important;
+	display: flex;
+	align-items: center;
+	img{
+		opacity: 0;
+		visibility: hidden;
+		width: 16px;
+		height: 16px;
+	}
+	input{
+		order: 1;
+		min-width: 20px;
+		max-width: 30px;
+		height: 18px;
+		line-height: 18px;
+		padding: 0 2px 0 3px;
+		border-bottom: 0;
+		border: 0 !important;
+		font-weight: 500;
+		field-sizing: content;
+		text-align: center !important;
+		outline: 0;
+	}
+	a, button{
+		flex-shrink: 0;
+	}
+	.up,
+	.qtyUp,
+	.eClearUp,
+	.eAddProductQuantityUpClass,
+	.eProductQuantityUpClass{
+		order: 2;
+		@include icon(){
+			background-image: icon(plus, 1B1D1F);
+		}
+	}
+	.down,
+	.qtyDown,
+	.eClearDown,
+	.eAddProductQuantityDownClass,
+	.eProductQuantityDownClass{
+		@include icon(){
+			background-image: icon(minus, 1B1D1F);
+		}
+	}
+}
+
+.ec-base-qty{
+	@extend .quantity;
+}

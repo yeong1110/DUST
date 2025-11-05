@@ -1,0 +1,9 @@
+.sh12-back{
+	.back{
+		@include icon(){
+			background-image: icon(back, 1B1D1F);
+			width: 24px;
+			height: 24px;
+		}
+	}
+}

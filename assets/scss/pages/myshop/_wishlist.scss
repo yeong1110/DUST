@@ -1,0 +1,70 @@
+.sh12-wish{
+	&-title{
+		width: 100%;
+	}
+	&-top{
+		padding-bottom: 16px;
+		border-bottom: 1px solid var(--black900);
+		justify-content: space-between;
+		align-items: center;
+		.sizeS{
+			width: 80px;
+		}
+		@include deviceMedium(){
+			display: flex;
+		}
+	}
+	&-table{
+		@extend .sh12-table-myshop-list;
+		tr{
+			grid-template-columns: grid(wishList);
+			@include deviceMedium(){
+				grid-template-columns: 75px 1fr;
+			}
+		}
+		td{
+			&.check{
+				display: flex;
+				align-items: center;
+				@include deviceMedium(){
+					margin: 8px 0 4px;
+					grid-column: span 2;
+					justify-self: stretch;
+
+				}
+			}
+			&.btnState{
+				@include deviceMedium(){
+					grid-column: span 2;
+					justify-self: stretch !important;
+					margin-top: 12px;
+					padding-top: 8px;
+					display: flex;
+					gap: 4px;
+					border-top: 1px solid var(--black200);
+				}
+				[class^=btn]{
+					width: 80px;
+					margin-top: 4px;
+					&:first-of-type{
+						margin-top: 0;
+					}
+					@include deviceMedium(){
+						margin-top: 0;
+						&:first-of-type{
+							margin-left: auto;
+							order: 2;
+						}
+					}
+				}
+			}
+		}
+	}
+	&-btn{
+		margin-top: 4px;
+		justify-content: flex-start;
+		a{
+			min-width: 80px;
+		}
+	}
+}

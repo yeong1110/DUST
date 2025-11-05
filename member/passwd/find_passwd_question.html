@@ -1,0 +1,36 @@
+<!--@layout(/layout/basic/layout.html)-->
+<div class="sh12-member-wrap">
+  <div class="titleArea">
+    <h2>비밀번호 찾기</h2>
+  </div>
+
+  <div module="member_findPasswdQuestion" class="sh12-base-box">
+    <!--
+					$nextURL = /member/passwd/find_passwd_method.html
+			-->
+    <div class="findPw">
+      <fieldset>
+        <legend>비밀번호 찾기 2단계 힌트답변 입력</legend>
+        <p class="sh12-find-result-pwtype">{$form.check_method}</p>
+        <ul class="sh12-base-desc">
+          <li>
+            <p>질문</p>
+            <div>{$passwd_question}</div>
+          </li>
+          <li>
+            <p>답변</p>
+            <div>{$form.passwd_answer}</div>
+          </li>
+        </ul>
+        <div class="sh12-member-btn-wrap">
+          <a
+            href="#none"
+            class="btnSubmit sizeL"
+            onclick="{$action_func_find_passwd}"
+            >확인</a
+          >
+        </div>
+      </fieldset>
+    </div>
+  </div>
+</div>

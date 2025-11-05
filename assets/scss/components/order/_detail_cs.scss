@@ -1,0 +1,29 @@
+/* 취소/교환/반품 상세정보 레이어 */
+.csDetail {
+	.prdInfo{
+		padding: 0 0 12px;
+		border-bottom: 1px solid var(--black100);
+		h2{
+			@include fontConfig($fs-main, $lh-main);
+			font-weight: 500;
+		}
+		p, ul > li{
+			color: var(--black600);
+			margin: 8px 0;
+		}
+	}
+	.csArea{
+		margin: 0 0 24px;
+		h3{
+			margin: 16px 0;
+			@include fontConfig($fs-main, $lh-main);
+			font-weight: 500;
+		}
+		.ec-base-table{
+			th,td{
+				border: 0;
+				border-bottom: 1px solid var(--black100);
+			}
+		}
+	}
+}

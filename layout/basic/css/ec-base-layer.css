@@ -1,0 +1,108 @@
+/* reset */
+li {
+  list-style: none;
+}
+table {
+  width: 100%;
+  border: 0;
+  border-spacing: 0;
+  border-collapse: collapse;
+}
+caption {
+  display: none;
+}
+h1,
+h3 {
+  margin: 0;
+}
+
+/* common */
+#popup:has(.xans-order-form.ec-base-layer.agreementArea) {
+  width: 100%;
+}
+.xans-order-form.ec-base-layer.agreementArea {
+  padding: 16px;
+  --main-color: #1b1d1f;
+  --text-color: #fff;
+  .header h1 {
+    font-size: 18px;
+    line-height: 32px;
+    margin-bottom: 16px;
+  }
+  .agree {
+    width: 96% !important;
+  }
+  .ec-base-button {
+    width: calc(50% - 4px);
+    margin-top: 16px;
+    display: inline-flex;
+    box-sizing: border-box;
+  }
+  button {
+    appearance: none;
+    -webkit-appearance: none;
+    outline: transparent;
+    cursor: pointer;
+    width: 100%;
+    height: 38px;
+    padding: 0 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0;
+    font-size: 13px;
+    font-weight: 500;
+    text-wrap: nowrap;
+    transition: 0.3s ease;
+    color: var(--text-color);
+    background-color: var(--main-color);
+    border: 1px solid #1b1d1f;
+    box-sizing: border-box;
+  }
+  .btnClose {
+    --text-color: #1b1d1f;
+    --main-color: #fff;
+    width: calc(50% - 4px);
+  }
+}
+
+/* popup */
+/* #popup .ec-base-layer { position:relative; border:0; }
+#popup .ec-base-layer .header { padding:12px 35px 12px 19px; }
+#popup .ec-base-layer .close { top:5px; } */
+
+/* ec-base-table */
+.ec-base-layer .content > .ec-base-table table:first-child {
+  margin-top: 0;
+}
+.ec-base-layer .ec-base-table table {
+  line-height: 1.4;
+}
+.ec-base-layer .ec-base-table thead th {
+  padding: 9px 0 8px;
+}
+.ec-base-layer .ec-base-table tbody th {
+  padding: 9px 0 8px 10px;
+}
+.ec-base-layer .ec-base-table td {
+  padding: 9px 10px 8px;
+}
+/* horizontal - typeWrite */
+.ec-base-layer .ec-base-table.typeWrite td {
+  padding: 5px 10px 4px;
+}
+/* vertical - typeList */
+.ec-base-layer .ec-base-table.typeList tfoot td {
+  padding: 10px 10px 12px;
+}
+/* typeBorder */
+.ec-base-layer .ec-base-table.typeBorder tfoot td {
+  padding: 10px 10px 12px;
+}
+/* address */
+.ec-base-layer .ec-base-table .ec-address {
+  margin: -6px -10px -4px;
+}
+.ec-base-layer .ec-base-table .ec-address > li {
+  padding: 5px 10px 4px;
+}

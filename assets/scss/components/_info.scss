@@ -1,0 +1,113 @@
+.sh12-info{
+	&-text{
+		display: block;
+		// margin-top: 8px;
+		@include fontConfig($fs-sub, $lh-sub){
+			color: var(--black400);
+		}
+		&:not(:has(i.sh12-no)){
+			margin-top: 8px;
+		}
+		&.txtComplete{
+			color: var(--success-color);
+		}
+		&.error{
+			color: var(--error-color);
+		}
+	}
+}
+
+.sh12-req{
+	&::after{
+		content: "*";
+		display: inline-flex;
+		margin-left: 2px;
+		color: var(--error-color);
+	}
+}
+
+$info-bg: url('//img.echosting.cafe24.com/skin/base/common/ico_info.gif') no-repeat 0 2px;
+$number-bg: url('//img.echosting.cafe24.com/skin/base/common/ico_number.png') no-repeat;
+$dash-bg: url('//img.echosting.cafe24.com/skin/base/common/ico_dash.gif') no-repeat 0 7px;
+
+span.ec-base-help,
+p.ec-base-help,
+ul.ec-base-help li {
+  margin: 2px 0;
+  text-align: left;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	@include fontConfig($fs-sub, $lh-sub);
+	color: var(--black400);
+	&::before{
+		content: "";
+		flex-shrink: 0;
+		@include icon(){
+			background-image: icon(noData, 959698);
+		}
+	}
+}
+
+div.ec-base-help {
+  margin: 20px 0;
+
+  > h2,
+  > h3 {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--black900);
+  }
+
+  .inner {
+    padding: 0 16px 12px;
+  }
+
+  h4 {
+    margin: 12px 0 -4px;
+		font-weight: 500;
+
+    &:first-child {
+      margin-top: 22px;
+    }
+  }
+
+  p {
+    margin: 10px 0;
+    color: var(--black600);
+		@include fontConfig($fs-sub, $lh-sub);
+  }
+
+  ul,
+  ol {
+    margin: 10px 0;
+  }
+
+  li {
+		color: var(--black600);
+		@include fontConfig($fs-sub, $lh-sub);
+		word-break: keep-all;
+  }
+
+  /* Numbered list styling */
+  ol {
+		margin: 10px 14px;
+    li {
+			list-style-type: decimal;
+    }
+  }
+
+  /* Dash list styling */
+  ul li {
+    padding: 0 0 0 11px;
+    background: $dash-bg;
+  }
+}
+
+.ec-base-help.typeDash li {
+  padding: 0 0 0 11px;
+  background: $dash-bg;
+}
+
+.ec-base-tooltip .ec-base-help.typeDash li {
+  margin: 2px 0;
+}

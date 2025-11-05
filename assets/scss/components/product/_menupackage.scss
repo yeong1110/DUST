@@ -1,0 +1,13 @@
+.xans-product-menupackage {
+  position: relative;
+
+  .title-flex {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 12px 0;
+    @include deviceSmall() {
+      padding: 12px;
+    }
+  }
+}

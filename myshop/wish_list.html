@@ -1,0 +1,100 @@
+<!--@layout(/layout/basic/layout.html)-->
+
+<div class="titleArea">
+  <h2>관심상품</h2>
+</div>
+
+<div module="myshop_wishlist" class="sh12-wish-table">
+  <!--@css(/css/module/myshop/wishlist.css)-->
+  <!--
+        $login_page = /member/login.html
+        $count = 10
+        $use_per_add_option = yes
+    -->
+  <div class="sh12-pc">
+    <div class="sh12-title sh12-wish-title">
+      <h3>관심상품</h3>
+    </div>
+  </div>
+
+  <div class="sh12-mob sh12-wish-top {$list_display|display}">
+    <div><input type="checkbox" onclick="{$chk_wishlist}" /> 전체선택</div>
+    <div module="Myshop_WishlistButton">
+      <a href="#none" class="btnNormal sizeS" onclick="{$action_delete}"
+        >선택삭제</a
+      >
+    </div>
+  </div>
+  <table class="{$list_display|display}">
+    <caption>
+      관심상품 목록
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col"></th>
+        <th scope="col">이미지</th>
+        <th scope="col">상품정보</th>
+        <th scope="col">금액</th>
+        <th scope="col"></th>
+      </tr>
+    </thead>
+    <tbody module="myshop_wishlistitem">
+      <!--@import(./component/wish/item.html)-->
+      <!--@import(./component/wish/item.html)-->
+    </tbody>
+  </table>
+
+  <p class="message {$empty_display|display}">관심상품 내역이 없습니다.</p>
+</div>
+
+<div
+  module="Myshop_WishlistButton"
+  class="sh12-pc ec-base-button sh12-wish-btn"
+>
+  <span class="gLeft">
+    <strong class="text">선택상품을</strong>
+    <a href="#none" class="btnEm sizeS" onclick="{$action_delete}">삭제하기</a>
+    <a href="#none" class="btnNormal sizeS" onclick="{$action_basket}"
+      >장바구니 담기</a
+    >
+  </span>
+</div>
+
+<div module="myshop_wishlistpaging" class="ec-base-paginate">
+  <a href="{$param_first}" class="first"
+    ><img
+      src="//img.echosting.cafe24.com/skin/base/common/btn_page_first.gif"
+      alt="첫 페이지"
+  /></a>
+  <a href="{$param_before}"
+    ><img
+      src="//img.echosting.cafe24.com/skin/base/common/btn_page_prev.gif"
+      alt="이전 페이지"
+  /></a>
+  <ol>
+    <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
+    <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
+    <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
+    <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
+    <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
+  </ol>
+  <a href="{$param_next}"
+    ><img
+      src="//img.echosting.cafe24.com/skin/base/common/btn_page_next.gif"
+      alt="다음 페이지"
+  /></a>
+  <a href="{$param_last}" class="last"
+    ><img
+      src="//img.echosting.cafe24.com/skin/base/common/btn_page_last.gif"
+      alt="마지막 페이지"
+  /></a>
+</div>
+
+<div module="Myshop_WishlistButton" class="sh12-board-list-btn">
+  <a href="#none" class="btnNormal sizeL" onclick="{$action_delete_all}"
+    >관심상품 비우기</a
+  >
+  <a href="#none" class="btnSubmit sizeL" onclick="{$action_order_all}"
+    >전체상품주문</a
+  >
+</div>

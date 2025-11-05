@@ -1,0 +1,47 @@
+.sh12-lookbook{
+	display: flex;
+	justify-content: space-between;
+	gap: 24px;
+	@include deviceSmall(){
+		flex-direction: column;
+		padding: 0 24px;
+	}
+	li{
+		display: flex;
+		flex-direction: column;
+		width: min(288px, 100%);
+		gap: 12px;
+		@include deviceSmall(){
+			width: 100%;
+		}
+		img{
+			width: 100%;
+			height: 400px;
+			object-fit: cover;
+			@include deviceSmall(){
+				height: auto;
+				min-height: 400px;
+			}
+		}
+		a{
+			@include fontConfig($fs-main, $lh-main){
+				font-weight: 500;
+			}
+		}
+	}
+	// 룩북 보기에서의 스타일 커스텀
+	&-title{
+		margin-bottom: 24px;
+		@include fontConfig($fs-main, $lh-main){
+			font-weight: 500;
+		}
+	}
+	&-content{
+		display: flex;
+		flex-direction: column;
+		img{
+			width: 100%;
+			margin: auto;
+		}
+	}
+}

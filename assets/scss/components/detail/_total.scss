@@ -1,0 +1,261 @@
+// 총 상품
+#totalProducts {
+  // padding-top: 16px;
+  // border-top: 1px solid var(--black100);
+
+  // 정보글귀
+  p.ec-base-help {
+    margin-bottom: 16px;
+  }
+
+  // 삭제 아이콘
+  .delete {
+    position: absolute;
+    top: 16px;
+    right: 24px;
+    @include icon() {
+      background-image: icon(close, 1b1d1f);
+      width: 24px;
+      height: 24px;
+    }
+    img {
+      display: none;
+    }
+  }
+
+  table {
+    margin: 0;
+
+    tbody {
+      gap: 0;
+    }
+
+    thead {
+      display: none;
+      th {
+        height: 0;
+        padding: 0;
+        font-size: 0;
+        line-height: 0;
+      }
+    }
+
+    .left {
+      text-align: left;
+    }
+    .center {
+      text-align: center;
+    }
+    .right {
+      text-align: right;
+      .ec-front-product-item-price {
+        @include fontConfig($fs-main, $lh-main) {
+          font-weight: 500;
+        }
+      }
+    }
+
+    tr {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 3fr;
+      align-items: stretch;
+
+      td:first-child {
+        grid-column: span 2;
+      }
+      // 추가입력
+      tbody {
+        gap: 0;
+        tr {
+          grid-template-columns: 1fr;
+        }
+      }
+    }
+
+    // 옵션 있는 경우(세트 포함)(추가입력 포함)
+    tr.option_product {
+      padding: 16px 24px;
+      border-top: 1px solid var(--black100);
+      &:has(tr.option) {
+        padding: 0;
+        border-top: none;
+        > td > table > tbody > tr {
+          padding: 16px 24px;
+          border-top: 1px solid var(--black100);
+        }
+      }
+      > input + td {
+        align-self: flex-end;
+      }
+      > td {
+        > table {
+          // quantity align
+          td:nth-child(2) {
+            align-self: flex-end;
+          }
+          // 추가입력
+          &:has(tr.option) {
+            // padding-bottom: 16px;
+          }
+        }
+      }
+
+      p.product {
+        display: block;
+        a {
+          display: inline-block;
+          margin-bottom: 10px;
+        }
+
+        span {
+          &.soldOut {
+            color: var(--primary-color);
+          }
+        }
+      }
+
+      &:last-child {
+        p.product {
+          a {
+            margin-bottom: 0;
+          }
+        }
+      }
+    }
+
+    // 추가 상품(추가입력 포함)
+    tr.add_product {
+      // border-top: 1px solid var(--black100);
+      > td > table > tbody > tr {
+        padding: 16px 24px;
+        border-top: 1px solid var(--black100);
+      }
+      > td {
+        // quantity align
+        &:nth-child(2) {
+          align-self: flex-end;
+        }
+      }
+    }
+  }
+
+  > table > tbody > tr:first-child {
+    &:not(:has(table)) {
+      padding: 16px 24px;
+      border-top: 1px solid var(--black100);
+    }
+  }
+
+  > table td:nth-child(2) {
+    align-self: flex-end;
+  }
+
+  tbody {
+    th {
+      vertical-align: middle;
+    }
+    td {
+      vertical-align: middle;
+      word-wrap: break-word;
+      word-break: break-all;
+
+      p {
+        line-height: 18px;
+
+        &.product {
+          padding-right: 28px;
+          span {
+            @include fontConfig($fs-sub, $lh-sub);
+            font-weight: normal;
+            color: var(--black400);
+          }
+        }
+      }
+
+      img {
+        vertical-align: middle;
+      }
+
+      .mileage {
+        display: block;
+        white-space: nowrap;
+      }
+    }
+  }
+
+  > table {
+    tbody {
+      tr#totalProductsOption {
+        > td:first-child {
+          border-top: 0;
+          padding: 0;
+        }
+      }
+    }
+  }
+}
+// 총 상품 금액
+.totalPrice {
+  padding: 16px 0;
+  border-top: 1px solid var(--black100);
+  vertical-align: middle;
+  background: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0;
+
+  .ec-base-help {
+    flex: 100%;
+    margin: 0;
+    padding-bottom: 16px;
+  }
+  > strong {
+    display: none;
+  }
+
+  .total {
+    position: relative;
+    padding-left: 40px;
+    flex: 100%;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    @include fontConfig($fs-main, $lh-main) {
+      color: var(--primary-color);
+    }
+    &::before {
+      content: "TOTAL";
+      position: absolute;
+      left: 0;
+    }
+
+    em {
+      font-style: normal;
+      font-weight: 500;
+    }
+  }
+}
+//mobile
+@include deviceSmall() {
+  #totalProducts {
+    .add_product,
+    .option_product {
+      display: flex;
+
+      .center {
+        position: absolute;
+        top: 0;
+        right: 0;
+      }
+      .right {
+        padding-left: 100px;
+      }
+    }
+  }
+  :is(.option_product, .add_product) p:not(.product) {
+    position: absolute;
+    bottom: 16px;
+    left: 20px;
+  }
+}

@@ -1,0 +1,152 @@
+<!--@layout(/layout/basic/layout.html)-->
+<div module="Board_ListPackage_4">
+  <!--@css(/css/module/board/listPackage.css)-->
+  <div module="board_title_4">
+    <div class="titleArea">
+      <h2>{$board_title} {$board_adult_icon}</h2>
+      <!-- <p>{$board_info}</p> -->
+    </div>
+    <p class="imgArea">{$board_top_image}</p>
+  </div>
+
+  <div class="boardSort">
+    <span module="board_category_4">{$form.board_category}</span>
+    <span module="board_ReplySort_4">{$reply_sort}</span>
+  </div>
+
+  <div class="sh12-table-board-product">
+    <table>
+      <caption>
+        상품 게시판 목록
+      </caption>
+
+      <thead module="board_listheader_4">
+        <tr>
+          <th scope="col">{$checkbox} 번호</th>
+          <th scope="col">상품정보</th>
+          <th scope="col" class="{$config.is_category|display}">카테고리</th>
+          <th scope="col">제목</th>
+          <th scope="col">작성자</th>
+          <th scope="col" class="{$config.use_date|display}">작성일</th>
+          <th scope="col" class="displaynone {$config.use_cnt|display}">
+            조회
+          </th>
+          <th scope="col" class="{$config.is_use_recom|display}">추천</th>
+          <th scope="col" class="{$config.is_use_point|display}">평점</th>
+        </tr>
+      </thead>
+      <tbody module="board_notice_4" class="center">
+        <!--
+						$count = 10
+						$product_name_cut = 30
+						$login_page_url = /member/login.html
+						$deny_access_url = /index.html
+				-->
+
+        <!--@import(./list_item.html)-->
+        <!--@import(./list_item.html)-->
+      </tbody>
+      <tbody module="board_fixed_4" class="center">
+        <!--
+						$count = 10
+						$login_page_url = /member/login.html
+						$deny_access_url = /index.html
+				-->
+
+        <!--@import(./list_item.html)-->
+        <!--@import(./list_item.html)-->
+      </tbody>
+      <tbody module="board_list_4" class="center">
+        <!--
+						$product_name_cut = 30
+						$login_page_url = /member/login.html
+						$deny_access_url = /index.html
+				-->
+
+        <!--@import(./list_item.html)-->
+        <!--@import(./list_item.html)-->
+      </tbody>
+    </table>
+    <p class="message {$empty_display|display}" module="board_empty_4">
+      등록된 게시글이 없습니다.
+    </p>
+  </div>
+
+  <div
+    module="board_ButtonList_4"
+    class="{$write_display|display} sh12-board-list-btn"
+  >
+    <a
+      href="/board/product/write.html{$param_write}"
+      class="btnSubmitFix sizeL {$write_display|display}"
+      >글쓰기</a
+    >
+  </div>
+</div>
+
+<div module="board_paging_4" class="ec-base-paginate">
+  <a href="{$param_prev}"
+    ><img
+      src="//img.echosting.cafe24.com/skin/base/common/btn_page_prev.gif"
+      alt="이전 페이지"
+  /></a>
+  <ol>
+    <li><a href="{$param_num}" class="{$param_class}">{$page_num}</a></li>
+    <li><a href="{$param_num}" class="{$param_class}">{$page_num}</a></li>
+  </ol>
+  <a href="{$param_next}"
+    ><img
+      src="//img.echosting.cafe24.com/skin/base/common/btn_page_next.gif"
+      alt="다음 페이지"
+  /></a>
+</div>
+
+<div module="board_search_4">
+  <fieldset class="boardSearch">
+    <legend>게시물 검색</legend>
+    <p>
+      {$form.search_date} {$form.search_key} {$form.search}
+      <a href="#none" class="btnNormalFix sizeS" onclick="{$action_search}"
+        >검색</a
+      >
+    </p>
+  </fieldset>
+</div>
+
+<!-- 관리자 전용 메뉴 -->
+<div module="board_catemove_4" class="sh12-board-config">
+  <p>
+    {$board_catemove_selectbox}
+    <a
+      href="#none"
+      class="btnNormal btnFix sizeS"
+      onclick="{$action_category_move}"
+    >
+      {$category_move}</a
+    >
+  </p>
+</div>
+
+<div module="board_function_4" class="sh12-board-config">
+  <p>
+    {$board_function_selectbox}
+    <span>
+      <a
+        href="#none"
+        class="btnNormal btnFix sizeS"
+        onclick="{$action_article_move}"
+      >
+        {$article_move}</a
+      >
+      <a
+        href="#none"
+        class="btnNormal btnFix sizeS"
+        onclick="{$action_article_copy}"
+      >
+        {$article_copy}</a
+      >
+    </span>
+    {$board_function_help}
+  </p>
+</div>
+<!-- // 관리자 전용 메뉴 -->

@@ -1,0 +1,19 @@
+<tbody>
+  <tr>
+    <th scope="row">사유선택</th>
+    <td>
+      {$form.reason_select}
+      <span
+        id="{$cs_shipfee_paid_by_id}"
+        class="gBlank10 txtInfo {$cs_shipfee_paid_by_display|display}"
+        >[배송비
+        <span id="{$cs_shipfee_paid_by_who_id}" class="txtEm"></span>
+        부담]</span
+      >
+    </td>
+  </tr>
+  <tr>
+    <th scope="row">상세사유</th>
+    <td><div class="textarea-box">{$form.reason_detail}</div></td>
+  </tr>
+</tbody>

@@ -1,0 +1,251 @@
+.sh12-detail {
+  max-width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  @include deviceMedium() {
+    grid-template-columns: 1fr;
+  }
+
+  &-img {
+    max-width: 100%;
+    min-width: 0;
+    @include deviceMedium() {
+      z-index: 0;
+    }
+    img {
+      max-width: 100%;
+    }
+  }
+
+  &-mob-active {
+    img {
+      max-width: 100%;
+    }
+  }
+
+  &-swiper {
+    @include devicePC() {
+      .swiper-wrapper {
+        flex-direction: column;
+      }
+    }
+    touch-action: none;
+    pointer-events: none;
+    @include deviceMedium() {
+      touch-action: auto;
+      pointer-events: all;
+    }
+  }
+
+  &-info {
+    position: sticky;
+    top: 60px;
+    height: 100dvh;
+    overflow-y: auto;
+    padding: clamp(2vw, 80px, 5vw) clamp(3vw, 170px, 8vw);
+    &::-webkit-scrollbar {
+      display: none;
+    }
+    @include deviceMedium() {
+      top: 0;
+      padding: 20px;
+      z-index: 1;
+      height: auto;
+    }
+    p.delivery {
+      padding: 16px 0;
+    }
+
+    .guideArea {
+      overflow: hidden;
+      padding: 16px 0;
+      border-top: 1px solid var(--black100);
+      display: flex;
+      justify-content: space-between;
+      &.displaynone-displaynone {
+        display: none;
+      }
+
+      .info {
+        @include fontConfig($fs-sub, $lh-sub) {
+          color: var(--black400);
+        }
+      }
+
+      .sizeGuide {
+        a {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 4px;
+          &::after {
+            content: "";
+            @include icon() {
+              background-image: icon(pagiLeft, 1B1D1F);
+              transform: rotate(180deg);
+            }
+          }
+        }
+      }
+    }
+
+    th,
+    td {
+      border: 0;
+    }
+
+    img {
+      vertical-align: middle;
+    }
+
+    #delivery_cost_prepaid {
+      margin: 0 0 5px;
+    }
+
+    .sale {
+      text-decoration: line-through;
+    }
+
+    .period {
+      display: block;
+      margin: 7px 0 0;
+      font-size: 11px;
+      color: #353535;
+    }
+
+    // mileage
+    .mileage {
+      li {
+        line-height: 1.7em;
+      }
+    }
+
+    .delivery {
+      label {
+        margin: 0 30px 0 0;
+      }
+    }
+
+    img.qrcode {
+      border: 1px solid #e1e1e1;
+    }
+
+    #span_product_price_text {
+      font-weight: normal;
+    }
+
+    #span_product_coupon_dc_price {
+      color: #070705;
+    }
+
+    .fileInfo {
+      color: #757575;
+
+      input {
+        width: 288px;
+        border: 1px solid #c5c5c5;
+        border-right: 1px solid #e9e9e9;
+        border-bottom: 1px solid #e9e9e9;
+      }
+
+      .infoDesc {
+        margin: 0 0 10px 0;
+      }
+
+      li {
+        margin: 4px 0 0;
+        color: #757575;
+        font-size: 11px;
+
+        img {
+          vertical-align: bottom;
+        }
+      }
+    }
+
+    .delv_price_B {
+      strong {
+        font-weight: normal;
+      }
+    }
+
+    .btnTooltip {
+      display: inline-block;
+      position: relative;
+      z-index: 10;
+      vertical-align: middle;
+    }
+
+    // rental
+    .rental {
+      th {
+        vertical-align: top;
+      }
+
+      p {
+        display: inline-block;
+        font-size: 16px;
+      }
+
+      span {
+        color: #999;
+      }
+
+      ul {
+        margin-top: 8px;
+
+        li {
+          padding-bottom: 4px;
+          color: #999;
+        }
+      }
+    }
+  }
+
+  &-custom {
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    &-name {
+      display: flex;
+      @include fontConfig($fs-main, $lh-main);
+    }
+    &-price {
+      margin-top: 8px;
+      display: flex;
+      align-items: end;
+      gap: 8px;
+      @include fontConfig($fs-title, $lh-title);
+      .price {
+        font-weight: 500;
+      }
+      .price-origin {
+        color: var(--black500);
+        text-decoration: line-through;
+      }
+    }
+    &-desc {
+      margin-top: 16px;
+      @include fontConfig($fs-sub, $lh-sub) {
+        color: var(--black600);
+      }
+    }
+    .wish {
+    }
+  }
+
+  select {
+    width: 100%;
+  }
+
+  &-btn {
+    // 장바구니 버튼 크기 커스텀
+    .ec-base-button {
+      .basket {
+        flex: 0 0 60px;
+      }
+    }
+  }
+}

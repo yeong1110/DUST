@@ -1,0 +1,67 @@
+<fieldset>
+  <legend>댓글 수정</legend>
+  <p>
+    <span class="secret {$comment_secret_display|display}"
+      ><label>{$form.secure}비밀댓글</label></span
+    >
+    <span class="input-wrap {$comment_modify_password_display|display}">
+      <label class="input-label">비밀번호</label>{$form.comment_password}</span
+    >
+  </p>
+  <div class="view">
+    <div class="textarea-box">{$form.comment_modify}</div>
+    <div class="sh12-table-write sh12-board-file">
+      <table>
+        <tbody class="gBlank10 {$config.use_comment_attach|display}">
+          <tr>
+            <th scope="row">첨부파일1</th>
+            <td>
+              {$form.attach_file}
+              <span class="ecActionCommentDelFile"></span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">첨부파일2</th>
+            <td>
+              {$form.attach_file}
+              <span class="ecActionCommentDelFile"></span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">첨부파일3</th>
+            <td>
+              {$form.attach_file}
+              <span class="ecActionCommentDelFile"></span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">첨부파일4</th>
+            <td>
+              {$form.attach_file}
+              <span class="ecActionCommentDelFile"></span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">첨부파일5</th>
+            <td>
+              {$form.attach_file}
+              <span class="ecActionCommentDelFile"></span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <span class="sh12-btn-sb">
+      <span></span>
+      <a href="#none" class="btnNormal sizeL" onclick="{$action_comment_cancel}"
+        >취소</a
+      >
+      <a href="#none" class="btnEm sizeL" onclick="{$action_comment_update}"
+        >수정</a
+      >
+    </span>
+  </div>
+  <p class="gBlank10 {$config.comment_size|display}">
+    {$comment_byte} / {$comment_size} byte
+  </p>
+</fieldset>

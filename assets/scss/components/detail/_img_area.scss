@@ -1,0 +1,313 @@
+.xans-product-detail {
+  // imgArea
+  .imgArea {
+    .keyImg {
+      .thumbnail {
+        position: relative;
+        max-width: 100%;
+        img {
+          width: 100%;
+        }
+      }
+
+      .prdIcon {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-repeat: no-repeat;
+      }
+    }
+    // 이미지 호버 마우스 이미지 삭제
+    #zoomMouseGiude {
+      display: none !important;
+    }
+
+    // 이미지 클릭 스와아퍼(디자인 없음)
+    .listImg {
+      overflow: hidden;
+      width: 100%;
+      margin: 30px auto 0;
+
+      ul {
+        height: 77px;
+        margin: 0 0 0 2px;
+        font-size: 0;
+        line-height: 0;
+      }
+
+      li {
+        display: inline-block;
+        margin: 0 1px;
+        font-size: 12px;
+        line-height: 14px;
+        vertical-align: top;
+
+        img {
+          width: 65px;
+          height: 75px;
+          border: 1px solid #ececec;
+          cursor: pointer;
+        }
+      }
+
+      button {
+        position: absolute;
+        top: 0;
+        width: 21px;
+        height: 77px;
+        font-size: 0;
+        line-height: 0;
+        color: transparent;
+        background: url("//img.echosting.cafe24.com/skin/base/product/btn_product_detail_ctrl.png")
+          no-repeat;
+      }
+
+      .prev {
+        left: 0;
+        background-position: 0 0;
+      }
+      .next {
+        right: 0;
+        background-position: -31px 0;
+      }
+    }
+
+    //ㅇㅣ미지 클릭 스와이퍼(디자인 없음)
+    .control {
+      overflow: hidden;
+      width: 346px;
+      margin: 30px auto 0;
+      border: 1px solid #d7d5d5;
+      text-align: center;
+      background: #fbfafa;
+
+      .btnZoom {
+        display: block;
+        padding: 11px 0;
+        color: #787878;
+        font-size: 12px;
+        letter-spacing: -0.5px;
+        text-decoration: none;
+      }
+
+      .prev {
+        float: left;
+        border-right: 1px solid #d7d5d5;
+      }
+      .next {
+        float: right;
+        border-left: 1px solid #d7d5d5;
+      }
+    }
+
+    //컬러칩(디자인 없음)
+    .color {
+      overflow: hidden;
+      width: 346px;
+      margin: 5px auto;
+    }
+
+    .chips {
+      float: left;
+      width: 28px;
+      height: 18px;
+      margin: 0 3px 3px 0;
+      border: 1px solid #e3e3e3;
+      font-size: 0;
+      line-height: 0;
+    }
+
+    .xans-product-action {
+      display: flex;
+      gap: 8px;
+      margin: 20px auto 0;
+    }
+  }
+
+  // 좋아요 버튼(디자인 없음)
+  .likeButton {
+    display: table;
+    margin: 20px auto 10px;
+    text-align: center;
+    font-size: 14px;
+
+    button {
+      display: inline-block;
+      padding: 11px 20px;
+      border: 1px solid #b4b4b4;
+      border-bottom-color: #969696;
+      border-radius: 2px;
+      color: #737373;
+      line-height: 1em;
+      text-align: right;
+      background-color: #fff;
+
+      span {
+        display: inline-block;
+        height: 16px;
+        line-height: 18px;
+        vertical-align: middle;
+        font-family: Gulim, sans-serif;
+      }
+
+      img {
+        margin: 0 2px 0 0;
+        vertical-align: middle;
+      }
+    }
+
+    .title {
+      padding: 0 9px 0 0;
+      margin: 0 8px 0 0;
+      min-width: 0;
+      text-align: left;
+      background: url("//img.echosting.cafe24.com/skin/base_ko_KR/product/bg_bar.gif")
+        no-repeat 100% 3px;
+    }
+
+    &.selected {
+      .title {
+        color: #ef514c;
+      }
+      .count {
+        color: #353535;
+      }
+    }
+  }
+
+  // shippingFee (배송비 레이어)
+  .shippingFee {
+    position: relative;
+    display: inline-block;
+
+    .ec-base-tooltip {
+      margin: 0 0 0 -180px;
+      width: 360px;
+
+      table {
+        th {
+          width: 40px;
+          padding: 7px 10px 8px 10px;
+        }
+        td {
+          padding: 7px 10px 8px 10px;
+        }
+      }
+    }
+  }
+
+  // 세트상품 및 추가구성상품
+
+  // App payment button box (앱 결제 버튼)
+  #appPaymentButtonBox {
+    max-width: 600px;
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px auto 0;
+
+    > div {
+      margin: 0 0 5px 0;
+
+      &:last-of-type {
+        margin-bottom: 0;
+      }
+    }
+
+    #kakao-checkout-button {
+      text-align: right;
+    }
+
+    #checkoutContainer.__checkout_sdk_container.__checkout_buy_s3 {
+      .__checkout_buy_notice {
+        .__checkout_list_notice {
+          height: 34px;
+        }
+      }
+    }
+
+    #checkoutContainer.__checkout_buy_container.__checkout_buy_s3 {
+      .__checkout_buy_notice {
+        .__checkout_list_notice {
+          li {
+            height: auto;
+            line-height: normal;
+          }
+        }
+      }
+    }
+  }
+}
+
+// 배송비 차등부과 레이어
+.differentialShipping {
+  display: none;
+  overflow: hidden;
+  position: absolute;
+  left: 50%;
+  top: 17px;
+  z-index: 100;
+  width: 350px;
+  margin: 0 0 0 -176px;
+
+  h3.title {
+    height: 35px;
+    padding: 0 35px 0 19px;
+    border: 0;
+    color: #fff;
+    font-size: 14px;
+    line-height: 35px;
+    background: #495164;
+  }
+
+  .content {
+    padding: 12px 18px 14px 18px;
+    border: 1px solid #757575;
+    border-top: 0;
+    text-align: center;
+    background: #fff;
+
+    ul {
+      color: #757575;
+      line-height: 25px;
+    }
+
+    li {
+      overflow: hidden;
+
+      strong {
+        float: left;
+        font-weight: normal;
+      }
+
+      span {
+        float: right;
+        color: #2e2e2e;
+      }
+    }
+
+    .info {
+      margin: 7px 0 0;
+      padding: 7px 0 0;
+      border-top: 1px dotted #b0b1b3;
+      color: #80aeef;
+      text-align: right;
+    }
+  }
+
+  .close {
+    position: absolute;
+    right: 14px;
+    top: 12px;
+
+    img {
+      cursor: pointer;
+    }
+  }
+}
+
+.edibot-product-detail {
+  width: 100% !important;
+}

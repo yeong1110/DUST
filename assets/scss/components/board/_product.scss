@@ -1,0 +1,60 @@
+.sh12-board-product{
+	padding: 12px 0;
+	display: flex;
+	gap: 16px;
+	border-bottom: 1px solid var(--black900);
+	&:has(img[src="//img.echosting.cafe24.com/thumb/75x75.gif"]){
+		.button-look{
+			display: none;
+		}
+	}
+	.thumbnail{
+		img{
+			width: 49px;
+		}
+		&-read{
+			display: none;
+		}
+	}
+	.information{
+		display: flex;
+		flex-direction: column;
+		h3{
+			@include fontConfig($fs-sub, $lh-sub);
+		}
+	}
+	.price{
+		margin-top: 4px;
+	}
+	.button{
+		padding-top: 12px;
+		margin-top: auto;
+		display: flex;
+		justify-content: space-between;
+		flex-direction: row-reverse;
+		gap: 8px;
+		a{
+			@include fontConfig($fs-main, $lh-main){
+				font-weight: 500;
+			}
+		}
+		&-look{
+			color: var(--black600);
+		}
+	}
+}
+
+// 읽기 페이지 스타일 변경
+.xans-board-readpackage{
+	.sh12-board-product{
+		.thumbnail{
+			display: none;
+			&-read{
+				display: flex;
+				img{
+					width: 49px;
+				}
+			}
+		}
+	}
+}

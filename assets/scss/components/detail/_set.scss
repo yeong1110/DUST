@@ -1,0 +1,309 @@
+.productSet {
+  > .title {
+    position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+    height: 40px;
+    line-height: 40px;
+    box-sizing: border-box;
+		border-top: 1px solid var(--black100);
+
+    h3 {
+			@include fontConfig($fs-sub, $lh-sub){
+				color: var(--black900);
+				font-weight: 500;
+			}
+    }
+
+		.toggle{
+			@include transition(transform, 0.5s ease);
+			@include icon(){
+				background-image: icon(arrowDown, 959698);
+			}
+			&:has(img[alt="추천상품 닫기"]){
+				transform: rotate(180deg);
+			}
+
+			img{
+				display: none;
+			}
+		}
+  }
+
+	> ul{
+		position: relative;
+		> li{
+			padding: 16px 0;
+			display: flex;
+			gap: 20px;
+			border-top: 1px solid var(--black100);
+		}
+	}
+
+  .thumbnail {
+		flex: 0 0 90px;
+
+    img {
+      max-width: 100%;
+    }
+  }
+
+  .information {
+    position: relative;
+		flex: 1;
+
+    > p {
+      margin: 0 0 8px;
+    }
+
+    .name {
+      padding-right: 60px;
+    }
+
+    .price {
+      .del {
+        font-weight: normal;
+      }
+    }
+
+    .salePrice {
+      color: var(--error-color);
+    }
+
+    .btnInfo {
+      position: absolute;
+      top: 19px;
+      right: 19px;
+      z-index: 1;
+      display: block;
+      width: 57px;
+      height: 20px;
+      vertical-align: middle;
+      background: url("//img.echosting.cafe24.com/skin/base_ko_KR/product/btn_info.gif")
+        no-repeat 0 0;
+
+      &.selected {
+        background: url("//img.echosting.cafe24.com/skin/base_ko_KR/product/btn_info_on.gif")
+          no-repeat 0 0;
+      }
+
+      span {
+        overflow: hidden;
+        font-size: 0;
+        width: 0;
+        height: 0;
+        line-height: 0;
+        text-indent: 120%;
+      }
+    }
+  }
+
+  .option {
+		margin-top: 16px;
+		// padding-top: 16px;
+		border-top: 1px solid var(--black100);
+
+    > li > ul > li {
+			display: flex;
+      flex-direction: column;
+			gap: 8px;
+			border: 0;
+			margin-top: 16px;
+    }
+
+    .name {
+			font-weight: normal;
+    }
+		
+		.value{
+			margin-top: 0;
+		}
+
+    .ec-base-qty {
+      margin: 7px 0 0;
+    }
+
+    .selectButton {
+      margin: 0 0 6px;
+      text-align: right;
+    }
+  }
+
+  .guide {
+    overflow: hidden;
+    position: relative;
+    margin: 0 19px;
+
+    &:after {
+      content: "";
+      display: block;
+      clear: both;
+    }
+
+    .qty {
+      float: left;
+      display: inline-block;
+      padding: 12px 0;
+      color: #757575;
+
+      &:before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: inline-block;
+        width: 100%;
+        border-top: 1px solid #e8e8e8;
+      }
+    }
+
+    .sizeGuide {
+      float: right;
+      height: 15px;
+      margin: 12px 0;
+      background: url("//img.echosting.cafe24.com/skin/base/product/ico_sizeGuide.gif")
+        no-repeat 0 1px;
+
+      &:before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: inline-block;
+        width: 100%;
+        border-top: 1px solid #e8e8e8;
+      }
+
+      a {
+        display: inline-block;
+        padding: 0 15px 0 24px;
+        background: url("//img.echosting.cafe24.com/skin/base/product/ico_sizeGuide_go.gif")
+          no-repeat 100% center;
+      }
+    }
+  }
+
+  &.hide {
+    .product {
+      display: none;
+    }
+  }
+
+  .ec-base-desc {
+    padding: 0 0 10px;
+    border-top: 0;
+    border-bottom: 1px solid #ddd;
+
+    dt {
+      width: 135px;
+      padding: 0 0 0 20px;
+    }
+  }
+
+  // 세트상품 추가정보 레이어
+  .description {
+    z-index: 10;
+    position: absolute;
+    top: 38px;
+    right: 0;
+    padding: 7px 0 0;
+
+    .xans-product-detail {
+      position: relative;
+      padding: 15px;
+      border: 1px solid #565960;
+      background: #fff;
+    }
+
+    > h3 {
+      margin: 0 0 8px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-bottom: 0;
+      background: url("//img.echosting.cafe24.com/skin/base/common/ico_layer_title.gif")
+        no-repeat 0 50%;
+    }
+
+    p {
+      strong {
+        color: #0088d4;
+      }
+    }
+
+    thead {
+      th {
+        padding: 0;
+        height: 0;
+        font-size: 0;
+        line-height: 0;
+      }
+    }
+
+    tbody {
+      border: 1px solid #d7d5d6;
+    }
+
+    th,
+    tr:first-child th,
+    tr:first-child td {
+      background: #fbf9fa;
+      border-right: 1px solid #e8e8e8;
+      border-bottom: 1px solid #e8e8e8;
+      color: #363636;
+    }
+
+    td,
+    tr:first-child td {
+      padding: 5px 8px;
+      text-align: left;
+      background: #fff;
+      height: 15px;
+      border-bottom: 1px solid #e8e8e8;
+    }
+
+    tr:last-of-type {
+      th,
+      td {
+        border-bottom: 0;
+      }
+    }
+
+    .color {
+      td {
+        font-size: 0;
+        line-height: 0;
+      }
+    }
+
+    .chips {
+      display: inline-block;
+      width: 28px;
+      height: 18px;
+      margin: 0 2px 3px 0;
+      border: 1px solid #e3e3e3;
+    }
+
+    .btnClose {
+      background: transparent;
+    }
+
+    > .ec-base-tooltip {
+      display: block;
+      top: 0;
+
+      > .edge {
+        z-index: 20;
+        position: absolute;
+        left: auto;
+        right: 40px;
+        display: block;
+        margin: 0 0 0 -5px;
+        width: 9px;
+        height: 6px;
+        background: url("//img.echosting.cafe24.com/skin/base/common/ico_option_arrow.gif")
+          no-repeat 0 0;
+      }
+    }
+  }
+}

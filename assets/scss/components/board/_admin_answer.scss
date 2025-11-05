@@ -1,0 +1,43 @@
+.adminAnswer {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+
+  span {
+    margin: 0 !important;
+  }
+
+  #eReplyStatusText {
+    &:has([alt="답변전"]) {
+      img {
+        content: url("/assets/images/board/reply/rpBefore.svg");
+      }
+    }
+
+    &:has([alt="답변완료"]) {
+      img {
+        content: url("/assets/images/board/reply/rpComp.svg");
+      }
+    }
+
+    &:has([alt="처리중"]) {
+      img {
+        content: url("/assets/images/board/reply/rpBefore.svg");
+      }
+    }
+  }
+
+  #eReplyStatusChangeBtn {
+    &:has([alt="처리중"]) {
+      img {
+        content: url("/assets/images/board/reply/rpProcessIng.svg");
+      }
+    }
+
+    &:has([alt="처리해제"]) {
+      img {
+        content: url("/assets/images/board/reply/rpProcessOver.svg");
+      }
+    }
+  }
+}

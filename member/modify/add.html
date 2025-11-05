@@ -1,0 +1,371 @@
+<div class="sh12-table {$display_add_title|display}">
+  <table>
+    <caption>
+      회원 추가정보
+    </caption>
+    <tbody>
+      <tr class="{$display_nick|display}">
+        <th scope="row">
+          별명
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            class="{$display_required_nick_name_flag|display}"
+            alt="필수"
+          />
+        </th>
+        <td>
+          {$form.nick_name} (한글2~10자/영문 대소문자4~20자/숫자 혼용가능)
+        </td>
+      </tr>
+      <tr class="{$display_is_sex|display}">
+        <th scope="row">
+          성별
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            class="{$display_required_sex|display}"
+            alt="필수"
+          />
+        </th>
+        <td>{$form.is_sex}</td>
+      </tr>
+      <tr class="{$display_birthday|display}">
+        <th scope="row">
+          생년월일
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            class="{$display_required_is_birthday|display}"
+            alt="필수"
+          />
+        </th>
+        <td>
+          {$form.birth_year} 년 {$form.birth_month} 월 {$form.birth_day} 일
+          <span class="gIndent20 {$display_calendar_type|display}"
+            >{$form.is_solar_calendar}</span
+          >
+        </td>
+      </tr>
+      <tr class="{$display_marry|display}">
+        <th scope="row">
+          결혼기념일
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            class="{$display_required_is_wedding_anniversary|display}"
+            alt="필수"
+          />
+        </th>
+        <td>
+          {$form.marry_year} 년 {$form.marry_month} 월 {$form.marry_day} 일
+        </td>
+      </tr>
+      <tr class="{$display_partner|display}">
+        <th scope="row">
+          배우자생일
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            class="{$display_required_is_life_partner|display}"
+            alt="필수"
+          />
+        </th>
+        <td>
+          {$form.partner_year} 년 {$form.partner_month} 월 {$form.partner_day}
+          일
+        </td>
+      </tr>
+      <tr class="{$display_child|display}">
+        <th scope="row">
+          자녀
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            class="{$display_required_child|display}"
+            alt="필수"
+          />
+        </th>
+        <td>{$form.child}</td>
+      </tr>
+      <tr class="{$display_school|display}">
+        <th scope="row">
+          최종학력
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            class="{$display_required_school|display}"
+            alt="필수"
+          />
+        </th>
+        <td>{$form.school}</td>
+      </tr>
+      <tr class="{$display_job_class|display}">
+        <th scope="row">
+          직종
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            class="{$display_required_job_class|display}"
+            alt="필수"
+          />
+        </th>
+        <td>{$form.job_class}</td>
+      </tr>
+      <tr class="{$display_job|display}">
+        <th scope="row">
+          직업
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            class="{$display_required_job|display}"
+            alt="필수"
+          />
+        </th>
+        <td>{$form.job}</td>
+      </tr>
+      <tr class="{$display_earning|display}">
+        <th scope="row">
+          연소득
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            class="{$display_required_earning|display}"
+            alt="필수"
+          />
+        </th>
+        <td>{$form.earning}</td>
+      </tr>
+      <tr class="{$display_car|display}">
+        <th scope="row">
+          자동차
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            class="{$display_required_car|display}"
+            alt="필수"
+          />
+        </th>
+        <td>{$form.car}</td>
+      </tr>
+      <tr class="{$display_region|display}">
+        <th scope="row">
+          지역
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            class="{$display_required_region|display}"
+            alt="필수"
+          />
+        </th>
+        <td>{$form.region}</td>
+      </tr>
+      <tr class="{$display_internet|display}">
+        <th scope="row">
+          인터넷 이용장소
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            class="{$display_required_internet|display}"
+            alt="필수"
+          />
+        </th>
+        <td>{$form.internet}</td>
+      </tr>
+      <tr class="{$display_inter|display}">
+        <th scope="row">
+          관심분야
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            class="{$display_required_interest|display}"
+            alt="필수"
+          />
+        </th>
+        <td><div class="interest">{$form.inter_check}</div></td>
+      </tr>
+      <tr class="{$display_add1|display}">
+        <th scope="row">
+          {$title_add1}
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            class="{$display_required_add1|display}"
+            alt="필수"
+          />
+        </th>
+        <td>{$form.add1}</td>
+      </tr>
+      <tr class="{$display_add2|display}">
+        <th scope="row">
+          {$title_add2}
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            class="{$display_required_add2|display}"
+            alt="필수"
+          />
+        </th>
+        <td>{$form.add2}</td>
+      </tr>
+      <tr class="{$display_add3|display}">
+        <th scope="row">
+          {$title_add3}
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            class="{$display_required_add3|display}"
+            alt="필수"
+          />
+        </th>
+        <td>{$form.add3}</td>
+      </tr>
+      <tr class="{$display_add4|display}">
+        <th scope="row">
+          {$title_add4}
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            class="{$display_required_add4|display}"
+            alt="필수"
+          />
+        </th>
+        <td>{$form.add4}</td>
+      </tr>
+      <tr class="{$display_add5|display}">
+        <th scope="row">
+          {$title_add5}
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            class="{$display_required_add5|display}"
+            alt="필수"
+          />
+        </th>
+        <td>{$form.add5}</td>
+      </tr>
+      <tr class="{$display_add6|display}">
+        <th scope="row">
+          {$title_add6}
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            class="{$display_required_add6|display}"
+            alt="필수"
+          />
+        </th>
+        <td>{$form.add6}</td>
+      </tr>
+      <tr class="{$display_add7|display}">
+        <th scope="row">
+          {$title_add7}
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            class="{$display_required_add7|display}"
+            alt="필수"
+          />
+        </th>
+        <td>{$form.add7}</td>
+      </tr>
+      <tr class="{$display_add8|display}">
+        <th scope="row">
+          {$title_add8}
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            class="{$display_required_add8|display}"
+            alt="필수"
+          />
+        </th>
+        <td>{$form.add8}</td>
+      </tr>
+      <tr class="{$display_add9|display}">
+        <th scope="row">
+          {$title_add9}
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            class="{$display_required_add9|display}"
+            alt="필수"
+          />
+        </th>
+        <td>{$form.add9}</td>
+      </tr>
+      <tr class="{$display_add10|display}">
+        <th scope="row">
+          {$title_add10}
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            class="{$display_required_add10|display}"
+            alt="필수"
+          />
+        </th>
+        <td>{$form.add10}</td>
+      </tr>
+      <tr class="{$display_add11|display}">
+        <th scope="row">
+          {$title_add11}
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            class="{$display_required_add11|display}"
+            alt="필수"
+          />
+        </th>
+        <td>{$form.add11}</td>
+      </tr>
+      <tr class="{$display_add12|display}">
+        <th scope="row">
+          {$title_add12}
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            class="{$display_required_add12|display}"
+            alt="필수"
+          />
+        </th>
+        <td>{$form.add12}</td>
+      </tr>
+      <tr class="{$display_add13|display}">
+        <th scope="row">
+          {$title_add13}
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            class="{$display_required_add13|display}"
+            alt="필수"
+          />
+        </th>
+        <td>{$form.add13}</td>
+      </tr>
+      <tr class="{$display_add14|display}">
+        <th scope="row">
+          {$title_add14}
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            class="{$display_required_add14|display}"
+            alt="필수"
+          />
+        </th>
+        <td>{$form.add14}</td>
+      </tr>
+      <tr class="{$display_add15|display}">
+        <th scope="row">
+          {$title_add15}
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            class="{$display_required_add15|display}"
+            alt="필수"
+          />
+        </th>
+        <td>{$form.add15}</td>
+      </tr>
+      <tr class="{$display_reco_id|display}">
+        <th scope="row">
+          추천인 아이디
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            class="{$display_required_reco_id|display}"
+            alt="필수"
+          />
+        </th>
+        <td>{$form.reco_id}</td>
+      </tr>
+      <tr class="{$display_bank_info|display}">
+        <th scope="row">
+          환불계좌
+          <img
+            src="//img.echosting.cafe24.com/skin/base/common/ico_required_blue.gif"
+            class="{$display_required_bank_account_no|display}"
+            alt="필수"
+          />
+        </th>
+        <td>
+          <span id="{$id_bank_info}">{$bank_info}</span>
+          <a href="#none" class="btnNormal gIndent10" {$action_reg_bank}
+            ><span id="id_has_bank_img" class="{$display_has_bank|display}"
+              >환불계좌변경</span
+            ><span id="id_reg_bank_img" class="{$display_reg_bank|display}"
+              >환불계좌등록</span
+            ></a
+          >
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

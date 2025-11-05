@@ -1,0 +1,95 @@
+<!--@layout(/layout/basic/layout.html)-->
+
+<div class="sh12-member-wrap">
+  <div class="titleArea">
+    <h2>아이디 찾기</h2>
+    <!-- <ul>
+			<li>가입하신 방법에 따라 아이디 찾기가 가능합니다.</li>
+			<li>
+				법인사업자 회원 또는 외국인 회원의 경우 법인명과 법인번호 또는 이름과
+				등록번호를 입력해 주세요.
+			</li>
+		</ul> -->
+  </div>
+
+  <div module="member_findid" class="sh12-find">
+    <!--
+					$returnURL = /member/id/find_id_result.html
+		-->
+    <div class="findId">
+      <fieldset>
+        <legend>아이디 찾기</legend>
+        <p class="sh12-find-check">{$form.check_method}</p>
+				
+        <div class="input-wrap sh12-find-membertype">
+          <strong class="input-label">회원유형</strong> {$form.searchType}
+        </div>
+
+        <div id="name_view" class="sh12-find-name input-wrap">
+          <strong id="name_lable" class="input-label">이름</strong> {$form.name}
+        </div>
+
+        <div id="ssn_view" class="ssn_no input-wrap">
+          <strong id="ssn_name" class="input-label">법인번호</strong>
+          <div class="input-flex-wrap">{$form.ssn1} - {$form.ssn2}</div>
+        </div>
+
+        <div id="email_view" class="email input-wrap" style="display: none">
+          <strong class="input-label">이메일</strong>
+          <div class="input-flex-wrap">{$form.email}</div>
+        </div>
+
+        <div id="mobile_view" class="mobile input-wrap" style="display: none">
+          <strong class="input-label">휴대폰 번호</strong>
+          <div class="input-flex-wrap">
+            {$form.mobile1} - {$form.mobile2} - {$form.mobile3}
+          </div>
+        </div>
+
+        <div
+          id="ipin_view"
+          class="ipin input-wrap sh12-find-cont"
+          style="display: none"
+        >
+          <a
+            href="#none"
+            class="btnNormal sizeM"
+            onclick="{$action_func_find_id}"
+          >
+            아이핀인증</a
+          >
+          <span
+            >회원가입을 아이핀으로 가입하신 <br />회원님께서는 아이핀으로
+            인증하세요.</span
+          >
+        </div>
+
+        <div
+          id="mobile_auth_view"
+          class="mobileauth input-wrap sh12-find-cont"
+          style="display: none"
+        >
+          <a
+            href="#none"
+            class="btnNormal sizeM"
+            onclick="{$action_func_find_id}"
+            >휴대폰 인증</a
+          >
+          <span
+            >본인 명의의 휴대폰으로 아이디 찾기를 진행할 수 있습니다.<br />
+            휴대폰 명의자의 정보로가입한 아이디 찾기가 가능합니다.</span
+          >
+        </div>
+
+        <div class="sh12-member-btn-wrap">
+          <a
+            href="#none"
+            class="btnSubmit sizeL"
+            onclick="{$action_func_find_id}"
+            >확인</a
+          >
+        </div>
+      </fieldset>
+    </div>
+  </div>
+</div>

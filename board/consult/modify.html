@@ -1,0 +1,53 @@
+<!--@layout(/layout/basic/layout.html)-->
+<div module="board_ModifyPackage_9">
+  <!--@css(/css/module/board/modifyPackage_9.css)-->
+  <div module="board_title_9">
+    <p>Q&A WRITE</p>
+  </div>
+
+  <div module="board_modify_9">
+    <!--
+            $modify_success_url = /board/consult/read.html
+        -->
+    <div class="sh12-table-consult {$display_parent_form|display}">
+      <table>
+        <caption>
+          1:1 맞춤상담 상세
+        </caption>
+        <tbody>
+          <tr>
+            <th scope="row">제목</th>
+            <td colspan="3" class="subject">{$parent_subject}</td>
+          </tr>
+          <tr class="sh12-table-consult-border">
+            <th scope="row">작성자</th>
+            <td>{$parent_writer}</td>
+            <th scope="row">답변여부</th>
+            <td>{$parent_consult}</td>
+            <th scope="row" class="{$config.use_date|display}">문의일시</th>
+            <td colspan="3" class="{$config.use_date|display}">
+              {$write_date|date:Y-m-d}
+            </td>
+          </tr>
+          <tr class="sh12-table-consult-contents">
+            <td colspan="4">
+              <div class="detail">{$parent_content}</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!--@import(/board/component/modify.html)-->
+
+    <div class="sh12-btn-sb">
+      <span><a href="{$link_board_list}" class="btnNormal sizeL">목록</a></span>
+      <span>
+        <a href="{$link_board_list}" class="btnBasic sizeL">취소</a>
+        <a href="#none" class="btnSubmit sizeL" onclick="{$action_modify}"
+          >수정</a
+        >
+      </span>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,68 @@
+<div class="layerLeave ec-base-layer" id="{$leave_layer_id}">
+  <!--@css(/layout/basic/css/ec-base-layer.css)-->
+  <div class="ec-base-layer-fix"></div>
+  <div class="ec-base-layer-container">
+    <div class="header">
+      <h3>회원탈퇴</h3>
+    </div>
+    <div class="content">
+      <h4 class="title">회원탈퇴 사유</h4>
+      <div class="sh12-table">
+        <table>
+          <caption>
+            회원탈퇴 사유
+          </caption>
+          <tbody>
+            <tr>
+              <th scope="row">선택</th>
+              <td>{$form.leave_reason}</td>
+            </tr>
+            <tr id="{$leave_layer_etc_reason_id}">
+              <th scope="row">기타</th>
+              <td>
+                <div class="textarea-box">{$form.subjective_leave_reason}</div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="information">
+        <h4 class="title">혜택 내역</h4>
+        <div class="description">
+          <ul>
+            <li id="{$leave_layer_text_id}">
+              탈퇴하면 아래의 적립금이 삭제됩니다.
+            </li>
+            <li>
+              현재 적립금 :
+              <strong id="{$leave_layer_mileage}" class="txtEm">0</strong>
+            </li>
+            <li id="{$leave_layer_deposit_id}">
+              현재 예치금 :
+              <strong id="{$leave_layer_deposit}" class="txtEm">0</strong>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="ec-base-button">
+      <a
+        href="#none"
+        class="btnSubmitFix sizeS"
+        id="{$leave_layer_submit_btn_id}"
+        >탈퇴</a
+      >
+      <a
+        href="#none"
+        class="btnNormalFix sizeS"
+        onclick="$('#{$leave_layer_id}').hide();"
+        >취소</a
+      >
+    </div>
+    <a href="#none" class="close" onclick="$('#{$leave_layer_id}').hide();"
+      ><img
+        src="//img.echosting.cafe24.com/skin/base/common/btn_close.gif"
+        alt="닫기"
+    /></a>
+  </div>
+</div>

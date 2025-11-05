@@ -1,0 +1,35 @@
+<!--@layout(/layout/basic/layout.html)-->
+
+<div class="sh12-member-wrap">
+  <div module="member_findidresult" class="sh12-find-result">
+    <div class="findId">
+			<div class="titleArea">
+				<h2>아이디 찾기</h2>
+				<p>가입된 아이디가 <span class="txtEm">총 {$idCnt}개</span> 있습니다.</p>
+			</div>
+	
+			<div class="sh12-base-box">
+				<ul class="sh12-base-desc">
+					<li>
+						<strong class="term">이름</strong
+						><strong class="desc">{$name}</strong>
+					</li>
+					<li>
+						<strong class="term">{$searchType}</strong
+						><span class="desc">{$searchInfo}</span>
+					</li>
+				</ul>
+				<p class="sh12-find-result-idlist">{$searchIds}</p>
+			</div>
+	
+			<div class="sh12-btn-flex">
+				<a href="javascript:go_findlogin('{$id}');" class="btnNormal sizeL"
+					>로그인</a
+				>
+				<a href="javascript:go_findpwd('{$id}','{$mtype}');" class="btnEm sizeL"
+					>비밀번호 찾기</a
+				>
+			</div>
+		</div>
+  </div>
+</div>

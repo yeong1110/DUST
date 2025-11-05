@@ -1,0 +1,181 @@
+#sh12 {
+  #header {
+    max-width: 1018px;
+  }
+}
+
+@mixin order() {
+  .txtEm,
+  .txtStrong {
+    color: var(--primary-color);
+    @include fontConfig($fs-main, $lh-main);
+  }
+  .txtStrong {
+    font-weight: 500;
+  }
+  img[alt="세트"] {
+    content: url("/assets/images/product/set.svg");
+  }
+  .orderArea .totalPrice .title {
+    width: 100%;
+  }
+  .icoRequired {
+    @include icon() {
+      background-image: icon(required, FF3333);
+      width: 6px;
+      height: 18px;
+      background-position: 0 0;
+    }
+  }
+  input[type="checkbox"] {
+    @include checkBox;
+  }
+  input[type="radio"] {
+    @include radio;
+  }
+  @content;
+}
+
+#sh12-order {
+  @include order;
+}
+
+// 주문결과
+#sh12 #mCafe24Order {
+  @include order;
+  background: white;
+  border: 0;
+  .ec-base-prdInfo {
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    border-top: 0;
+  }
+  .totalPrice {
+    margin: 0;
+    background-color: var(--black50);
+    border-bottom: 1px solid var(--black200);
+    @include deviceSmall() {
+      display: none;
+    }
+    > div {
+      width: 100%;
+      padding: 12px 36px;
+      display: flex;
+      justify-content: space-between;
+      text-align: start;
+      * {
+        @include fontConfig($fs-main, $lh-main) {
+          color: var(--black700);
+        }
+      }
+    }
+  }
+  .pannelArea {
+    margin: 0 0 32px;
+    border: 0;
+  }
+  .sh12-title-flex {
+    margin-bottom: 0;
+    font-weight: 500;
+    * {
+      @include fontConfig($fs-main, $lh-main);
+      font-weight: 500;
+    }
+  }
+  .sh12-result-area {
+    margin-bottom: 24px;
+    &-message {
+      margin-bottom: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      @include fontConfig($fs-title, $lh-title);
+      &::before {
+        content: "";
+        @include icon() {
+          background-image: icon(orderResult, 1B1D1F);
+          width: 32px;
+          height: 32px;
+        }
+      }
+    }
+  }
+  .sh12-order-table {
+    td {
+    }
+    // 결제수단
+    td.method {
+      flex-direction: column;
+      justify-content: center;
+      align-items: start;
+      gap: 8px;
+      .methodName {
+        @include fontConfig($fs-main, $lh-main);
+        font-weight: 500;
+      }
+      .methodButton {
+        display: flex;
+        gap: 4px;
+      }
+    }
+  }
+  .ec-order-expand {
+  }
+  .sizeL {
+    max-width: 200px;
+    @include deviceSmall() {
+      max-width: 100%;
+    }
+  }
+}
+
+// 주문시
+#mCafe24Order.sh12-order {
+  @include order;
+  padding-top: 54px;
+  padding-bottom: 78px;
+  .payMethod > li .inner > .ec-base-label > input:checked ~ label {
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+  }
+  .totalPay.paymentPrice {
+    background-color: var(--black50);
+  }
+  .sizeL {
+    height: 50px;
+    @include deviceSmall() {
+      max-width: 100%;
+    }
+  }
+  .ec-base-table .ec-address .ec-address-zipcode .btnBasic {
+    width: 100px;
+  }
+  .ec-base-mail .mailAddress .directInput input {
+    border: 0;
+  }
+  .ec-orderform-NoMemberPasswdRow span.ec-base-help {
+    line-height: inherit;
+    font-size: inherit;
+    &.gBlank5 {
+      display: flex;
+    }
+    &::before {
+      content: none;
+    }
+  }
+  .agreeArea .agreement .agree .check > input {
+    top: 8px;
+  }
+  .sh12-order-btn {
+    position: fixed;
+    padding: 12px 20px 24px 20px;
+    bottom: env(safe-area-inset-bottom);
+    background: white;
+    max-width: 898px;
+    width: 100%;
+  }
+}

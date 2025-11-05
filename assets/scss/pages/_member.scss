@@ -1,0 +1,97 @@
+.sh12-member{
+	&-wrap{
+		width: min(400px, 100%);
+		margin: 0 auto;
+		// padding: 120px 0;
+		// @include deviceSmall(){
+		// 	padding: 60px 0;
+		// }
+		.sh12-btn-flex-fix{
+			position: relative;
+			@include deviceSmall(){
+				position: fixed;
+			}
+		}
+	}
+	&-btn-wrap{
+		margin-top: 32px;
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+	&-linktab{
+		margin-bottom: 52px;
+		display: flex;
+		gap: 24px;
+		font-weight: 500;
+		a{
+			color: var(--black300);
+		}
+		.active{
+			a{
+				color: var(--black900);
+			}
+		}
+	}
+	.input-wrap{
+		position: relative;
+	}
+	&-forgot{
+		position: absolute;
+		top: 0;
+		right: 0;
+		color: var(--black300);
+	}
+	&-security{
+		margin-top: 16px;
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 12px;
+		&-save{
+			display: flex;
+			align-items: center;
+		}
+		&-lock{
+			display: flex;
+			align-items: center;
+			gap: 4px;
+			img{
+				display: none;
+			}
+		}
+		&-icon{
+			@include icon(){
+				background-image: icon(lock);
+				width: 10px;
+			}
+		}
+	}
+	&-sns{
+		&:has(li){
+			margin-top: 32px;
+			display: flex;
+			flex-wrap: wrap;
+			gap: 12px;
+		}
+	}
+}
+
+// 비회원 주문조회
+.sh12-member{
+	&-askjoin{
+		display: block;
+		padding-top: 32px;
+		border-top: 1px solid var(--black100);
+		text-align: center;
+		h3{
+			font-weight: 500;
+			color: var(--black900);
+		}
+		p{
+			margin-top: 4px;
+			margin-bottom: 24px;
+			color: var(--black600);
+		}
+	}
+}

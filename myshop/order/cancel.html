@@ -1,0 +1,135 @@
+<!--@layout(/layout/basic/layout.html)-->
+
+<div class="titleArea">
+  <h2>취소신청</h2>
+</div>
+
+<div module="Myshop_OrderHistoryApplyCancel" class="sh12-refund">
+  <!-- 주문상품정보 -->
+  <div class="sh12-table-myshop-list">
+    <table>
+      <caption>
+        상품정보
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">주문일자/주문번호</th>
+          <th scope="col"></th>
+          <th scope="col">이미지</th>
+          <th scope="col" colspan="2">상품정보</th>
+          <th scope="col">수량</th>
+          <th scope="col">신청수량</th>
+          <th scope="col">상품구매금액</th>
+          <th scope="col">주문처리상태</th>
+        </tr>
+      </thead>
+      <tbody module="Myshop_products" class="center">
+        <!--@import(./component/refund/order_item.html)-->
+        <!--@import(./component/refund/order_item.html)-->
+      </tbody>
+    </table>
+    <ul class="sh12-pc gBlank10">
+      <li class="txtWarn txt11">
+        취소/반품으로 인해 사은품 지급 조건에 미달하는 경우, 사은품은 자동으로
+        취소 신청됩니다.
+      </li>
+    </ul>
+  </div>
+
+  <div class="title">
+    <h3>취소사유</h3>
+  </div>
+  <div class="sh12-table">
+    <table>
+      <caption>
+        취소사유
+      </caption>
+      <!--@import(./component/refund/reason_detail.html)-->
+    </table>
+  </div>
+
+  <!-- 추가정보 -->
+  <!--@import(./component/refund/cs_add.html)-->
+
+  {$form.is_new_cs_form}
+  <div class="sh12-table {$refund_info_display|display}">
+    <div class="title">
+      <h3>환불 정보</h3>
+    </div>
+    <table>
+      <caption>
+        환불 계좌 정보
+      </caption>
+      <tbody class="{$refund_notice_display|display}">
+        <tr>
+          <th scope="row"><p class="txtEm text14">환불예정금액</p></th>
+          <td>
+            <p class="txtInfo">
+              환불예정금액은 판매자가 접수처리 완료 후 '주문상세조회'에서 확인할
+              수 있습니다.
+            </p>
+          </td>
+        </tr>
+        <tr
+          id="{$delivery_fee_notice_id}"
+          class="{$delivery_fee_notice_display|display}"
+        >
+          <th scope="row"><p class="txtEm text14">배송비 안내</p></th>
+          <td><div class="txtInfo">{$cs_info_desc}</div></td>
+        </tr>
+      </tbody>
+      <tbody class="{$refund_account_display|display}">
+        <tr>
+          <th scope="row"><p class="txtEm text14">환불계좌</p></th>
+          <td>
+            <span
+              id="{$id_acc_full_str}"
+              class="{$acc_full_str_display|display}"
+              >{$acc_full_str}</span
+            >
+            <span id="{$id_acc_reg_disp}" class="{$acc_reg_display|display}"
+              ><a
+                href="#none"
+                class="btnNormal sizeXS"
+                onclick="OrderApply.popupAccount('./account.html');"
+                >환불계좌등록</a
+              ></span
+            >
+            <span
+              id="{$id_acc_mod_disp}"
+              class="gBlank10 {$acc_mod_display|display}"
+              ><a
+                href="#none"
+                class="btnNormal sizeXS"
+                onclick="OrderApply.popupAccount('./account.html');"
+                >환불계좌변경</a
+              ></span
+            >
+          </td>
+        </tr>
+      </tbody>
+      <tbody class="{$product_notice_display|display}">
+        <tr>
+          <th scope="row">취소 수수료</th>
+          <td id="{$product_notice_id}"></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="gBlank10 txtWarn txt11 {$refund_account_display|display}">
+      현금환불 발생시 등록된 환불계좌로 환불 처리 됩니다.
+    </p>
+  </div>
+  <div class="sh12-board-list-btn">
+    <a
+      href="/myshop/order/list.html{$back_page_param}"
+      class="btnNormalFix sizeL"
+      >이전</a
+    >
+    <a
+      href="#none"
+      class="btnSubmitFix sizeL"
+      onclick="OrderApply.apply(); return false;"
+      >취소신청</a
+    >
+  </div>
+</div>

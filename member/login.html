@@ -1,0 +1,159 @@
+<!--@layout(/layout/basic/layout.html)-->
+
+<div class="sh12-member-wrap">
+  <!--@js(/assets/js/member/MemberOrderTab.js)-->
+
+  <!-- 로그인 -->
+  <div module="member_login" class="sh12-member">
+    <!--
+					$defaultReturnUrl = /index.html
+					$forbidIpUrl = member/adminFail.html
+			-->
+    <div class="login">
+      <div class="titleArea"><h2>MY ACCOUNT</h2></div>
+
+      <ul class="sh12-member-linktab">
+        <li class="active"><a href="/member/login.html">LOGIN</a></li>
+        <li><a href="/member/join.html">JOIN US</a></li>
+      </ul>
+
+      <fieldset>
+        <legend>회원로그인</legend>
+        <div class="input-wrap">
+          <span class="input-label">Account ID</span>
+          <label>{$form.member_id}</label>
+          <a class="sh12-member-forgot" href="/member/id/find_id.html"
+            >Forgot ID?</a
+          >
+        </div>
+        <div class="input-wrap">
+          <span class="input-label">Account PW</span>
+          <label>{$form.member_passwd}</label>
+          <a
+            class="sh12-member-forgot"
+            href="/member/passwd/find_passwd_info.html"
+            >Forgot PW?</a
+          >
+        </div>
+
+        <div class="sh12-member-btn-wrap">
+          <a href="#none" class="btnEm sizeL" onclick="{$action_func_login}"
+            >LOGIN</a
+          >
+          <a class="btnBasic sizeL sh12-{$display_nomember|display}" href="/myshop/order/list.html"
+            >비회원 주문조회</a
+          >
+          <!-- 비회원 구매 버튼 -->
+          <p class="{$display_nomember|display}" id="noMemberWrap">
+            <a
+              href="{$returnUrl}"
+              class="btnBasic sizeL"
+              onclick="{$action_nomember_order}"
+              >비회원구매</a
+            >
+          </p>
+        </div>
+
+        <div class="sh12-member-security">
+          <div class="sh12-member-security-save">
+            {$form.member_check_save_id}
+          </div>
+          <div class="sh12-member-security-lock">
+            <span class="sh12-member-security-icon"></span>
+            {$form.member_check_secret_connect}
+          </div>
+        </div>
+        <!-- sns 로그인 영역
+        이미지 바꾸기 img src="이 부분" 바꿔주시면 됩니다
+				예시: <img src="이 부분" alt="네이버 로그인"/> -->
+        <ul class="sh12-member-sns">
+          <li class="{$display_naver|display}">
+            <a href="#none" onclick="{$naver_func_login}"
+              ><img
+                src="//img.echosting.cafe24.com/skin/base_ko_KR/member/btn_naver_login.gif"
+                alt="네이버 로그인"
+            /></a>
+          </li>
+          <li class="{$display_facebook|display}">
+            <a href="#none" onclick="{$facebook_func_login}"
+              ><img
+                src="//img.echosting.cafe24.com/skin/base_ko_KR/member/btn_facebook_login.gif"
+                alt="페이스북 로그인"
+            /></a>
+          </li>
+          <li class="{$display_google|display}">
+            <a href="#none" onclick="{$google_func_login}"
+              ><img
+                src="//img.echosting.cafe24.com/skin/base_ko_KR/member/btn_google_login.gif"
+                alt="구글 로그인"
+            /></a>
+          </li>
+          <li class="{$display_kakao|display}">
+            <a href="#none" onclick="{$kakao_func_login}"
+              ><img
+                src="//img.echosting.cafe24.com/skin/base_ko_KR/member/btn_kakao_login.gif"
+                alt="카카오계정 로그인"
+            /></a>
+          </li>
+          <li class="{$display_line|display}">
+            <a href="#none" onclick="{$line_func_login}"
+              ><img
+                src="//img.echosting.cafe24.com/skin/base_ko_KR/member/btn_line_login.gif"
+                alt="LINE 로그인"
+            /></a>
+          </li>
+          <li class="{$display_apple|display}">
+            <a href="#none" onclick="{$apple_func_login}"
+              ><img
+                src="//img.echosting.cafe24.com/skin/base_ko_KR/member/btn_apple_login.gif"
+                alt="Apple 로그인"
+            /></a>
+          </li>
+          <li class="{$display_yahoojp|display}">
+            <a href="#none" onclick="{$yahoojp_func_login}"
+              ><img
+                src="//img.echosting.cafe24.com/skin/base_ko_KR/member/btn_yahoo_login2.gif"
+                alt="Yahoo! JAPAN ID로 로그인"
+            /></a>
+          </li>
+        </ul>
+        <!-- //sns 로그인 영역 끝 -->
+      </fieldset>
+    </div>
+  </div>
+  <!-- 비회원 주문조회 -->
+  <div module="MyShop_OrderHistoryNologin" class="sh12-member">
+    <!--
+					$orderDetailUrl = /myshop/order/list.html
+			-->
+    <div class="titleArea">
+      <h2>비회원 주문조회</h2>
+      <!-- <p>비회원의 경우, 주문시의 주문번호로 주문조회가 가능합니다.</p> -->
+    </div>
+    <div class="input-wrap">
+      <span class="input-label">{$form_label.order_name}</span>
+      <label>{$form.order_name}</label>
+    </div>
+    <div class="input-wrap">
+      <span class="input-label">{$form_label.order_id}</span>
+      <label class="ePlaceholder block relative" title="">
+        {$form.order_id}
+      </label>
+    </div>
+    <div class="input-wrap">
+      <span class="input-label">{$form_label.order_password}</span>
+      <label>{$form.order_password}</label>
+    </div>
+
+    <p class="sh12-member-btn-wrap">
+      <button type="submit" class="btnEm sizeL">조회</button>
+    </p>
+
+    <!-- 회원가입 -->
+    <div class="sh12-member-btn-wrap sh12-member-askjoin">
+      <h3>아직 회원이 아니신가요?</h3>
+      <p>회원가입을 통해 다양한 혜택을 누려보세요.</p>
+      <a href="/member/join.html" class="btnNormal sizeL">회원가입</a>
+    </div>
+  </div>
+</div>

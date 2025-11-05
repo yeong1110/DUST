@@ -1,0 +1,151 @@
+.sh12-join{
+	padding-bottom: 60px;
+	.line{
+		text-decoration: underline;
+	}
+	select{
+		width: 100%;
+	}
+	input + label{
+		margin-right: 8px;
+	}
+	label:has(input){
+		margin-right: 8px;
+		input{
+			margin-right: 4px;
+		}
+	}
+	.eTooltip{
+		width: 100%;
+	}
+	.sh12-table{
+		margin-bottom: 24px;
+	}
+	// 취미
+	.sh12-inter{
+		display: grid;
+		grid-template-columns: repeat(auto-fill, 16px minmax(100px,1fr));
+		row-gap: 12px;
+	}
+	.leave{
+		margin-top: 18px;
+		text-align: center;
+	}
+	.certifForm{
+		@extend .sh12-top-box;
+	}
+}
+
+// 이용약관 동의
+.sh12-join-agree{
+	// 전체약관 동의
+	&-all{
+		padding: 16px 0;
+		border-bottom: 1px solid var(--black200);
+		@include fontConfig($fs-main,$lh-main){
+			font-weight: 500;
+		}
+		@include deviceSmall(){
+			font-weight: 500;
+			strong{
+				font-weight: 500;
+			}
+		}
+		.checkbox{
+			display: none !important;
+		}
+		input{
+			position: relative !important;
+			opacity: 1 !important;
+		}
+	}
+	&-box{
+		border-bottom: 1px solid var(--black200);
+	}
+	&-content{
+		background: var(--black50);
+		> div{
+			max-height: 200px;
+			padding: 0 12px;
+			max-height: 0;
+			overflow-y: auto;
+			transition: max-height 0.5s ease;
+		}
+	}
+	&-title{
+		position: relative;
+		padding: 20px 0;
+		@include fontConfig($fs-sub,$lh-sub){
+			font-weight: 400;
+		}
+		// 동의함 지우기
+		input + label{
+			display: none;
+		}
+	}
+	&-toggle{
+		position: absolute;
+		top: 50%;
+		right: 16px;
+		transform: translateY(-50%);
+		transition: 0.5s ease;
+		cursor: pointer;
+		@include icon(){
+			background-image: icon(arrowDown,828588);
+		}
+	}
+}
+
+.sh12-join-agree-box.on{
+	> div{
+		padding: 24px 12px;
+		border-top: 1px solid var(--black200);
+		> div{
+			max-height: 200px;
+		}
+	}
+	.sh12-join-agree-toggle{
+		transform: translateY(-50%) rotate(180deg);
+	}
+}
+
+// 회원가입 완료
+.sh12-join-complete{
+	font-weight: 500;
+	text-align: center;
+	> p{
+		margin-top: 12px;
+	}
+}
+
+//회원탈퇴 레이어
+.xans-member-edit .layerLeave {
+	display:none;
+	h4.title{
+
+	}
+	select{
+		width: 100%;
+	}
+}
+
+// 가입정보확인 레이어
+.sh12-join .joinConfirm{
+	display: none;
+	.content{
+		height: calc(100dvh - 118px);
+		max-height: 80dvh;
+		overflow-y: auto;
+		padding: 24px;
+		> p{
+			margin-bottom: 24px;
+			@include fontConfig($fs-sub, $lh-sub){
+				color: var(--black400);
+			}
+		}
+		td{
+			border-bottom: 1px solid var(--black900);
+			line-height: 26px;
+		}
+	}
+}

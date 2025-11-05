@@ -1,0 +1,36 @@
+.xans-board-movement{
+	margin-top: 40px;
+	li{
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		&.prev.displaynone{
+			&+ .next{
+				border-top: 0;
+			}
+		}
+		a{
+			padding: 12px 0;
+		}
+		strong{
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			font-weight: 400;
+			&::after{
+				content: "";
+				@include icon(){
+					background-image: icon(arrowMove, 6B6E71);
+				}
+			}
+		}
+		&.next{
+			border-top: 1px solid var(--black100);
+			strong{
+				&::after{
+					transform: rotate(180deg);
+				}
+			}
+		}
+	}
+}

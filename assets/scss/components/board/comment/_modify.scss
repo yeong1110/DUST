@@ -1,0 +1,25 @@
+  /* 댓글 수정 */
+  .xans-board-commentform {
+    padding: 16px 8px;
+
+    p {
+			> span{
+				margin: 10px 0 0;
+			}
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: max(280px, 100%);
+    }
+
+    .view {
+			margin-top: 10px;
+    }
+
+    .replyArea {
+      .xans-board-commentform {
+        margin: 10px 20px 60px 0;
+      }
+    }
+  }

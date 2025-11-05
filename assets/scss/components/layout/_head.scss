@@ -1,0 +1,493 @@
+// open일때 스크롤 안내려가는 코드
+body:has(.sh12-head.open) {
+  overflow: hidden;
+  touch-action: none;
+}
+
+// 헤더 위치
+///full은 text-banner가 없는 레이아웃
+.sh12-main {
+  .sh12-head {
+    --color: var(--black0);
+  }
+}
+.sh12-full {
+}
+
+// 메인 레이아웃 헤더
+.sh12-main {
+  position: relative;
+  &.scroll {
+    .sh12-head {
+      position: fixed;
+    }
+  }
+  &.scrollMain {
+    .sh12-head {
+      // background: var(--bg);
+    }
+  }
+}
+
+.sh12-main .sh12-head {
+  background: transparent;
+  border: none;
+  &::after {
+    backdrop-filter: none;
+  }
+
+  .menu {
+    @include icon() {
+      background-image: icon(menu, ffffff);
+      width: 24px;
+      height: 24px;
+    }
+  }
+}
+
+#sh12.scroll {
+  .sh12-head {
+    top: 0;
+  }
+}
+
+// pc
+.sh12-head {
+  --color: var(--black900);
+  --bg: rgba(255, 255, 255, 0.84);
+  --transition: 0.5s ease;
+  --bg-blur: blur(10px);
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 21px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 20px;
+  z-index: 10;
+  background: var(--bg);
+  @include transition(background, var(--transition));
+
+  // close layer
+  .sh12-layer-full {
+    top: 0;
+    visibility: hidden;
+    position: absolute;
+  }
+
+  // pc 반응형 제어
+  .pc-none {
+    display: none;
+  }
+
+  // 백그라운드 블러 제어
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    background: transparent;
+    @include transition(background, 0.38s linear);
+    backdrop-filter: var(--bg-blur);
+  }
+  &.open {
+    --color: var(--black900);
+    background: transparent;
+  }
+
+  &.open,
+  &.searchOpen {
+    .sh12-layer-full {
+      visibility: visible;
+    }
+  }
+
+  &-menu a,
+  &-menu button,
+  &-menu h2,
+  .sh12-head-util > li,
+  .sh12-head-util > li > a,
+  .sh12-head-util > li > button {
+    color: var(--color);
+    @include fontConfig(1rem, 19px);
+  }
+
+  //left fix
+  &-fix {
+    @include devicePC() {
+      position: fixed;
+      top: 100px;
+      left: 90px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+  }
+
+  // 메뉴 아이콘
+  .menu {
+    @include icon() {
+      background-image: icon(menu, 0f0f0f);
+      width: 24px;
+      height: 24px;
+    }
+  }
+  .close {
+    @include icon() {
+      background-image: icon(close, 0f0f0f);
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  // 메뉴 pc
+  &-menu {
+    &-content {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    &-inner {
+      > nav,
+      > ul {
+        opacity: 0;
+        visibility: hidden;
+        height: 0;
+        overflow: hidden;
+        transition: opacity var(--transition);
+        color: var(--black0);
+        font-weight: 300;
+        @include fontConfig(15px, 18px);
+      }
+      > ul {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      &.active {
+        > ul,
+        > nav {
+          display: inline-flex;
+          max-height: 236px;
+          overflow-y: auto;
+        }
+        .sh12-head-menu-title {
+          margin-bottom: 16px;
+        }
+      }
+    }
+    &-title {
+      cursor: pointer;
+      @include fontConfig($fs-main, $lh-main) {
+        font-weight: 400;
+      }
+    }
+    &-sub {
+      margin-top: 24px;
+      gap: 8px;
+      a {
+        @include fontConfig($fs-main, $lh-main) {
+        }
+      }
+    }
+  }
+
+  &-util {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    font-weight: 400;
+    > li {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      > a {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+      }
+    }
+    @include deviceMedium() {
+      gap: 12px;
+      > li {
+        font-size: 0;
+        text-indent: -9999px;
+        gap: 0;
+        > a {
+          gap: 0;
+        }
+      }
+    }
+  }
+
+  &-box {
+    opacity: 0;
+    visibility: hidden;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+    overflow-y: auto;
+    background: var(--bg);
+    @include transition(all, var(--transition));
+    z-index: 500;
+  }
+}
+
+// 검색창
+.sh12-head-search {
+  --color: --black900;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  backdrop-filter: var(--bg-blur);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition);
+  &-cont {
+    margin-top: 180px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 60px;
+  }
+  &-btn {
+    font-size: 0;
+    margin-left: -24px;
+    .search {
+      @include icon() {
+        background-image: icon(search, 5D5D5D);
+        width: 24px;
+        height: 24px;
+      }
+    }
+  }
+  &-inner {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    .ePlaceholder {
+      color: var(--black900);
+      font-weight: 500;
+    }
+    input[name="keyword"] {
+      width: min(600px, 80vw);
+      padding: 12px 0;
+      height: 40px;
+      background: transparent;
+      @include fontConfig($fs-main, $lh-main);
+    }
+  }
+  &-toggle {
+    cursor: pointer;
+  }
+}
+
+// 검색창 열렸을때 헤더 스타일 제어
+.sh12-head.searchOpen {
+  .sh12-head-search {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+// 오픈시 스타일
+.sh12-head {
+  &.open {
+    padding-left: 26px;
+    .sh12-head {
+      &-menu-box {
+        visibility: visible;
+        opacity: 1;
+        transform: translateX(0px);
+      }
+    }
+  }
+}
+
+//메뉴 오픈시 스타일
+.sh12-head-menu-inner.active {
+  > nav,
+  > ul {
+    opacity: 1;
+    visibility: visible;
+    height: auto;
+  }
+}
+
+// 모바일
+.sh12-head {
+  @include deviceMedium() {
+    --bg: rgba(255, 255, 255, 0.84);
+    padding: 16px;
+    border-bottom: 1px solid var(--black100);
+    // 반응형 코드
+    .mob-none {
+      display: none;
+    }
+    .pc-none {
+      display: flex;
+    }
+
+    &::after {
+      content: none;
+    }
+
+    &-menu {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      visibility: hidden;
+      &-box {
+        transform: translateX(-100%);
+        opacity: 0;
+        visibility: hidden;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        min-height: 100vh;
+        padding-top: 40px;
+        overflow-y: auto;
+        background: var(--bg);
+        backdrop-filter: var(--bg-blur);
+        @include transition(all, var(--transition));
+        z-index: 100;
+      }
+      &-content {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding: 24px 28px;
+        padding-top: 0;
+        overflow-y: auto;
+      }
+      &-inner {
+        position: relative;
+        margin-right: min(103px, 20%);
+        > ul,
+        > nav {
+          position: relative;
+          top: 0;
+          gap: 10px;
+          display: none;
+        }
+        &:has(ul, nav) {
+          .more {
+            @include morePlus;
+          }
+        }
+        &:not(:has(ul, nav)) {
+          .more {
+            display: none;
+          }
+        }
+        &.active {
+          > ul,
+          > nav {
+            display: inline-flex;
+          }
+          .sh12-head-menu-title {
+            margin-bottom: 16px;
+          }
+          &:has(ul, nav) .more::after {
+            transform: translate(-50%, -50%) rotate(90deg);
+          }
+        }
+      }
+      &-title {
+        width: fit-content;
+        font-weight: 500;
+        line-height: 24px;
+      }
+      &-logo a {
+        @include fontConfig(1.8rem, 31px);
+      }
+    }
+
+    &-toggle-wrap {
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    &-menu-top {
+      position: relative;
+      display: flex;
+      margin-top: 16px;
+      padding-bottom: 24px;
+      margin-bottom: 8px;
+      gap: 16px;
+      font-weight: 500;
+      &::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: -28px;
+        width: calc(100% + 56px);
+        height: 1px;
+        background-color: var(--black300);
+      }
+    }
+
+    &-cart {
+      position: relative;
+    }
+
+    &-count {
+      position: absolute;
+      top: 2px;
+      width: 24px;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-indent: 0;
+      font-size: 7px;
+    }
+  }
+}
+
+// 아이콘 색 설정
+.sh12-icon {
+  &-search {
+    @include icon() {
+      background-image: icon(search, 0f0f0f);
+      width: 24px;
+      height: 24px;
+    }
+  }
+  &-cart {
+    @include icon() {
+      background-image: icon(cart, 0f0f0f);
+      width: 24px;
+      height: 24px;
+    }
+  }
+}
+
+//메인화면 아이콘 색 설정
+.sh12-main {
+  .sh12-icon {
+    &-search {
+      background-image: icon(search, ffffff);
+    }
+    &-cart {
+      background-image: icon(cart, ffffff);
+    }
+  }
+}

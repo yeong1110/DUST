@@ -1,0 +1,219 @@
+.xans-board {
+}
+
+// 분류선택
+.xans-myshop-boardlisthead,
+.boardSort {
+  > p {
+    margin-bottom: 16px;
+  }
+}
+
+// 검색 스타일
+.xans-board-search,
+.xans-myshop-boardlistsearch {
+  p {
+    width: min(500px, 100%);
+    margin: 24px auto 0;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    @include deviceSmall() {
+      flex-wrap: wrap;
+    }
+    > select {
+      flex: 1 0 93px;
+      min-width: 93px;
+      @include deviceSmall() {
+        flex: 1;
+      }
+    }
+    input {
+      @include deviceSmall() {
+        flex-basis: calc(100% - (var(--btn-s) + 8px));
+      }
+    }
+    button,
+    a {
+      flex-shrink: 0;
+    }
+  }
+}
+// 관리자 설정 스타일
+
+.sh12-board-config {
+  &:first-child {
+    margin-top: 40px;
+  }
+  &:nth-child(2) {
+    margin-top: 16px;
+  }
+  p {
+    width: min(500px, 100%);
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    span {
+      display: flex;
+      gap: 8px;
+      @include deviceSmall() {
+        flex: 100%;
+      }
+    }
+    a,
+    button {
+      @include deviceSmall() {
+        flex: 1;
+      }
+    }
+  }
+}
+
+// write, modify
+.xans-board-write {
+  border-top: 1px solid var(--black900);
+}
+
+.xans-board-title {
+  margin-bottom: 16px;
+  @include fontConfig($fs-main, $lh-main) {
+    font-weight: 500;
+    color: var(--black900);
+    text-align: center;
+  }
+  &-8 {
+    @extend .xans-board-title;
+    margin-bottom: 40px;
+    @include deviceSmall() {
+      margin-bottom: 24px;
+    }
+  }
+  @include deviceSmall() {
+    font-weight: 500;
+  }
+}
+
+// 이메일 스타일
+.sh12-email {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  select {
+    flex: 1;
+  }
+  @include deviceSmall() {
+    flex-wrap: wrap;
+    input {
+      flex: 45%;
+    }
+    select {
+      flex: 0 1 100%;
+    }
+  }
+  &-consult {
+    display: none;
+  }
+}
+
+.xans-board-writepackage-9 {
+  .sh12-email-consult {
+    display: flex !important;
+    &-re {
+      display: block !important;
+    }
+  }
+}
+
+// 개인정보 수집 및 이용동의
+#privacy_agreement {
+  width: 100% !important;
+  border: 1px solid var(--black100) !important;
+  font-family: inherit !important;
+}
+
+// 첨부파일 수정시 스타일
+.sh12-board-file {
+  input[type="file"] {
+    display: flex;
+    margin-bottom: 4px;
+  }
+}
+
+// 비밀글보기 아이콘
+.sh12-lock {
+  margin: 0 auto;
+  @include icon() {
+    background-image: icon(lock, 1B1D1F);
+  }
+}
+
+.sh12-secret {
+  .titleArea {
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+//읽기
+.xans-board-read {
+  // 비회원 체크
+  .sh12-- {
+    display: none;
+  }
+  .sh12-board-btn {
+    margin-top: 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--black100);
+    &-nomem {
+      @extend .sh12-board-btn;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+}
+
+// 일괄답변
+.xans-board-replylist {
+  li {
+    a {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+  }
+}
+
+.sh12-consult {
+  // 1:1 문의 미답변 커스텀
+  &-noreply {
+    margin-top: 40px;
+    padding: 16px;
+    border: 1px solid var(--black900);
+    @include fontConfig(14px, 20px);
+  }
+  //1:1 문의 답변 커스텀
+  &-reply {
+    margin-top: 40px;
+    border-top: 1px solid var(--black900);
+  }
+}
+
+// re 아이콘 커스텀
+img[alt="답변"] {
+  content: url("/assets/images/board/re.svg");
+}
+
+// new 아이콘 커스텀
+img[alt="NEW"] {
+  content: url("/assets/images/board/new.svg");
+}
+
+//파일첨부 아이콘 커스텀
+img[src="http://img.echosting.cafe24.com/design/skin/admin/ko_KR/ico_attach2.gif"]
+{
+  content: url("/assets/images/board/file.svg");
+}

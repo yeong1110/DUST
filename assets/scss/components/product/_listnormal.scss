@@ -1,0 +1,48 @@
+.xans-product-normalmenu {
+  margin: 0;
+
+  .title {
+    margin: 0 0 17px;
+
+    h3 {
+      @include fontConfig($fs-title, $lh-title) {
+        font-weight: 500;
+        color: var(--black900);
+      }
+      text-align: center;
+    }
+  }
+
+  .function {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 16px;
+    //// 상품비교
+    .btnCompare {
+      display: inline-block;
+      padding: 0 12px;
+      border-left: 1px solid #d7d5d5;
+    }
+  }
+
+  .prdCount {
+    padding: 0 0 0 8px;
+  }
+
+  fieldset {
+    margin: -1px 0 0;
+    padding: 7px 12px;
+    text-align: right;
+
+    select {
+      height: 24px;
+    }
+  }
+
+  // .xans-product-orderby {
+  //   border: none;
+  //   min-width: 62px;
+  //   height: 36px;
+  // }
+}

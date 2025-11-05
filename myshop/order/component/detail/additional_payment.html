@@ -1,0 +1,182 @@
+<div class="orderArea" module="Myshop_OrderHistoryDetailPaymentAdd">
+  <div class="title sh12-toggle">
+    <h3>추가결제</h3>
+  </div>
+  <div class="ec-base-table total">
+    <table>
+      <caption>
+        추가결제
+      </caption>
+      <thead>
+        <tr class="ec-payment-add-header">
+          <th scope="col">구분</th>
+          <th scope="col">상품정보</th>
+          <th scope="col">수량</th>
+          <th scope="col">상품구매금액</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="{$cancel_product_class} {$cancel_product_display|display}">
+          <th scope="row">{$sType}</th>
+          <td class="productList" colspan="3">
+            <ul module="Myshop_cancelProduct">
+              <li>
+                <div class="product">
+                  <strong>{$product_name}</strong>
+                  <span class="option">{$option_str}</span>
+                  <ul class="option" module="Myshop_optionSet">
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                  </ul>
+                </div>
+                <p class="quantity">{$quantity}</p>
+                <p class="price"><strong>{$product_price}</strong></p>
+              </li>
+              <li>
+                <div class="product">
+                  <strong>{$product_name}</strong>
+                  <span class="option">{$option_str}</span>
+                  <ul class="option" module="Myshop_optionSet">
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                  </ul>
+                </div>
+                <p class="quantity">{$quantity}</p>
+                <p class="price"><strong>{$product_price}</strong></p>
+              </li>
+            </ul>
+          </td>
+        </tr>
+        <tr
+          class="{$return_shipfee_title_class} {$return_shipfee_title_display|display}"
+        >
+          <th scope="row">{$shipfee_title_label}</th>
+          <td colspan="3">{$shipfee_title}</td>
+        </tr>
+        <tr>
+          <th scope="row">결제금액</th>
+          <td colspan="3" class="total">
+            <strong class="txtEm"
+              >{$total_payment_price_front_head}{$total_payment_price_front}{$total_payment_price_front_tail}
+              <span class="{$total_payment_price_ref_display|display}"
+                >{$total_payment_price_back_head}{$total_payment_price_back}{$total_payment_price_back_tail}</span
+              ></strong
+            >
+          </td>
+        </tr>
+        <tr class="{$tax_display|display}">
+          <th scope="row">{$tax_name}</th>
+          <td colspan="3">
+            <strong
+              >{$tax_amount_front_head}{$tax_amount_front}{$tax_amount_front_tail}</strong
+            >
+          </td>
+        </tr>
+        <tr class="{$payer_name_area_display|display}">
+          <th scope="row">결제(입금)자</th>
+          <td colspan="3">{$payer_name}</td>
+        </tr>
+        <tr>
+          <th scope="row">결제수단</th>
+          <td colspan="3">
+            {$paymethod} {$paymethod_detail}<span
+              class="{$paid_display|display}"
+              >(결제완료)</span
+            ><span class="{$unpaid_display|display}"
+              >(<span class="txtWarn">결제취소</span>)</span
+            >
+            <ul class="{$payment_date_area_display|display}">
+              <li class="{$pay_date_display|display}">
+                결제일자 : {$pay_date}
+              </li>
+              <li class="{$canel_date_display|display}">
+                취소일자 : <span class="txtWarn">{$canel_date}</span>
+              </li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+      <tbody>
+        <tr class="{$cancel_product_class} {$cancel_product_display|display}">
+          <th scope="row">{$sType}</th>
+          <td class="productList" colspan="3">
+            <ul module="Myshop_cancelProduct">
+              <li>
+                <div class="product">
+                  <strong>{$product_name}</strong>
+                  <span class="option">{$option_str}</span>
+                  <ul class="option" module="Myshop_optionSet">
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                  </ul>
+                </div>
+                <p class="quantity">{$quantity}</p>
+                <p class="price"><strong>{$product_price}</strong></p>
+              </li>
+              <li>
+                <div class="product">
+                  <strong>{$product_name}</strong>
+                  <span class="option">{$option_str}</span>
+                  <ul class="option" module="Myshop_optionSet">
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                  </ul>
+                </div>
+                <p class="quantity">{$quantity}</p>
+                <p class="price"><strong>{$product_price}</strong></p>
+              </li>
+            </ul>
+          </td>
+        </tr>
+        <tr
+          class="{$return_shipfee_title_class} {$return_shipfee_title_display|display}"
+        >
+          <th scope="row">{$shipfee_title_label}</th>
+          <td colspan="3">{$shipfee_title}</td>
+        </tr>
+        <tr>
+          <th scope="row">결제금액</th>
+          <td colspan="3" class="total">
+            <strong class="txtEm"
+              >{$total_payment_price_front_head}{$total_payment_price_front}{$total_payment_price_front_tail}
+              <span class="{$total_payment_price_ref_display|display}"
+                >{$total_payment_price_back_head}{$total_payment_price_back}{$total_payment_price_back_tail}</span
+              ></strong
+            >
+          </td>
+        </tr>
+        <tr class="{$tax_display|display}">
+          <th scope="row">{$tax_name}</th>
+          <td colspan="3">
+            <strong
+              >{$tax_amount_front_head}{$tax_amount_front}{$tax_amount_front_tail}</strong
+            >
+          </td>
+        </tr>
+        <tr class="{$payer_name_area_display|display}">
+          <th scope="row">결제(입금)자</th>
+          <td colspan="3">{$payer_name}</td>
+        </tr>
+        <tr>
+          <th scope="row">결제수단</th>
+          <td colspan="3">
+            {$paymethod} {$paymethod_detail}<span
+              class="{$paid_display|display}"
+              >(결제완료)</span
+            ><span class="{$unpaid_display|display}"
+              >(<span class="txtWarn">결제취소</span>)</span
+            >
+            <ul class="{$payment_date_area_display|display}">
+              <li class="{$pay_date_display|display}">
+                결제일자 : {$pay_date}
+              </li>
+              <li class="{$canel_date_display|display}">
+                취소일자 : <span class="txtWarn">{$canel_date}</span>
+              </li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,228 @@
+@mixin input() {
+  display: block;
+  width: 100%;
+  height: 26px;
+  color: var(--black800);
+  padding: 0;
+  font-size: $fs-sub;
+  border: 0;
+  border-bottom: 1px solid var(--black700);
+  background: var(--black0);
+  &:focus {
+    // border: 2px solid $main-accent-color;
+  }
+  &::placeholder {
+    color: var(--black500);
+  }
+  &:read-only,
+  &:disabled {
+    cursor: default;
+  }
+  @content;
+}
+@mixin checkBox() {
+  width: 1rem;
+  height: 1rem;
+  vertical-align: middle;
+  @include icon() {
+    background-image: icon(checkBox, cdcdcd);
+  }
+  &:checked {
+    @include icon() {
+      background-image: icon(checkBox, 222);
+    }
+  }
+}
+@mixin radio() {
+  width: 1rem;
+  height: 1rem;
+  vertical-align: middle;
+  border-radius: 50%;
+  @include icon() {
+    background-image: icon(radio, cdcdcd);
+  }
+  &:checked {
+    @include icon() {
+      background-image: icon(radio, 222);
+    }
+  }
+}
+input,
+textarea,
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  font-family: "Pretendard", sans-serif;
+  outline: none;
+  border-radius: 0;
+  -webkit-border-radius: 0;
+}
+
+input:is([type="text"], [type="password"], [type="email"]) {
+  @include input;
+}
+.textarea-box {
+  padding: 12px 11px;
+  height: 80px;
+  background: var(--black0);
+  border: 1px solid var(--black900);
+  border-radius: 0;
+  // &:focus-within{
+  // 	border: 1px solid var(--black300);
+  // }
+}
+textarea {
+  width: 100%;
+  min-height: 60px;
+  line-height: 1.3;
+  background: var(--black0);
+  color: var(--black800);
+  border: transparent;
+  resize: none;
+  overflow-y: auto;
+}
+
+// 인풋 라벨 세로 구조
+.input {
+  &-wrap {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 24px;
+  }
+  &-label {
+    display: block;
+    margin-bottom: 6px;
+    @include fontConfig($fs-sub, $lh-sub) {
+      color: var(--black900);
+      font-weight: 400;
+    }
+  }
+}
+
+// 인풋 텍스트 2개구조
+.input-double-wrap {
+}
+// 인풋 width 일정한 구조
+.input-flex-wrap {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  > input,
+  select {
+    flex: 1;
+  }
+  > a,
+  button {
+    flex: 0 1 85px;
+  }
+}
+
+//인풋 어드레스 구조
+.sh12-addr {
+  .ec-address {
+    display: flex;
+    flex-direction: column;
+    &-zipcode {
+      display: grid;
+      align-items: flex-end;
+      grid-template-columns: minmax(100px, 1fr) 85px;
+      gap: 0 0.5rem;
+    }
+    input {
+      height: 48px;
+    }
+  }
+
+  br {
+    display: none;
+  }
+
+  button {
+    width: 100%;
+    height: 38px;
+    background-color: var(--black900);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    @include fontConfig($fs-main, $lh-main);
+    font-family: inherit;
+  }
+}
+
+// checkbox
+
+input[type="checkbox"] {
+  @include checkBox;
+}
+
+input[type="radio"] {
+  @include radio;
+}
+input[type="radio"] input[type="radio"] + label,
+input[type="checkbox"] + label {
+  margin: 0 4px;
+}
+
+input[type="file"]::file-selector-button {
+  appearance: none;
+  width: 68px;
+  height: 28px;
+  background: var(--black0);
+  border: 1px solid var(--black900);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input:-ms-input-placeholder,
+textarea:-ms-input-placeholder,
+input::-webkit-input-placeholder,
+textarea::-webkit-input-placeholder,
+input::-moz-placeholder,
+textarea::-moz-placeholder {
+  color: var(--balck200);
+}
+input::-moz-placeholder,
+textarea::-moz-placeholder {
+  opacity: 1;
+}
+
+// label
+.ePlaceholder {
+  display: block;
+  color: var(--black300);
+}
+
+.gLabel {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 18px;
+}
+
+.fList.typeVer {
+  .gLabel {
+    flex-direction: column;
+  }
+}
+
+.fWidthFull {
+  input[type="text"] {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+  }
+  textarea {
+  }
+  select {
+    width: 100%;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+  }
+}
+
+.ec-base-radio.typeDelivery .ec-base-label {
+  display: block;
+}

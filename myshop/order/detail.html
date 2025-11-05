@@ -1,0 +1,193 @@
+<!--@layout(/layout/basic/layout.html)-->
+
+<div class="titleArea">
+  <h2>주문상세조회</h2>
+</div>
+
+<div module="MyShop_OrderHistoryDetail" unroll="1">
+  <!--
+        $print_spec_url = /myshop/order/print/spec.html
+        $print_pg_card_url = /myshop/order/print/pg.html
+        $print_tax_url = /myshop/order/print/tax.html
+        $issue_tax_url = /myshop/order/issue/tax.html
+        $issue_cash_url = /myshop/order/issue/cash.html
+        $select_gift_url = /order/gift_select.html
+    -->
+
+  <!-- 주문상품정보 -->
+  <!--@import(./component/detail/order_items.html)-->
+
+  <!-- 주문정보 -->
+  <!--@import(./component/detail/order_summary.html)-->
+
+  <!-- 최초결제정보 -->
+  <!--@import(./component/detail/initial_payment_info.html)-->
+
+  <!-- 렌탈정보 -->
+  <!--@import(./component/detail/rental_details.html)-->
+
+  <!-- 사은품 -->
+  <!--@import(./component/detail/gift_items.html)-->
+
+  <!-- 최종결제정보 -->
+  <!--@import(./component/detail/final_payment_info.html)-->
+
+  <!-- 교환반품신청정보 -->
+  <!--@import(./component/detail/exchange_return_request.html)-->
+
+  <!-- 환불정보 -->
+  <!--@import(./component/detail/refund_details.html)-->
+
+  <!-- 추가결제 -->
+  <!--@import(./component/detail/additional_payment.html)-->
+
+  <!-- 배송지정보 -->
+  <!--@import(./component/detail/shipping_info.html)-->
+
+  <!-- 추가정보 -->
+  <!--@import(./component/detail/additional_info.html)-->
+
+  <!-- 수거신청정보 -->
+  <!--@import(./component/detail/pickup_request.html)-->
+
+  <!-- 고객알림 -->
+  <!--@import(./component/detail/customer_notifications.html)-->
+
+  <div class="detail-btn">
+    <div class="ec-base-button">
+      <a
+        href="#none"
+        onclick="{$action_issue_cash}"
+        class="btnNormal sizeXS {$issue_cash_display|display}"
+        >현금영수증 신청</a
+      >
+      <a
+        href="#none"
+        onclick="{$action_print_pg_cash}"
+        class="btnNormal sizeXS {$print_pg_cash_display|display}"
+        >현금영수증전표 인쇄</a
+      >
+      <a
+        href="#none"
+        onclick="{$action_issue_tax}"
+        class="btnNormal sizeXS {$issue_tax_display|display}"
+        >세금계산서 신청</a
+      >
+      <a
+        href="#none"
+        onclick="{$action_print_tax}"
+        class="btnNormal sizeXS {$print_tax_display|display}"
+        >세금계산서 인쇄</a
+      >
+      <a
+        href="#none"
+        onclick="{$action_print_spec}"
+        class="btnNormal sizeXS {$print_spec_display|display}"
+        >거래명세서 인쇄</a
+      >
+      <a
+        href="#none"
+        onclick="{$action_print_pg_card}"
+        class="btnNormal sizeXS {$print_pg_card_display|display}"
+        >매출전표 인쇄</a
+      >
+      <a
+        href="#none"
+        onclick="{$action_print_store}"
+        class="btnNormal sizeXS {$delivery.print_store_display|display}"
+        >수령지정보 인쇄</a
+      >
+      <a
+        href="#none"
+        onclick="{$action_select_gift}"
+        class="btnNormal sizeXS {$select_gift_display|display}"
+        >사은품 선택</a
+      >
+      <a
+        href="#none"
+        id="{$delivery.action_receiver_update_button_id}"
+        data-subscription_invoice_no="{$order.subscription_invoice_no}"
+        data-url="{$delivery.action_receiver_update_button_url}"
+        onclick="{$delivery.action_receiver_update_button_new}"
+        class="btnEm sizeXS {$delivery.receiver_update_button_display|display}"
+        >배송지 변경</a
+      >
+    </div>
+  </div>
+
+  <div class="sh12-board-list-btn sh12-order-detail-btn">
+    <a href="/myshop/order/list.html{$param_list}" class="btnSubmitFix sizeL"
+      >주문목록</a
+    >
+  </div>
+
+  <!-- 총주문금액상세내역 레이어 -->
+
+  <!-- 추가금액할인레이어 -->
+
+  <!-- 이용안내 -->
+  <div class="ec-base-help">
+    <h3>이용안내</h3>
+    <div class="inner">
+      <h4>신용카드매출전표 발행 안내</h4>
+      <p>신용카드 결제는 사용하는 PG사 명의로 발행됩니다.</p>
+      <h4>세금계산서 발행 안내</h4>
+      <ol>
+        <li class="item1">
+          부가가치세법 제 54조에 의거하여 세금계산서는 배송완료일로부터 다음달
+          10일까지만 요청하실 수 있습니다.
+        </li>
+        <li class="item2">세금계산서는 사업자만 신청하실 수 있습니다.</li>
+        <li class="item3">
+          배송이 완료된 주문에 한하여 세금계산서 발행신청이 가능합니다.
+        </li>
+        <li class="item4">
+          [세금계산서 신청]버튼을 눌러 세금계산서 신청양식을 작성한 후 팩스로
+          사업자등록증사본을 보내셔야 세금계산서 발생이 가능합니다.
+        </li>
+        <li class="item5">
+          [세금계산서 인쇄]버튼을 누르면 발행된 세금계산서를 인쇄하실 수
+          있습니다.
+        </li>
+        <li class="item6">
+          세금계산서는 실결제금액에 대해서만 발행됩니다.({$mileage_name}과
+          할인금액은 세금계산서 금액에서 제외됨)
+        </li>
+      </ol>
+      <h4>부가가치세법 변경에 따른 신용카드매출전표 및 세금계산서 변경 안내</h4>
+      <ol>
+        <li class="item1">
+          변경된 부가가치세법에 의거, 2004.7.1 이후 신용카드로 결제하신 주문에
+          대해서는 세금계산서 발행이 불가하며<br />신용카드매출전표로 부가가치세
+          신고를 하셔야 합니다.(부가가치세법 시행령 57조)
+        </li>
+        <li class="item2">
+          상기 부가가치세법 변경내용에 따라 신용카드 이외의 결제건에 대해서만
+          세금계산서 발행이 가능함을 양지하여 주시기 바랍니다.
+        </li>
+      </ol>
+      <h4>현금영수증 이용안내</h4>
+      <ol>
+        <li class="item1">
+          현금영수증은 1원 이상의 현금성거래(무통장입금, 실시간계좌이체,
+          에스크로, {$deposit_name})에 대해 발행이 됩니다.
+        </li>
+        <li class="item2">
+          현금영수증 발행 금액에는 배송비는 포함되고, {$mileage_name}사용액은
+          포함되지 않습니다.
+        </li>
+        <li class="item3">
+          발행신청 기간제한 현금영수증은 입금확인일로 부터 48시간안에 발행을
+          해야 합니다.
+        </li>
+        <li class="item4">
+          현금영수증 발행 취소의 경우는 시간 제한이 없습니다. (국세청의 정책에
+          따라 변경 될 수 있습니다.)
+        </li>
+        <li class="item5">
+          현금영수증이나 세금계산서 중 하나만 발행 가능 합니다.
+        </li>
+      </ol>
+    </div>
+  </div>
+</div>

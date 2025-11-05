@@ -1,0 +1,67 @@
+<div class="{$display_certification_form|display}">
+  <div class="sh12-title-flex">
+    <h3>회원인증</h3>
+  </div>
+  <div class="sh12-table">
+    <table>
+      <caption>
+        회원인증
+      </caption>
+      <tbody>
+        <tr class="{$display_member_type|display}">
+          <th scope="row">회원구분</th>
+          <td>{$member_type}</td>
+        </tr>
+        <tr>
+          <th scope="row">인증여부</th>
+          <td>
+            <strong class="txtEm" id="MauthText">미인증</strong>
+            <ul class="sh12-info-text">
+              {$certification_info}
+            </ul>
+          </td>
+        </tr>
+        <tr class="{$display_certification_method|display}">
+          <th scope="row">회원인증</th>
+          <td>
+            {$form.personal_type}
+            <div class="certifForm" id="ipinWrap">
+              <a
+                href="#none"
+                class="btnNormal sizeM"
+                onclick="{$action_ipin_open}"
+              >
+                아이핀인증</a
+              >
+              <p class="sh12-info-text">
+                아이핀이란, 회원님의 개인정보 보호를 위해 웹사이트에
+                주민등록번호를 제공하지 않고 본인임을 확인하는 인터넷상의
+                개인식별번호 서비스입니다.<br />아이핀을 통한 가입을 원하시면
+                아이핀 인증 버튼을 눌러 진행해 주십시오.
+              </p>
+            </div>
+            <div class="certifForm" id="mobileWrap">
+              <a
+                href="#none"
+                class="btnNormal sizeM"
+                onclick="{$action_mobile_open}"
+              >
+                휴대폰인증</a
+              >
+              <p class="sh12-info-text">
+                본인 명의의 휴대폰으로 본인인증을 진행합니다.
+              </p>
+            </div>
+            <div class="certifForm" id="emailWrap">
+              <p class="sh12-info-text">
+                기본정보 &gt; 이메일 항목에 입력하신 정보로 본인인증을
+                진행합니다.<br />정보수정 후에 입력하신 이메일 주소로 인증
+                메일이 발송되오니, 확인해 주시기 바랍니다.
+              </p>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

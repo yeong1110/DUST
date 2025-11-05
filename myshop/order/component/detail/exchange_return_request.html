@@ -1,0 +1,220 @@
+<div class="orderArea {$cs_info_display|display}">
+  <div class="title sh12-toggle">
+    <h3>취소/교환/반품 신청 정보</h3>
+  </div>
+  <div class="ec-base-table" module="Myshop_OrderHistoryDetailCsInfo">
+    <table>
+      <caption>
+        취소/교환/반품 신청 정보
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">구분</th>
+          <th scope="col">상품정보</th>
+          <th scope="col">수량</th>
+          <th scope="col">상품구매금액</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">{$cancel_action_type}</th>
+          <td class="productList" colspan="3">
+            <ul module="Myshop_cancelProduct">
+              <li>
+                <div class="product">
+                  <strong>{$product_name}</strong>
+                  <span class="option">{$option_str}</span>
+                  <ul class="option" module="Myshop_optionSet">
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                  </ul>
+                </div>
+                <p class="quantity">{$quantity}</p>
+                <p class="price"><strong>{$product_price}</strong></p>
+              </li>
+              <li>
+                <div class="product">
+                  <strong>{$product_name}</strong>
+                  <span class="option">{$option_str}</span>
+                  <ul class="option" module="Myshop_optionSet">
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                  </ul>
+                </div>
+                <p class="quantity">{$quantity}</p>
+                <p class="price"><strong>{$product_price}</strong></p>
+              </li>
+            </ul>
+          </td>
+        </tr>
+        <tr class="{$exchange_action_display|display}">
+          <th scope="row">{$exchange_action_type}</th>
+          <td class="productList" colspan="3">
+            <ul module="Myshop_exchangeProduct">
+              <li>
+                <div class="product">
+                  <strong>{$product_name}</strong>
+                  <span class="option">{$option_str}</span>
+                  <ul class="option" module="Myshop_optionSet">
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                  </ul>
+                </div>
+                <p class="quantity">{$quantity}</p>
+                <p class="price"><strong>{$product_price}</strong></p>
+              </li>
+              <li>
+                <div class="product">
+                  <strong>{$product_name}</strong>
+                  <span class="option">{$option_str}</span>
+                  <ul class="option" module="Myshop_optionSet">
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                  </ul>
+                </div>
+                <p class="quantity">{$quantity}</p>
+                <p class="price"><strong>{$product_price}</strong></p>
+              </li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">신청일</th>
+          <td colspan="3">{$request_date}</td>
+        </tr>
+        <!-- 취소/교환/반품신청 추가정보 -->
+        <tr module="Myshop_Csaddinfo">
+          <th scope="row">{$cs_add_info_title}</th>
+          <td colspan="3">{$cs_add_info_value}</td>
+        </tr>
+        <tr class="{$cs_shipfee_display|display}">
+          <th scope="row">{$cs_shipfee_label}</th>
+          <td colspan="3">
+            {$cs_shipfee_paid_by} / {$cs_shipfee} / {$cs_shipfee_paymethod}
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">환불예정금액</th>
+          <td colspan="3">
+            환불예정금액은 판매자가 접수처리 완료 후 확인할 수 있습니다.<span
+              class="gBlank5 {$refund_exchange_comment_display|display}"
+              >교환상품에 따라 추가결제금액이 발생할 수 있습니다.</span
+            >
+          </td>
+        </tr>
+        <tr class="{$refund_account_display|display}">
+          <th scope="row">환불계좌</th>
+          <td colspan="3">
+            [{$bank_name}] {$bank_acc_no} 예금주 : {$bank_acc_owner}
+            <a
+              href="#none"
+              onclick="{$action_bank_acc_change}"
+              class="btnNormal {$bank_acc_change_display|display}"
+              >환불계좌변경</a
+            >
+          </td>
+        </tr>
+      </tbody>
+      <tbody>
+        <tr>
+          <th scope="row">{$cancel_action_type}</th>
+          <td class="productList" colspan="3">
+            <ul module="Myshop_cancelProduct">
+              <li>
+                <div class="product">
+                  <strong>{$product_name}</strong>
+                  <span class="option">{$option_str}</span>
+                  <ul class="option" module="Myshop_optionSet">
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                  </ul>
+                </div>
+                <p class="quantity">{$quantity}</p>
+                <p class="price"><strong>{$product_price}</strong></p>
+              </li>
+              <li>
+                <div class="product">
+                  <strong>{$product_name}</strong>
+                  <span class="option">{$option_str}</span>
+                  <ul class="option" module="Myshop_optionSet">
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                  </ul>
+                </div>
+                <p class="quantity">{$quantity}</p>
+                <p class="price"><strong>{$product_price}</strong></p>
+              </li>
+            </ul>
+          </td>
+        </tr>
+        <tr class="{$exchange_action_display|display}">
+          <th scope="row">{$exchange_action_type}</th>
+          <td class="productList" colspan="3">
+            <ul module="Myshop_exchangeProduct">
+              <li>
+                <div class="product">
+                  <strong>{$product_name}</strong>
+                  <span class="option">{$option_str}</span>
+                  <ul class="option" module="Myshop_optionSet">
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                  </ul>
+                </div>
+                <p class="quantity">{$quantity}</p>
+                <p class="price"><strong>{$product_price}</strong></p>
+              </li>
+              <li>
+                <div class="product">
+                  <strong>{$product_name}</strong>
+                  <span class="option">{$option_str}</span>
+                  <ul class="option" module="Myshop_optionSet">
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                  </ul>
+                </div>
+                <p class="quantity">{$quantity}</p>
+                <p class="price"><strong>{$product_price}</strong></p>
+              </li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">신청일</th>
+          <td colspan="3">{$request_date}</td>
+        </tr>
+        <!-- 취소/교환/반품신청 추가정보 -->
+        <tr module="Myshop_Csaddinfo">
+          <th scope="row">{$cs_add_info_title}</th>
+          <td colspan="3">{$cs_add_info_value}</td>
+        </tr>
+        <tr class="{$cs_shipfee_display|display}">
+          <th scope="row">{$cs_shipfee_label}</th>
+          <td colspan="3">
+            {$cs_shipfee_paid_by} / {$cs_shipfee} / {$cs_shipfee_paymethod}
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">환불예정금액</th>
+          <td colspan="3">
+            환불예정금액은 판매자가 접수처리 완료 후 확인할 수 있습니다.<span
+              class="gBlank5 {$refund_exchange_comment_display|display}"
+              >교환상품에 따라 추가결제금액이 발생할 수 있습니다.</span
+            >
+          </td>
+        </tr>
+        <tr class="{$refund_account_display|display}">
+          <th scope="row">환불계좌</th>
+          <td colspan="3">
+            [{$bank_name}] {$bank_acc_no} 예금주 : {$bank_acc_owner}
+            <a
+              href="#none"
+              onclick="{$action_bank_acc_change}"
+              class="btnNormal {$bank_acc_change_display|display}"
+              >환불계좌변경</a
+            >
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

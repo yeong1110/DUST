@@ -1,0 +1,46 @@
+<div module="myshop_orderstate">
+
+  <div class="sh12-title-flex">
+    <h3>
+      나의 주문처리 현황</span>
+    </h3>
+    <a href="/myshop/order/list.html" class="sh12-more">더보기</a>
+  </div>
+
+  <div class="state">
+    <ul class="order">
+      <li>
+				<a href="{$shppiedBeforeUrl}" class="count">{$shppiedBeforeCount}</a>
+        <strong>입금전</strong>
+      </li>
+      <li>
+				<a href="{$shppiedStandbyUrl}" class="count">{$shppiedStandbyCount}</a>
+        <strong>배송준비</strong>
+      </li>
+      <li>
+				<a href="{$shppiedBeginUrl}" class="count">{$shppiedBeginCount}</a>
+        <strong>배송중</strong>
+      </li>
+      <li>
+				<a href="{$shppiedComplateUrl}" class="count"
+				>{$shppiedComplateCount}</a
+        >
+        <strong>배송완료</strong>
+      </li>
+    </ul>
+    <ul class="cs">
+      <li>
+        <strong>취소 </strong>
+        <a href="{$orderCancelUrl}" class="count">{$orderCancelCount}</a>
+      </li>
+      <li>
+        <strong>교환 </strong>
+        <a href="{$orderExchangeUrl}" class="count">{$orderExchangeCount}</a>
+      </li>
+      <li>
+        <strong>반품 </strong>
+        <a href="{$orderReturnUrl}" class="count">{$orderReturnCount}</a>
+      </li>
+    </ul>
+  </div>
+</div>

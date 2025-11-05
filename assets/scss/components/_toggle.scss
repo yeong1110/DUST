@@ -1,0 +1,43 @@
+.sh12-toggle-wrap{
+	border-bottom: 1px solid var(--black100);
+	&.active{
+		.cont{
+			display: block;
+		}
+		.toggle{
+			transform: rotate(180deg);
+		}
+	}
+	.cont{
+		display: none;
+	}
+}
+.sh12-toggle{
+	&.title{
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		height: 40px;
+		line-height: 40px;
+		box-sizing: border-box;
+		border-top: 1px solid var(--black100);
+
+		h3 {
+			@include fontConfig($fs-sub, $lh-sub){
+				color: var(--black900);
+				font-weight: 500;
+			}
+		}
+
+		.toggle{
+			@include transition(transform, 0.5s ease);
+			@include icon(){
+				background-image: icon(arrowDown, 959698);
+			}
+			img{
+				display: none;
+			}
+		}
+	}
+}

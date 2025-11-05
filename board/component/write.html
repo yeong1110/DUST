@@ -1,0 +1,113 @@
+<div class="sh12-table-write">
+  <!-- 제목 커스텀 -->
+  <div class="sh12-table-write-subject">
+    <div class="sh12-table-write-subject-head">제목</div>
+    <div class="sh12-table-write-subject-body">
+      <div class="{$form.board_category|display}">{$form.board_category}</div>
+      {$form.subject}
+      <div class="{$form.notice|display}-{$form.is_post|display}">
+        {$form.notice} {$form.is_post}
+      </div>
+    </div>
+  </div>
+  <!-- //제목 커스텀-->
+
+  <!-- 이메일 커스텀 -->
+  <div
+    class="sh12-table-write-subject {$config.use_write_email|display} sh12-email-consult"
+  >
+    <div class="sh12-table-write-subject-head">이메일</div>
+    <div class="sh12-table-write-subject-body">
+      <div class="sh12-email">{$form.email}</div>
+
+      <span class="gBlank5 displaynone sh12-email-consult-re"
+        >답변여부를 메일로 받으시겠습니까? {$form.cons_re}</span
+      >
+    </div>
+  </div>
+  <!-- //이메일 커스텀 -->
+  <table>
+    <caption>
+      글쓰기 폼
+    </caption>
+    <tbody>
+      <tr class="{$config.is_login|display}">
+        <th scope="row">작성자</th>
+        <td>{$form.writer}</td>
+      </tr>
+      <tr class="{$config.is_use_point|display}">
+        <th scope="row">평점</th>
+        <td>{$form.point}</td>
+      </tr>
+
+      <tr>
+        <td colspan="2" class="clear">{$form.content}</td>
+      </tr>
+
+      <tr class="ucc">
+        <th scope="row">UCC URL</th>
+        <td>{$form.ucc}</td>
+      </tr>
+    </tbody>
+
+    <tbody class="{$config.use_attach|display}">
+      <tr>
+        <th scope="row">첨부파일1</th>
+        <td>{$form.attach_file}</td>
+      </tr>
+      <tr>
+        <th scope="row">첨부파일2</th>
+        <td>{$form.attach_file}</td>
+      </tr>
+      <tr>
+        <th scope="row">첨부파일3</th>
+        <td>{$form.attach_file}</td>
+      </tr>
+      <tr>
+        <th scope="row">첨부파일4</th>
+        <td>{$form.attach_file}</td>
+      </tr>
+      <tr>
+        <th scope="row">첨부파일5</th>
+        <td>{$form.attach_file}</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr class="{$config.use_password|display}">
+        <th scope="row">비밀번호</th>
+        <td>
+          {$form.password}
+          <span class="sh12-info-text {$password_rule_help_display|display}"
+            >(영문 대소문자/숫자/특수문자 중 2가지 이상 조합, 10자~16자)</span
+          >
+        </td>
+      </tr>
+      <tr class="{$config.use_secret|display}">
+        <th scope="row">비밀글설정</th>
+        <td>{$form.secure}</td>
+      </tr>
+      <tr class="captcha {$config.use_captcha_write|display}">
+        <th scope="row">보안문자</th>
+        <td>
+          {$captcha_image} {$captcha_refresh}
+          <p class="gBlank5">
+            {$form.captcha}
+            <span class="sh12-info-text"
+              >영문, 숫자 조합을 공백없이 입력하세요(대소문자구분)</span
+            >
+          </p>
+        </td>
+      </tr>
+      <tr
+        class="agree {$config.is_login|display} {$display_privacy_agreement|display}"
+      >
+        <th scope="row">개인정보 수집 및 <br />이용 동의</th>
+        <td>
+          {$form.privacy_agreement}<br />
+          개인정보 수집 및 이용에 동의하십니까? {$form.privacy_agreement_radio}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

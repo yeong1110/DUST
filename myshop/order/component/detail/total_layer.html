@@ -1,0 +1,41 @@
+<div id="{$total.total_order_layer}" class="totalDetail ec-base-layer">
+  <div class="header">
+    <h3>총 주문금액 상세내역</h3>
+  </div>
+  <div class="content">
+    <p>
+      {$total.price_unit_head}{$total.first_order_price}{$total.price_unit_tail}
+    </p>
+    <ul class="ec-base-desc typeDot gLarge rightDD">
+      <li>
+        <strong class="term">상품금액</strong
+        ><span class="desc"
+          >{$total.price_unit_head}{$total.first_product_price_sum}{$total.price_unit_tail}</span
+        >
+      </li>
+      <li class="{$total.total_vat_price_display|display}">
+        <strong class="term">부가세</strong
+        ><span class="desc"
+          >{$total.price_unit_head}{$total.total_vat_price}{$total.price_unit_tail}</span
+        >
+      </li>
+      <li class="{$delivery.shipping_fee_display|display}">
+        <strong class="term">배송비</strong
+        ><span class="desc"
+          >{$total.price_unit_head}{$total.first_ship_fee}{$total.price_unit_tail}</span
+        >
+      </li>
+      <li class="{$delivery.shipping_info_display|display}">
+        <strong class="term">지역별 배송비</strong
+        ><span class="desc"
+          >{$total.price_unit_head}{$total.total_local_ship_fee}{$total.price_unit_tail}</span
+        >
+      </li>
+    </ul>
+  </div>
+  <a href="#none" class="close" onclick="{$total.total_order_layer_off}"
+    ><img
+      src="//img.echosting.cafe24.com/skin/base/common/btn_close.gif"
+      alt="닫기"
+  /></a>
+</div>

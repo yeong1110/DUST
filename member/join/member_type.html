@@ -1,0 +1,89 @@
+<div class="sh12-table">
+	<table>
+	<caption>회원가입</caption>
+	<tbody>
+			<tr class="{$display_member_type|display}">
+					<th>
+						<div class="sh12-title-flex">
+							<h3>회원구분</h3>
+							<p><span class="sh12-req"></span>필수항목</p>
+						</div>
+					</th>
+					<td>{$form.member_type}</td>
+			</tr>
+			<tr id="companyWrap">
+					<th class="sh12-req">사업자구분</th>
+					<td>{$form.company_type}</td>
+			</tr>
+			<tr id="authMember">
+					<th class="sh12-req displaynone">회원인증</th>
+					<td>
+							<div id="authWrap" style="display:none;">
+									<!-- 개인 회원 인증 -->
+									<div id="personAuth">
+											<div id="personalTypeWrap">{$form.personal_type}</div>
+											<div id="ipinWrap" class="sh12-top-box">
+													<a href="#none" class="btnNormal sizeM" onclick="{$action_ipin_open}">아이핀인증</a>
+													<p class="sh12-info-text">아이핀이란, 회원님의 개인정보 보호를 위해 웹사이트에 주민등록번호를 제공하지 않고 본인임을 확인하는 인터넷상의 개인식별번호 서비스입니다. <br />아이핀을 통한 가입을 원하시면 아이핀 인증 버튼을 눌러 진행해 주십시오.</p>
+											</div>
+											<div id="mobileWrap" class="sh12-top-box">
+													<a href="#none" class="btnNormal sizeM" onclick="{$action_mobile_open}">휴대폰인증</a>
+													<p class="gBlank5">본인 명의의 휴대폰으로 본인인증을 진행합니다.</p>
+											</div>
+											<div id="emailWrap" class="sh12-top-box">
+													<ul class="sh12-info-text">
+															<li>기본정보 &gt; 이메일 항목에 입력하신 정보로 본인인증을 진행합니다.</li>
+															<li>회원가입 후에 입력하신 이메일 주소로 인증 메일이 발송되오니, 확인해 주시기 바랍니다.</li>
+													</ul>
+											</div>
+									</div>
+
+									<!-- 법인 사업자 인증 -->
+									<div id="businessAuth">
+											<ul class="grid">
+													<li class="input-wrap">
+														<p class="input-label">법인명</p>
+														{$form.bname}
+													</li>
+													<li class="input-wrap">
+														<p class="input-label">법인번호</p>
+														<div class="input-flex-wrap">
+															{$form.bssn1} - {$form.bssn2} <a href="#none" class="btnEm sizeM" onclick="{$action_business_dupl}">중복확인</a>
+														</div>
+													</li>
+											</ul>
+									</div>
+
+									<!-- 외국인 회원 인증 -->
+									<div id="foreignerAuth">
+											<ul class="grid">
+													<li class="input-wrap">
+														<p class="input-label">이름(Name)</p>
+														{$form.foreigner_name}
+													</li>
+													<li>{$form.foreigner_type}</li>
+													<li class="input-wrap">
+														<p class="input-label"></p>
+														<div class="input-flex-wrap">
+															{$form.foreigner_ssn}
+															<a href="#none" class="btnEm sizeM" onclick="{$action_foreigner_check}">중복확인</a>
+														</div>
+													</li>
+											</ul>
+											<div id="foreignerPersonWrap">
+													<p class="gBlank5"><div class="content">{$desc_id_info_consent}</div></p>
+													<p class="gBlank5">{$form.f_identification_check}</p>
+											</div>
+											<div id="foreignerEmailWrap">
+													<ul class="sh12-info-text">
+															<li>기본정보 &gt; 이메일 항목에 입력하신 정보로 본인인증을 진행합니다.</li>
+															<li>회원가입 후에 입력하신 이메일 주소로 인증 메일이 발송되오니, 확인해 주시기 바랍니다.</li>
+													</ul>
+											</div>
+									</div>
+							</div>
+					</td>
+			</tr>
+	</tbody>
+	</table>
+</div>

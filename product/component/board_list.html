@@ -1,0 +1,26 @@
+<tr class="{$block_target_class}" {$block_data_attr}>
+  <td class="thumb {$img_src|display}">
+    <span
+      ><img
+        src="{$img_src}"
+        alt="이미지"
+        onerror="this.src='//img.echosting.cafe24.com/thumb/75x75.gif'"
+    /></span>
+  </td>
+  <td>
+    <div class="subject txtBreak">
+      <a href="{$link_board_detail}{$param_read}" class="mob"></a>
+      {$icon_re}{$icon_lock}
+      <a href="{$link_board_detail}{$param_read}" class="{$block_content_class}"
+        >{$subject|cut:20,...}</a
+      >
+    </div>
+    <div class="txtNum">{$member_icon} {$writer} {$write_date|date:Y-m-d}</div>
+    <div class="{$use_point_display|display}">
+      <img
+        src="//img.echosting.cafe24.com/skin/base/board/ico_point{$point_count}.gif"
+        alt="{$point_count}점"
+      />
+    </div>
+  </td>
+</tr>

@@ -1,0 +1,133 @@
+<!--@js(/assets/js/header/header.js)-->
+<header class="sh12-head">
+  <div class="sh12-layer-full"></div>
+  <div class="sh12-head-toggle sh12-tablet">
+    <button><i class="menu"></i></button>
+  </div>
+  <div class="sh12-head-fix">
+    <h1 module="Layout_LogoTop" class="sh12-head-logo">
+      <!--@import(/layout/basic/component/logo.html)-->
+    </h1>
+    <div class="sh12-head-menu">
+      <div class="sh12-head-menu-box">
+        <div class="sh12-head-menu-content">
+          <div class="sh12-head-toggle-wrap sh12-tablet">
+            <button class="sh12-head-toggle"><i class="close"></i></button>
+          </div>
+          <h2 module="Layout_LogoTop" class="sh12-head-menu-logo sh12-tablet">
+            <!-- 쇼핑몰 이름 영문으로 해야 이쁜 폰트 나와요!! -->
+            <a href="/index.html" class="Lora">{$mall_name} </a>
+          </h2>
+          <ul class="sh12-head-menu-top sh12-tablet">
+            <li module="Layout_statelogoff">
+              <a href="#" class="header-login-btn">LOGIN</a>
+            </li>
+            <li module="Layout_stateLogon">
+              <a href="{$action_logout}" class="log">LOGOUT</a>
+            </li>
+            <li>
+              <a href="/myshop/index.html">MY SHOP</a>
+            </li>
+          </ul>
+          <div class="sh12-head-menu-inner sh12-head-menu-cate">
+            <h2 class="sh12-head-menu-title sh12-head-more-toggle">
+              SHOP
+              <i class="more sh12-head-more-toggle"></i>
+            </h2>
+            <!--@import(/layout/basic/component/header/header_cate.html)-->
+          </div>
+          <div class="sh12-head-menu-inner">
+            <h2 class="sh12-head-menu-title">
+              <a href="/shopinfo/brand.html"
+                >ABOUT
+                <i class="more sh12-head-more-toggle"></i>
+              </a>
+            </h2>
+          </div>
+          <div class="sh12-head-menu-inner">
+            <h2 class="sh12-head-menu-title">
+              <a href="/board/gallery/list.html?board_no=8">
+                LOOKBOOK
+                <i class="more sh12-head-more-toggle"></i>
+              </a>
+            </h2>
+          </div>
+          <div class="sh12-head-menu-inner sh12-head-menu-board">
+            <h2 class="sh12-head-menu-title sh12-head-more-toggle">
+              COMMUNITY
+              <i class="more sh12-head-more-toggle"></i>
+            </h2>
+            <ul>
+              <li>
+                <a href="/board/free/list.html?board_no=1">NOTICE</a>
+              </li>
+              <li>
+                <a href="/board/product/list.html?board_no=4">REVIEW</a>
+              </li>
+              <li>
+                <a href="/board/product/list.html?board_no=6">Q&A</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ul class="sh12-head-util">
+    <li class="mob-none" module="Layout_statelogoff">
+      <a href="#" class="header-login-btn">LOGIN</a>
+    </li>
+    <li class="mob-none" module="Layout_stateLogon">
+      <a href="{$action_logout}" class="log">LOGOUT</a>
+    </li>
+		<li class="mob-none" module="Layout_stateLogon">
+			<a href="/myshop/index.html">MYPAGE</a>
+		</li>
+    <li class="sh12-head-search-toggle sh12-pc">
+      SEARCH <i class="sh12-icon-search"></i>
+    </li>
+    <li module="Layout_statelogoff" class="sh12-head-cart">
+      <a href="/order/basket.html"
+        >CART
+        <span class="sh12-head-count sh12-tablet {$basket_count_class}">
+          {$basket_count}
+        </span>
+        <i class="sh12-icon-cart"></i>
+      </a>
+    </li>
+    <li module="Layout_statelogon" class="sh12-head-cart">
+      <a href="/order/basket.html"
+        >CART
+        <span class="sh12-head-count sh12-tablet {$basket_count_class}">
+          {$basket_count}
+        </span>
+        <i class="sh12-icon-cart"></i>
+      </a>
+    </li>
+  </ul>
+  <div class="sh12-head-search">
+    <div class="sh12-head-search-cont">
+      <!-- 검색 -->
+      <div module="Layout_SearchSide">
+        <!--
+								$search_page = /product/search.html
+								$product_page = /product/detail.html
+						-->
+        <fieldset>
+          <legend>검색</legend>
+          <div class="sh12-head-search-inner">
+            <label class="ePlaceholder" title="SEARCH"> {$form.keyword} </label>
+            <button
+              class="sh12-head-search-btn"
+              onclick="{$action_search_submit}"
+            >
+              검색
+              <i class="search"></i>
+            </button>
+          </div>
+        </fieldset>
+      </div>
+      <button class="sh12-head-search-toggle">CLOSE</button>
+    </div>
+  </div>
+</header>

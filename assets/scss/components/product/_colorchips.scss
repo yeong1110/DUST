@@ -1,0 +1,12 @@
+.xans-product-colorchip{
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	& > span {
+		display: flex;
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		border: 1px solid var(--black100);
+	}
+}

@@ -1,0 +1,134 @@
+<div module="MyShop_OrderHistoryExchangeproduct" class="sh12-table-refund">
+  <div class="title">
+    <h3>교환 상품</h3>
+  </div>
+  <table>
+    <caption>
+      상품정보
+    </caption>
+    <thead>
+      <tr>
+        <th>이미지</th>
+        <th scope="col">상품정보</th>
+        <th scope="col">판매가</th>
+        <th scope="col">수량</th>
+        <th scope="col">합계</th>
+        <th scope="col">삭제</th>
+      </tr>
+    </thead>
+    <tbody
+      id="{$selected_product_div_id}"
+      class="center {$display_selected_product|display}"
+    >
+      <tr module="Myshop_selectedProduct">
+        <td class="thumb">
+          <span class="thumbnail"
+            ><a href="/product/detail.html{$param_product}"
+              ><img
+                src="{$product_image}"
+                onerror="this.src='//img.echosting.cafe24.com/thumb/img_product_small.gif';"
+                alt="" /></a
+          ></span>
+        </td>
+        <td class="product left">
+          <p><strong class="name">{$product_name_link}</strong></p>
+          <ul class="option" module="Myshop_optionAll">
+            <li>
+              <strong class="{$product_name_display|display}"
+                >{$product_name}</strong
+              >{$option_str} / {$qty}개
+              <a
+                href="#none"
+                onclick="{$action_option_change}"
+                class="btnNormal sizeXS {$option_change_display|display}"
+                >옵션변경</a
+              >
+              <a
+                href="#none"
+                onclick="{$action_option_change}"
+                class="btnNormal sizeXS {$popup_option_change_display|display}"
+                >옵션선택</a
+              >
+              <!--@import(./component/refund/change_option.html)-->
+            </li>
+            <li>
+              <strong class="{$product_name_display|display}"
+                >{$product_name}</strong
+              >{$option_str} / {$qty}개
+              <a
+                href="#none"
+                onclick="{$action_option_change}"
+                class="btnNormal sizeXS {$option_change_display|display}"
+                >옵션변경</a
+              >
+              <a
+                href="#none"
+                onclick="{$action_option_change}"
+                class="btnNormal sizeXS {$popup_option_change_display|display}"
+                >옵션선택</a
+              >
+              <!--@import(./component/refund/change_option.html)-->
+            </li>
+          </ul>
+        </td>
+        <td class="sh12-pc">
+          <strong
+            >{$product_price_front_head}{$product_price_front}{$product_price_front_tail}</strong
+          >
+          <div class="{$product_price_display|display}">
+            {$product_price_back_head}{$product_price_back}{$product_price_back_tail}
+          </div>
+        </td>
+        <td>
+          <span class="ec-base-qty"
+            >{$form.quantity}<a
+              href="javascript:;"
+              class="up"
+              onclick="{$add_shortcut}"
+              ><img
+                src="//img.echosting.cafe24.com/skin/base/common/btn_quantity_up.gif"
+                alt="수량증가" /></a
+            ><a href="javascript:;" class="down" onclick="{$out_shortcut}"
+              ><img
+                src="//img.echosting.cafe24.com/skin/base/common/btn_quantity_down.gif"
+                alt="수량감소" /></a
+          ></span>
+        </td>
+        <td class="total">
+          <strong
+            >{$sum_price_front_head}{$sum_price_front}{$sum_price_front_tail}</strong
+          >
+          <div class="{$sum_price_display|display}">
+            {$sum_price_back_head}{$sum_price_back}{$sum_price_back_tail}
+          </div>
+        </td>
+        <td class="btnState">
+          <a
+            href="javascript:;"
+            class="btnNormal sizeS"
+            onclick="{$action_move_item}"
+            >삭제</a
+          >
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="message" id="{$empty_message}">
+      <tr>
+        <td>
+          선택된 교환상품이 없습니다.<br />교환상품 선택없이 교환신청은
+          가능합니다.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="ec-base-button deleteAll {$delete_button_display|display}">
+    <span class="gRight">
+      <a href="#none" class="btnEm sizeS" onclick="{$action_delete_item_all}"
+        >전체삭제</a
+      >
+    </span>
+  </div>
+</div>
+
+<!-- 옵션변경 레이어 -->
+<!--@import(./component/basket/option_change.html)-->

@@ -1,0 +1,46 @@
+<div module="Product_BasketAdd" class="ec-base-layer">
+  <div class="ec-base-layer-fix"></div>
+  <div class="ec-base-layer-container">
+    <div class="header">
+      <h3>장바구니 담기</h3>
+    </div>
+    <div class="content">
+      <p class="gBlank12">
+        <svg
+          width="62"
+          height="62"
+          viewBox="0 0 62 62"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <rect width="62" height="62" fill="white" />
+          <path d="M14.0001 54L14 20H48V54H14.0001Z" stroke="#1B1D1F" />
+          <path
+            d="M22.1003 24C21.6059 18.6667 22.6936 8 30.9995 8C39.3055 8 40.3939 18.6667 39.8999 24"
+            stroke="#1B1D1F"
+          />
+          <circle cx="31" cy="37" r="8" fill="#1B1D1F" />
+          <path d="M27 36.6667L29.6667 39.3333L34.1111 34" stroke="white" />
+        </svg>
+        장바구니에 상품이 정상적으로 담겼습니다.
+      </p>
+    </div>
+    <div class="ec-base-button">
+      <a
+        href="#none"
+        class="btnNormal sizeS"
+        onclick="$('#confirmLayer').remove();"
+        complete="complete"
+        >쇼핑계속하기</a
+      >
+      <a href="/order/basket.html?delvtype={$delvtype}" class="btnSubmit sizeS"
+        >장바구니 이동</a
+      >
+    </div>
+    <a class="close" onclick="$('#confirmLayer').remove();"
+      ><img
+        src="//img.echosting.cafe24.com/skin/base/common/btn_close.gif"
+        alt="닫기"
+    /></a>
+  </div>
+</div>

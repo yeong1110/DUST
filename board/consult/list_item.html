@@ -1,0 +1,17 @@
+<tr style="{$list_bg_color} {$list_char_color}">
+  <td>{$no}</td>
+  <td class="{$category_display|display}">{$category_name}</td>
+  <td class="subject left txtBreak">
+    {$icon_new}{$icon_hit}
+    <a href="{$link_board_detail}" class="mob"></a>
+    <a href="{$link_board_detail}" style="{$link_color}"
+      >{$subject|cut:20,...}</a
+    >
+    {$icon_file}
+  </td>
+  <td>{$member_icon}{$writer}</td>
+  <td class="{$date_display|display}">
+    <span class="txtNum">{$write_date|date:Y-m-d}</span>
+  </td>
+  <!-- <td><span class="txtNum">{$consult}</span></td> -->
+</tr>

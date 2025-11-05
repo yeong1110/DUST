@@ -1,0 +1,18 @@
+<tr>
+	<td class="thumb"><a href="/product/detail.html{$param_product}"><img src="{$thumbnail}" alt="{$name}" onerror="this.src='//img.echosting.cafe24.com/thumb/img_product_small.gif';" /></a></td>
+	<td class="left">
+			<a href="/product/detail.html{$param_product}"><strong>{$name}</strong></a>
+			<div class="option">{$opt_str} {$option_add} <span class="{$opt_price_display|display}">(+{$opt_price}{$price_unit_tail})</span></div>
+	</td>
+	<td>{$quantity}</td>
+	<td><strong>{$price}</strong></td>
+	<td><span class="txtInfo">{$type}</span></td>
+	<td>
+			<p class="txtEm">{$status}</p>
+			<p class="txtEm">{$shipping_info}</p>
+	</td>
+	<td class="btnState">
+		<p><a href="#none" onclick="{$action_track}" class="btnNormalFix {$track_display|display}">배송추적<a></p>
+		<p class="{$review_button_display|display}"><a href="/board/product/write.html{$param_postscript}" class="btnSubmitFix">구매후기</a></p>
+	</td>
+</tr>

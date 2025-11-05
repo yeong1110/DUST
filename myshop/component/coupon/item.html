@@ -1,0 +1,39 @@
+<tr>
+  <td class="sh12-pc-block">{$coupon_no}</td>
+  <td class=""><strong>{$coupon_name}</strong></td>
+  <td class="sh12-pc-block">{$coupon_use_product_icon}</td>
+  <td class="sh12-pc-block">{$coupon_use_price}</td>
+  <td class="sh12-pc-block">{$coupon_paymethod}</td>
+  <td class="dc">
+    {$coupon_discount}
+    <div class="sh12-mob">{$coupon_use_product_icon}</div>
+  </td>
+  <td>{$coupon_mileage}</td>
+  <td class="sh12-pc-block">{$coupon_use_date}</td>
+  <td class="toggle sh12-tablet sh12-toggle"></td>
+  <td class="container sh12-tablet">
+    <ul>
+      <li>
+        <div class="txtEm">쿠폰번호 :</div>
+        {$coupon_no}
+      </li>
+      <li>
+        <div class="txtEm">구매금액 :</div>
+        {$coupon_use_price}
+      </li>
+      <li><span class="txtEm">결제수단 : </span> {$coupon_paymethod}</li>
+      <li>
+        <div class="txtEm">예치금 :</div>
+        {$coupon_deposit}
+      </li>
+      <li>
+        <span class="txtEm">사용가능 기간 : </span>
+        {$coupon_start_end_date}
+      </li>
+      <li>
+        <div class="txtEm">쿠폰적용상품 :</div>
+        {$coupon_use_product_icon}
+      </li>
+    </ul>
+  </td>
+</tr>

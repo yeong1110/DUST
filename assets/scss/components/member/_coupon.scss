@@ -1,0 +1,32 @@
+.sh12-coupon-join{
+	margin-top: 24px;
+	ul{
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+	li{
+		width: 100%;
+	}
+	&-text{
+		display: none;
+		width: 100%;
+		padding: 24px;
+		background-color: var(--black800);
+		color: var(--black0);
+	}
+	&-img{
+		
+	}
+	&-content{
+		@include fontConfig(24px,32px){
+			font-weight: 500;
+		}
+	}
+	&-period{
+		margin-top: 16px;
+		@include fontConfig($fs-sub,$lh-sub){
+			color: var(--black400);
+		}
+	}
+}

@@ -1,0 +1,110 @@
+<div class="orderArea {$pickup_info_display|display}">
+  <div class="title sh12-toggle">
+    <h3>수거신청 정보</h3>
+  </div>
+  <div class="ec-base-table" module="Myshop_OrderHistoryDetailPickup">
+    <table>
+      <caption>
+        수거신청 정보
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">구분</th>
+          <th scope="col">상품정보</th>
+          <th scope="col">수량</th>
+          <th scope="col">상품구매금액</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">{$cancel_action_type}</th>
+          <td class="productList" colspan="3">
+            <ul module="Myshop_cancelProduct">
+              <li>
+                <div class="product">
+                  <strong>{$product_name}</strong>
+                  <span class="option">{$option_str}</span>
+                  <ul class="option" module="Myshop_optionSet">
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                  </ul>
+                </div>
+                <p class="quantity">{$quantity}</p>
+                <p class="price"><strong>{$product_price}</strong></p>
+              </li>
+              <li>
+                <div class="product">
+                  <strong>{$product_name}</strong>
+                  <span class="option">{$option_str}</span>
+                  <ul class="option" module="Myshop_optionSet">
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                  </ul>
+                </div>
+                <p class="quantity">{$quantity}</p>
+                <p class="price"><strong>{$product_price}</strong></p>
+              </li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">수거신청 여부</th>
+          <td colspan="3">{$is_pickup}</td>
+        </tr>
+        <tr class="{$pickup_display|display}">
+          <th scope="row">수거지 주소</th>
+          <td colspan="3">
+            {$pickup_name}<br />
+            {$pickup_addr}<br />
+            {$pickup_cell}
+          </td>
+        </tr>
+      </tbody>
+      <tbody>
+        <tr>
+          <th scope="row">{$cancel_action_type}</th>
+          <td class="productList" colspan="3">
+            <ul module="Myshop_cancelProduct">
+              <li>
+                <div class="product">
+                  <strong>{$product_name}</strong>
+                  <span class="option">{$option_str}</span>
+                  <ul class="option" module="Myshop_optionSet">
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                  </ul>
+                </div>
+                <p class="quantity">{$quantity}</p>
+                <p class="price"><strong>{$product_price}</strong></p>
+              </li>
+              <li>
+                <div class="product">
+                  <strong>{$product_name}</strong>
+                  <span class="option">{$option_str}</span>
+                  <ul class="option" module="Myshop_optionSet">
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                    <li><strong>{$product_name}</strong>{$option_str}</li>
+                  </ul>
+                </div>
+                <p class="quantity">{$quantity}</p>
+                <p class="price"><strong>{$product_price}</strong></p>
+              </li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">수거신청 여부</th>
+          <td colspan="3">{$is_pickup}</td>
+        </tr>
+        <tr class="{$pickup_display|display}">
+          <th scope="row">수거지 주소</th>
+          <td colspan="3">
+            {$pickup_name}<br />
+            {$pickup_addr}<br />
+            {$pickup_cell}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

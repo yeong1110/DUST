@@ -1,0 +1,96 @@
+<div class="sh12-join-agree-all">
+	<p>
+		{$sAgreeAllChecked}
+		<label for="sAgreeAllChecked">
+			<strong>전체 약관에 동의합니다.</strong>
+		</label>
+		<p class="displaynone">{$sAgreeAllMsgSubTitle}</p>
+	</p>
+</div>
+
+<div class="sh12-join-agree-box agreeArea on">
+	<h3 class="sh12-join-agree-title">
+		{$form.agree_service_check}
+		<label
+		label class="check" for="agree_service_check0">이용약관 동의 <span class="txtWarn">(필수)</span></label>
+		<i aria-hidden="true" class="sh12-join-agree-toggle icoArrowBottom btnToggle"></i>
+	</h3>
+	<div class="sh12-join-agree-content">
+			{$service_desc}
+	</div>
+</div>
+
+<div class="sh12-join-agree-box agreeArea {$display_privacy_agreement|display}">
+	<h3 class="sh12-join-agree-title">{$form.agree_privacy_check}
+		<label class="check" for="agree_privacy_check0">개인정보 수집 및 이용 동의 <span class="txtWarn">(필수)</span></label>
+		<i aria-hidden="true" class="sh12-join-agree-toggle icoArrowBottom btnToggle"></i>
+	</h3>
+	<div class="sh12-join-agree-content">
+			{$privacy_desc}
+	</div>
+</div>
+
+<div class="sh12-join-agree-box agreeArea {$display_privacy_optional|display}">
+	<h3 class="sh12-join-agree-title">{$form.agree_privacy_optional_check}
+		<label class="check" for="agree_privacy_optional_check0">개인정보 수집 및 이용 동의 <span>(선택)</span></label>
+		<i aria-hidden="true" class="sh12-join-agree-toggle icoArrowBottom btnToggle"></i>
+	</h3>
+	<div class="sh12-join-agree-content">
+			{$privacy_optional_desc}
+	</div>
+</div>
+
+<div class="sh12-join-agree-box agreeArea {$display_information|display}">
+	<h3 class="sh12-join-agree-title">{$form.agree_information_check}
+		<label class="check" for="agree_information_check0">
+			개인정보 제3자 제공 동의 <span>(선택)</span>
+		</label>
+		<i aria-hidden="true" class="sh12-join-agree-toggle icoArrowBottom btnToggle"></i>
+	</h3>
+	<div class="sh12-join-agree-content">
+			{$information_desc}
+	</div>
+</div>
+
+<div class="sh12-join-agree-box agreeArea {$display_consignment|display}">
+	<h3 class="sh12-join-agree-title">
+		{$form.agree_consignment_check}
+		<label class="check" for="agree_consignment_check0">
+			개인정보 처리 위탁 동의 <span>(선택)</span>
+		</label>
+		<i aria-hidden="true" class="sh12-join-agree-toggle icoArrowBottom btnToggle"></i>
+	</h3>
+	<div class="sh12-join-agree-content">
+			{$consignment_desc}
+	</div>
+</div>
+
+<!--@import(./join/agree_user.html)-->
+
+<div class="sh12-join-agree-box agreeArea {$display_marketing_consent|display}">
+	<h3 class="sh12-join-agree-title">{$form.marketing_consent_check}<label for="marketing_consent_check0">동의함</label><label for="marketing_consent_check0" class="check">{$title_marketing_consent}</label><i aria-hidden="true" class="sh12-join-agree-toggle icoArrowBottom btnToggle"></i></h3>
+	<div class="sh12-join-agree-content">
+			<div class="fr-view fr-view-privacy-optional">{$desc_marketing_consent}</div>
+	</div>
+</div>
+<div class="sh12-join-agree-box agreeArea {$display_marketing|display}">
+	<h3 class="sh12-join-agree-title">{$sMarketingAgreeAllChecked}
+		<label for="sMarketingAgreeAllChecked" class="check"> 쇼핑정보 수신 동의 <span>(선택)</span></label>
+		<i aria-hidden="true" class="sh12-join-agree-toggle icoArrowBottom btnToggle"></i>
+	</h3>
+	<div class="sh12-join-agree-content">
+		<div>
+			<p>할인쿠폰 및 혜택, 이벤트, 신상품 소식 등 쇼핑몰에서 제공하는 유익한 쇼핑정보를 SMS나 이메일로 받아보실 수 있습니다.</p>
+			<p>단, 주문/거래 정보 및 주요 정책과 관련된 내용은 수신동의 여부와 관계없이 발송됩니다.</p>
+			<p>선택 약관에 동의하지 않으셔도 회원가입은 가능하며, 회원가입 후 회원정보수정 페이지에서 언제든지 수신여부를 변경하실 수 있습니다.</p>
+			<h3 class="sh12-join-agree-title">
+					<span class="{$display_is_sms|display}">
+							{$form.is_sms}<label class="check" for="is_sms0"> SMS 수신 동의 <span>(선택)</span></label> 
+					</span>
+					<span class="{$display_is_news_mail|display}">
+							{$form.is_news_mail}<label class="check" for="is_news_mail0"> 이메일 수신 동의 <span>(선택)</span></label> 
+					</span>
+			</h3>
+		</div>
+	</div>
+</div>

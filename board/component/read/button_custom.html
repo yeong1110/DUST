@@ -1,0 +1,80 @@
+<!-- 일반, 어드민 버튼 커스텀 -->
+<div
+  class="sh12-btn-sb sh12-board-btn sh12-{$delete_button_auth|display}-{$config.use_password|display}"
+>
+  <span class="gLeft">
+    <span class="{$config.is_admin|display}">
+      <a
+        href="#none"
+        onclick="{$action_post}"
+        class="btnNormal btnFix sizeM admin {$config.is_post|display}"
+        >{$admin_publish_message}</a
+      >
+      <a
+        href="#none"
+        onclick="{$action_post}"
+        class="btnNormal btnFix sizeM admin {$config.not_post|display}"
+        >{$not_publish_message}</a
+      >
+      <a
+        href="#none"
+        onclick="{$action_spam}"
+        class="btnNormal btnFix sizeM {$is_global_display|display}"
+        >스팸신고</a
+      >
+      <a
+        href="#none"
+        onclick="{$action_spam_cancle}"
+        class="btnNormal btnFix sizeM {$is_global_display|display}"
+        >스팸해제</a
+      >
+    </span>
+    <a href="{$link_board_list}" class="btnNormal btnFix sizeM">목록</a>
+  </span>
+  <span class="gRight">
+    <a
+      href="#none"
+      class="btnNormalFix sizeM txtWarn {$is_report_display|display}"
+      onclick="{$board_report_display}"
+      >신고</a
+    >
+    <a
+      href="#none"
+      class="btnNormalFix sizeM {$block_request_btn}"
+      onclick="{$block_action}"
+      >차단</a
+    >
+    <a
+      href="#none"
+      class="btnNormalFix sizeM {$unblock_request_btn}"
+      onclick="{$unblock_action}"
+      >차단해제</a
+    >
+    <a
+      href="#none"
+      onclick="{$action_delete}"
+      class="btnNormalFix sizeM {$delete_button_auth|display}"
+      >삭제</a
+    >
+    <a
+      href="#none"
+      onclick="{$action_modify}"
+      class="btnEmFix sizeM {$modify_button_auth|display}"
+      >수정</a
+    >
+    <a
+      href="/board/free/reply.html{$param_reply}"
+      class="btnSubmitFix sizeM {$reply_button_auth|display}"
+      >답변</a
+    >
+  </span>
+</div>
+<!-- //일반, 어드민 버튼 커스텀 -->
+
+<!-- 비회원 버튼 커스텀 -->
+<div
+  class="sh12-board-btn-nomem {$delete_button_auth|display} {$config.use_password|display}"
+>
+  <a href="{$link_board_list}" class="btnNormalFix sizeM">목록</a>
+</div>
+<!-- //비회원 버튼 커스텀 -->

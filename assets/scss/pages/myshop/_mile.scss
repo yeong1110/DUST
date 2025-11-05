@@ -1,0 +1,172 @@
+.sh12-mile{
+	&-summary{
+		padding: 24px 50px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		border-top: 1px solid var(--black900);
+		border-bottom: 1px solid var(--black900);
+		>h3{
+			flex: 20%;
+			@include fontConfig($fs-title, $lh-title){
+				font-weight: 500;
+			}
+		}
+		>ul{
+			display: flex;
+			flex-wrap: wrap;
+			column-gap: 50px;
+			flex: 80%;
+			>li{
+				padding: 10px;
+				flex: 0 0 46%;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				border-bottom: 1px solid var(--black100);
+				font-weight: 500;
+				color: var(--black500);
+				&:nth-child(n+4){
+					border-bottom: 0;
+				}
+			}
+		}
+		@include deviceMedium(){
+			padding: 0;
+			border: 0;
+			ul{
+				flex: 100%;
+				display: grid;
+				grid-template-columns: repeat(6, 1fr);
+				gap: 0;
+				>li{
+					grid-column: span 2;
+					@include fontConfig($fs-sub, $lh-sub);
+					&:not(:nth-child(n+4)){
+						padding: 18px 0;
+						flex-direction: column;
+						border-top: 1px solid var(--black200);
+						border-bottom: 1px solid var(--black200);
+						background-color: var(--black50);
+						@include deviderText(0, 40px);
+						.txtEm{
+							margin-top: 4px;
+						}
+					}
+					&:nth-child(1){
+						border-left: 1px solid var(--black100);
+					}
+					&:nth-child(3){
+						border-right: 1px solid var(--black200);
+						&::after{
+							display: none;
+						}
+					}
+					&:nth-child(n+4){
+						border-bottom: 0;
+						grid-column: span 3;
+					}
+					.txtEm{
+						@include fontConfig($fs-main, $lh-main);
+					}
+				}
+			}
+		}
+	}
+	&-tab{
+		margin-top: 60px;
+		display: flex;
+		justify-content: center;
+		@include deviceMedium(){
+			flex-direction: column;
+		}
+	}
+	&-table{
+		margin-top: 16px;
+		@include grid(){
+			tbody{
+				@include deviceMedium(){
+					display: flex;
+					flex-direction: column;
+					gap: 24px;
+				}
+			}
+			tr{
+				padding: 12px;
+				grid-template-columns: grid(mile);
+				border-bottom: 1px solid var(--black200);
+				@include deviceMedium(){
+					padding: 0;
+					grid-template-columns: 1fr;
+					border-top: 1px solid var(--black900);
+					border-bottom: 0;
+				}
+			}
+			th{
+				text-align: center;
+			}
+			td:not(.left){
+				@include deviceMedium(){
+					justify-self: stretch;
+					padding: 12px;
+					border-bottom: 1px solid var(--black200);
+				}
+			}
+			td{
+				@include deviceMedium(){
+					display: flex;
+					justify-content: space-between;
+					gap: 12px;
+					color: var(--black500);
+					font-weight: 500;
+					&.sh12-pc{
+						display: none;
+					}
+					&.order{
+						justify-content: start;
+					}
+					>div{
+						&:nth-child(2){
+							font-weight: 500;
+						}
+					}
+				}
+			}
+		}
+
+		.money{
+			font-weight: 500;
+			&.minus{
+				color: var(--error-color);
+			}
+		}
+
+		.order-id{
+			@include fontConfig($fs-main, $lh-main);
+			font-weight: 500;
+		}
+		.order-date{
+			@include deviceMedium(){
+				color: var(black600);
+			}
+		}
+	}
+	&-pc{
+		display: block;
+		@include deviceMedium(){
+			display: none;
+		}
+	}
+	&-table-coupon{
+		@extend .sh12-mile-table;
+		tr{
+			grid-template-columns: grid(mileCoupon);
+			@include deviceMedium(){
+				padding: 0;
+				grid-template-columns: 1fr;
+				border-top: 1px solid var(--black900);
+				border-bottom: 0;
+			}
+		}
+	}
+}

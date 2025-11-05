@@ -1,0 +1,193 @@
+<!--@layout(/layout/basic/layout.html)-->
+
+<div class="titleArea">
+  <h2>교환신청</h2>
+</div>
+
+<div module="Myshop_OrderHistoryApplyExchange" class="sh12-refund">
+  <!--
+        $isRuleBasedAddrForm = T
+    -->
+
+  <!-- 주문상품정보 -->
+  <div class="sh12-table-myshop-list">
+    <table>
+      <caption>
+        상품정보
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">주문일자/주문번호</th>
+          <th scope="col"></th>
+          <th scope="col">이미지</th>
+          <th scope="col" colspan="2">상품정보</th>
+          <th scope="col">수량</th>
+          <th scope="col">신청수량</th>
+          <th scope="col">상품구매금액</th>
+          <th scope="col">주문처리상태</th>
+        </tr>
+      </thead>
+      <tbody module="Myshop_products" class="center">
+        <!--@import(./component/refund/order_item.html)-->
+        <!--@import(./component/refund/order_item.html)-->
+      </tbody>
+    </table>
+    <ul class="sh12-pc gBlank10">
+      <li class="txtWarn txt11">
+        교환으로 인해 사은품 지급조건에 미달하는 경우, 사은품의 취소/교환/반품
+        여부는 이후 교환 처리 과정에서 확정됩니다.
+      </li>
+    </ul>
+  </div>
+  <div class="ec-base-button justify {$select_button_display|display}">
+    <span class="gLeft">
+      <strong class="text">선택상품을</strong>
+      <a href="#none" class="btnNormal sizeS" id="{$same_product_button_id}"
+        >동일상품 교환</a
+      >
+      <a href="#none" class="btnEm sizeS" onclick="{$open_search_layer}"
+        >다른상품 교환</a
+      >
+    </span>
+  </div>
+
+  <!-- 화면을 처음 로딩 할 때 보이는 모듈입니다. 상품을 선택한 이후엔 "exchange_product.html"의 코드를 로딩합니다. -->
+  <div id="{$exchange_product_list_id}">
+    <div
+      class="ec-base-table typeList {$exchange_product_list_display|display}"
+    >
+      <div class="title">
+        <h3>교환 상품</h3>
+      </div>
+      <div class="message">
+        선택된 교환상품이 없습니다.<br />교환상품 선택없이 교환신청은
+        가능합니다.
+      </div>
+    </div>
+  </div>
+
+  <div class="title">
+    <h3>교환사유</h3>
+  </div>
+
+  <div class="sh12-table">
+    <table>
+      <caption>
+        교환사유
+      </caption>
+      <!--@import(./component/refund/reason_detail.html)-->
+    </table>
+  </div>
+
+  <!-- 추가정보 -->
+  <!--@import(./component/refund/cs_add.html)-->
+
+  <!-- 수거신청 -->
+  <!--@import(./component/refund/pickup.html)-->
+
+  <!-- 수거지 정보 -->
+  <!--@import(./component/refund/pickup_detail.html)-->
+
+  <!-- 교환배송비 결제 -->
+  <!--@import(./component/refund/ship_payment.html)-->
+
+  {$form.is_new_cs_form}
+  <div class="sh12-table {$refund_info_display|display}">
+    <div class="title">
+      <h3>환불 정보</h3>
+    </div>
+    <table>
+      <caption>
+        환불 계좌 정보
+      </caption>
+
+      <tbody class="{$refund_notice_display|display}">
+        <tr>
+          <th scope="row" class="txtEm text14">
+            <p class="txtEm text14">환불예정금액</p>
+          </th>
+          <td>
+            <p class="txtInfo">
+              환불예정금액은 판매자가 접수처리 완료 후 '주문상세조회'에서 확인할
+              수 있습니다.<br />교환상품에 따라 추가결제금액이 발생할 수
+              있습니다.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row" class="txtEm text14">
+            <p class="txtEm text14">배송비 안내</p>
+          </th>
+          <td>
+            <div class="txtInfo">{$cs_info_desc}</div>
+          </td>
+        </tr>
+      </tbody>
+      <tbody class="{$refund_account_display|display}">
+        <tr>
+          <th scope="row"><p class="txtEm text14">환불계좌</p></th>
+          <td>
+            <span
+              id="{$id_acc_full_str}"
+              class="{$acc_full_str_display|display}"
+              >{$acc_full_str}</span
+            >
+            <span id="{$id_acc_reg_disp}" class="{$acc_reg_display|display}"
+              ><a
+                href="#none"
+                class="btnNormalFix sizeXS"
+                onclick="OrderApply.popupAccount('./account.html');"
+                >환불계좌등록</a
+              ></span
+            >
+            <span
+              id="{$id_acc_mod_disp}"
+              class="gBlank10 {$acc_mod_display|display}"
+              ><a
+                href="#none"
+                class="btnNormalFix sizeXS"
+                onclick="OrderApply.popupAccount('./account.html');"
+                >환불계좌변경</a
+              ></span
+            >
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="gBlank10 txtWarn txt11 {$refund_account_display|display}">
+      현금환불 발생시 등록된 환불계좌로 환불 처리 됩니다.
+    </p>
+  </div>
+  <div class="sh12-board-list-btn">
+    <a
+      href="/myshop/order/list.html{$back_page_param}"
+      class="btnNormalFix sizeL"
+      >이전</a
+    >
+    <a
+      href="#none"
+      class="btnSubmitFix sizeL"
+      onclick="OrderApply.apply(); return false;"
+      >교환신청</a
+    >
+  </div>
+</div>
+
+<div class="ec-base-help">
+  <h3>이용안내</h3>
+  <div class="inner">
+    <h4>가상계좌, 에스크로(가상계좌) 이용안내</h4>
+    <ol>
+      <li class="item1">
+        결제수단이 '가상계좌' 일 경우 입금전 교환신청시 가상계좌가 취소되며,
+        무통장입금으로 결제수단이 변경됩니다.
+      </li>
+      <li class="item2">
+        결제수단이 '에스크로(가상계좌)' 일 경우 입금전 교환신청시 가상계좌 및
+        매매보호서비스가 취소되며, 무통장입금으로 결제수단이 변경됩니다. <br />
+        단, [동일상품으로 교환] 처리될 경우 가상계좌 및 매매보호서비스는
+        취소되지 않습니다.
+      </li>
+    </ol>
+  </div>
+</div>

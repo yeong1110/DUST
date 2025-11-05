@@ -1,0 +1,41 @@
+<tr>
+  <td class="check">{$checkbox}</td>
+  <td class="icon">
+    <span>
+      <a href="{$fix_url}" class="{$notfix_display|display}"
+        ><img src="/assets/images/board/addr/notFix.svg" alt="고정해제" /></a
+      ><a href="{$fix_url}" class="{$fix_display|display}"
+        ><img src="/assets/images/board/addr/fix.svg" alt="고정"
+      /></a>
+      <span
+        ><img
+          src="/assets/images/board/addr/default.svg"
+          class="{$default_img_display|display}"
+          alt="기본"
+      /></span>
+    </span>
+    <div class="sh12-tablet">{$ma_rcv_title}</div>
+  </td>
+  <td class="sh12-pc">{$ma_rcv_title}</td>
+  <td>
+    <div>
+      <span>{$ma_rcv_name}</span
+      ><span class="sh12-tablet {$ma_rcv_mobile_no|display}">
+        &nbsp;/&nbsp;{$ma_rcv_mobile_no}</span
+      >
+    </div>
+  </td>
+  <!-- <td>{$ma_rcv_phone}</td> -->
+  <td class="sh12-pc">{$ma_rcv_mobile_no}</td>
+  <td class="addr">
+    <span>[{$ma_rcv_zipcode}]{$ma_rcv_addr1} {$ma_rcv_addr2}</span>
+  </td>
+  <td class="btnState">
+    <a
+      href="modify.html?ma_idx={$ma_idx}"
+      class="btnNormal sizeS {$notfix_display}"
+      >수정</a
+    >
+    
+  </td>
+</tr>

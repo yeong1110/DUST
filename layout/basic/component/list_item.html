@@ -1,0 +1,41 @@
+<div id="anchorBoxId_{$product_no}">
+  <a class="click" href="{$link_product_detail}"></a>
+  <div class="thumbnail">
+    <div class="prdImg">
+      <a href="{$link_product_detail}" name="anchorBoxName_{$product_no}">
+        <img class="hover-img" src="{$image_tiny}" alt="hover" /><img
+          class="img-default"
+          src="{$image_medium}"
+          id="{$image_medium_id}"
+          alt="{$seo_alt_tag}" /><span module="product_Imagestyle"
+          ><span
+            class="prdIcon {$icon_class_name}"
+            style="background-image: url('{$icon_url}')"
+          ></span></span
+      ></a>
+    </div>
+  </div>
+  <div class="description">
+    <div>
+      <strong class="name"
+        ><a
+          href="{$link_product_detail}"
+          class="{$product_name_display|display}"
+        >
+          {$product_name}</a
+        ></strong
+      >
+      <div class="price">
+        {$price_unit_head}{$product_price|numberformat}{$price_unit_tail}
+      </div>
+
+      <!-- <div class="color" module="product_Colorchip">
+        <span class="chips" style="background-color:{$color};"></span>
+        <span class="chips" style="background-color:{$color};"></span>
+      </div> -->
+    </div>
+    <div class="wish">
+      <span>{$list_wish_icon}</span>
+    </div>
+  </div>
+</div>

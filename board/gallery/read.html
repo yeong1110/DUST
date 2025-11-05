@@ -1,0 +1,35 @@
+<!--@layout(/layout/basic/layout.html)-->
+<div module="board_ReadPackage_8">
+  <div module="board_read_8" class="{$block_target_class}" {$block_data_attr}>
+    <!--
+            $delete_success_url = /board/gallery/list.html
+            $login_page_url = /member/login.html
+            $deny_access_url = /board/gallery/list.html
+        -->
+    <p class="sh12-lookbook-title">{$subject}</p>
+
+    <div class="sh12-lookbook-content">{$content}</div>
+
+    <div class="sh12-btn-sb">
+      <span class="gLeft">
+        <a href="{$link_board_list}" class="btnNormalFix sizeL">목록</a>
+      </span>
+      <span class="gRight">
+        <a
+          href="#none"
+          onclick="{$action_delete}"
+          class="btnNormalFix sizeL {$delete_button_auth|display}"
+          >삭제</a
+        >
+        <a
+          href="#none"
+          onclick="{$action_modify}"
+          class="btnNormalFix sizeL {$modify_button_auth|display}"
+          >수정</a
+        >
+      </span>
+    </div>
+  </div>
+</div>
+
+<!--@define(cmc_log)-->

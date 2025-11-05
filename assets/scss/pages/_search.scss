@@ -1,0 +1,144 @@
+.sh12-search {
+  padding: 180px 0;
+  padding-right: 40px;
+  max-width: 1018px;
+  @include deviceMedium() {
+    padding: 60px 16px;
+    max-width: 100%;
+  }
+}
+.xans-product-searchdata {
+  // 검색필드
+  .searchField {
+    fieldset {
+      position: relative;
+      .input-wrap {
+        align-items: center;
+      }
+      .searchInput {
+        @extend .sh12-head-search-inner;
+        input[name="keyword"] {
+          width: 100%;
+        }
+        @include deviceMedium() {
+          width: 80%;
+        }
+      }
+      .sh12-search-btn {
+        @extend .sh12-head-search-btn;
+      }
+
+      .autoDrop {
+        display: none;
+        z-index: 2;
+        position: absolute;
+        top: 100%;
+        left: -1px;
+        overflow: hidden;
+        overflow-y: auto;
+        max-height: 100px;
+        width: 100%;
+        border: 1px solid var(--black100);
+        text-align: left;
+        background: #fff;
+
+        li {
+          a {
+            display: block;
+            padding: 6px 10px;
+            font-size: 11px;
+            color: var(--black900);
+
+            &:hover,
+            &.selected {
+              text-decoration: none;
+              background: var(--black50);
+            }
+          }
+        }
+      }
+    }
+  }
+  // 검색결과
+  .searchResult {
+    margin: 60px 0 0;
+    overflow: hidden;
+    text-align: right;
+    line-height: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    color: var(--black500);
+    border-bottom: 1px solid var(--black200);
+    @include deviceMedium() {
+      padding: 0 20px;
+    }
+
+    .record {
+      strong {
+        color: var(--black900);
+        font-weight: 500;
+      }
+    }
+
+    .xans-product-searchorderby {
+      ul {
+        display: flex;
+        gap: 24px;
+
+        li {
+          position: relative;
+          a {
+            color: var(--black500);
+            &[style="font-weight:bold"] {
+              font-weight: 400 !important;
+              color: var(--black900);
+            }
+          }
+          &::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: -12px;
+            width: 1px;
+            height: 14px;
+            background-color: var(--black100);
+          }
+
+          &:first-child {
+            &::before {
+              content: none;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .xans-product-searchconditiondata + .searchResult {
+    margin-top: 53px;
+  }
+
+  .noData {
+    @extend .sh12-nodata;
+  }
+}
+
+.xans-search-result {
+  ul.grid4 {
+    @include deviceSmall() {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    > li {
+      width: 100%;
+      height: auto;
+      position: relative;
+      background-color: var(--main-prd-bg);
+    }
+    .thumbnail .prdImg {
+      padding: 0;
+    }
+  }
+}
